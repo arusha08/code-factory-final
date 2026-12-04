@@ -1,0 +1,310 @@
+
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://code-factory.local/contracts/repository_inventory.schema.json",
+  "title": "RepositoryInventory",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "repository",
+    "modules",
+    "public_apis",
+    "symbols",
+    "existing_features",
+    "test_inventory",
+    "extension_points",
+    "testing",
+    "documentation",
+    "recent_changes"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "string"
+    },
+    "repository": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "base_commit", "tag", "commit_source"],
+      "properties": {
+        "name": { "type": "string" },
+        "base_commit": {
+          "type": "string",
+          "pattern": "^[0-9a-fA-F]{40}$"
+        },
+        "tag": { "type": "string" },
+        "commit_source": { "type": "string" }
+      }
+    },
+    "modules": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["path", "purpose", "important_files"],
+        "properties": {
+          "path": { "type": "string" },
+          "purpose": { "type": "string" },
+          "important_files": {
+            "type": "array",
+            "items": { "type": "string" }
+          },
+          "files": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "path",
+                "module",
+                "purpose",
+                "line_count",
+                "is_private",
+                "class_count",
+                "function_count",
+                "public_apis_defined"
+              ],
+              "properties": {
+                "path": { "type": "string" },
+                "module": { "type": "string" },
+                "purpose": { "type": "string" },
+                "line_count": { "type": "integer", "minimum": 0 },
+                "is_private": { "type": "boolean" },
+                "class_count": { "type": "integer", "minimum": 0 },
+                "function_count": { "type": "integer", "minimum": 0 },
+                "public_apis_defined": { "type": "integer", "minimum": 0 }
+              }
+            }
+          }
+        }
+      }
+    },
+    "public_apis": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "name", "kind", "module", "signature", "description",
+          "value_type", "source_file", "line_start", "line_end",
+          "feature_id", "mentioned_in_docs", "changelog_versions",
+          "recent_churn", "referenced_by_test_files"
+        ],
+        "properties": {
+          "name": { "type": "string" },
+          "kind": { "type": "string" },
+          "module": { "type": "string" },
+          "signature": { "type": ["string", "null"] },
+          "description": { "type": "string" },
+          "value_type": { "type": ["string", "null"] },
+          "source_file": { "type": "string" },
+          "line_start": { "type": "integer", "minimum": 0 },
+          "line_end": { "type": "integer", "minimum": 0 },
+          "feature_id": { "type": "string" },
+          "mentioned_in_docs": {
+            "type": "array",
+            "items": { "type": "string" }
+          },
+          "changelog_versions": {
+            "type": "array",
+            "items": { "type": "string" }
+          },
+          "recent_churn": { "type": "integer", "minimum": 0 },
+          "referenced_by_test_files": {
+            "type": "integer",
+            "minimum": 0
+          }
+        }
+      }
+    },
+    "symbols": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "name", "kind", "module", "source_file", "signature",
+          "decorators", "line_start", "line_end", "is_private"
+        ],
+        "properties": {
+          "name": { "type": "string" },
+          "kind": { "type": "string" },
+          "module": { "type": "string" },
+          "source_file": { "type": "string" },
+          "signature": { "type": "string" },
+          "decorators": {
+            "type": "array",
+            "items": { "type": "string" }
+          },
+          "line_start": { "type": "integer", "minimum": 0 },
+          "line_end": { "type": "integer", "minimum": 0 },
+          "is_private": { "type": "boolean" }
+        }
+      }
+    },
+    "existing_features": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "feature_id", "name", "api_kind", "description",
+          "source_files", "test_files", "evidence"
+        ],
+        "properties": {
+          "feature_id": { "type": "string" },
+          "name": { "type": "string" },
+          "api_kind": { "type": "string" },
+          "description": { "type": "string" },
+          "source_files": {
+            "type": "array",
+            "items": { "type": "string" }
+          },
+          "test_files": {
+            "type": "array",
+            "items": { "type": "string" }
+          },
+          "evidence": {
+            "type": "array",
+            "items": { "type": "string" }
+          }
+        }
+      }
+    },
+    "test_inventory": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["test_file", "test_count", "covered_features"],
+        "properties": {
+          "test_file": { "type": "string" },
+          "test_count": { "type": "integer", "minimum": 0 },
+          "covered_features": {
+            "type": "array",
+            "items": { "type": "string" }
+          }
+        }
+      }
+    },
+    "extension_points": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "location", "description", "evidence",
+          "risk_level", "recent_churn_apis"
+        ],
+        "properties": {
+          "location": { "type": "string" },
+          "description": { "type": "string" },
+          "evidence": {
+            "type": "array",
+            "items": { "type": "string" }
+          },
+          "risk_level": { "type": "string" },
+          "recent_churn_apis": {
+            "type": "array",
+            "items": { "type": "string" }
+          }
+        }
+      }
+    },
+    "testing": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "framework", "default_test_count", "deselected_by_default",
+        "requires_python", "runtime_dependencies", "pytest_config", "notes"
+      ],
+      "properties": {
+        "framework": { "type": "string" },
+        "default_test_count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "deselected_by_default": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "requires_python": { "type": "string" },
+        "runtime_dependencies": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "pytest_config": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["testpaths", "filterwarnings", "markers", "addopts"],
+          "properties": {
+            "testpaths": {
+              "type": "array",
+              "items": { "type": "string" }
+            },
+            "filterwarnings": {
+              "type": "array",
+              "items": { "type": "string" }
+            },
+            "markers": {
+              "type": "array",
+              "items": { "type": "string" }
+            },
+            "addopts": { "type": "string" }
+          }
+        },
+        "notes": {
+          "type": "array",
+          "items": { "type": "string" }
+        }
+      }
+    },
+    "documentation": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["path", "title", "headings"],
+        "properties": {
+          "path": { "type": "string" },
+          "title": { "type": "string" },
+          "headings": {
+            "type": "array",
+            "items": { "type": "string" }
+          }
+        }
+      }
+    },
+    "recent_changes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["version", "released", "entries"],
+        "properties": {
+          "version": { "type": "string" },
+          "released": { "type": "string" },
+          "entries": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["text", "issue_refs", "identifiers"],
+              "properties": {
+                "text": { "type": "string" },
+                "issue_refs": {
+                  "type": "array",
+                  "items": { "type": "string" }
+                },
+                "identifiers": {
+                  "type": "array",
+                  "items": { "type": "string" }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
