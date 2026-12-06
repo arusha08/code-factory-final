@@ -1,0 +1,20 @@
+{
+  "status": "failed",
+  "exit_code": 2,
+  "passed": 0,
+  "failed": 1,
+  "skipped": 0,
+  "duration_seconds": 5.176,
+  "failing_tests": [
+    "::tests.task_factory_generated.test_format_dl"
+  ],
+  "log_path": "C:\\Users\\Hitanshi Shah\\Desktop\\code-factory\\output\\validation\\click-format-dl\\nop\\run_b65101d174\\runner.log",
+  "failure_details": {
+    "feature_test_failures": [],
+    "regression_test_failures": [
+      "::tests.task_factory_generated.test_format_dl"
+    ],
+    "failure_excerpt": "\n==================================== ERRORS ====================================\n_______ ERROR collecting tests/task_factory_generated/test_format_dl.py ________\nImportError while importing test module '/opt/click/tests/task_factory_generated/test_format_dl.py'.\nHint: make sure your test modules/packages have valid Python names.\nTraceback:\n/usr/local/lib/python3.13/importlib/__init__.py:88: in import_module\n    return _bootstrap._gcd_import(name[level:], package, level)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\ntests/task_factory_generated/test_format_dl.py:5: in <module>\n    from click.formatting import HelpFormatter, format_dl\nE   ImportError: cannot import name 'format_dl' from 'click.formatting' (/opt/click/src/click/formatting.py)\n=========================== short test summary info ============================\nERROR tests/task_factory_generated/test_format_dl.py\n!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!\n31000 deselected, 1 error in 2.94s\n",
+    "junit_path": "C:\\Users\\Hitanshi Shah\\Desktop\\code-factory\\output\\validation\\click-format-dl\\nop\\run_b65101d174\\results\\junit.xml"
+  }
+}

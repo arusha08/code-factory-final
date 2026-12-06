@@ -1,0 +1,32 @@
+{
+  "stage": "solution",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "input_tokens": 9351,
+  "output_tokens": 1343,
+  "data": {
+    "hunks": [
+      {
+        "file_path": "src/click/types.py",
+        "search_block": "import abc\nimport collections.abc as cabc\nimport enum\nimport os\nimport stat\nimport sys\nimport typing as t\nimport uuid",
+        "replace_block": "import abc\nimport collections.abc as cabc\nimport enum\nimport ipaddress\nimport os\nimport stat\nimport sys\nimport typing as t\nimport uuid"
+      },
+      {
+        "file_path": "src/click/types.py",
+        "search_block": "#: A UUID parameter.\nUUID: t.Final[UUIDParameterType] = UUIDParameterType()",
+        "replace_block": "#: A UUID parameter.\nUUID: t.Final[UUIDParameterType] = UUIDParameterType()\n\n\nclass IPAddressType(ParamType[ipaddress.IPv4Address | ipaddress.IPv6Address, str | bytes | ipaddress.IPv4Address | ipaddress.IPv6Address]):\n    \"\"\"A parameter type that validates IPv4 and IPv6 addresses.\"\"\"\n\n    name = \"IP address\"\n\n    def __init__(self, v4_only: bool = False, v6_only: bool = False) -> None:\n        if v4_only and v6_only:\n            raise ValueError(\"v4_only and v6_only cannot both be True.\")\n        self.v4_only = v4_only\n        self.v6_only = v6_only\n        if v4_only:\n            self.name = \"IPv4 address\"\n        elif v6_only:\n            self.name = \"IPv6 address\"\n\n    def convert(\n        self,\n        value: t.Any,\n        param: Parameter | None,\n        ctx: Context | None,\n    ) -> ipaddress.IPv4Address | ipaddress.IPv6Address:\n        if isinstance(value, (ipaddress.IPv4Address, ipaddress.IPv6Address)):\n            if self.v4_only and isinstance(value, ipaddress.IPv6Address):\n                self.fail(f\"{value!r} is not a valid {self.name}.\", param, ctx)\n            if self.v6_only and isinstance(value, ipaddress.IPv4Address):\n                self.fail(f\"{value!r} is not a valid {self.name}.\", param, ctx)\n            return value\n\n        try:\n            res = ipaddress.ip_address(value)\n        except (ValueError, TypeError):\n            self.fail(f\"{value!r} is not a valid {self.name}.\", param, ctx)\n\n        if self.v4_only and isinstance(res, ipaddress.IPv6Address):\n            self.fail(f\"{value!r} is not a valid {self.name}.\", param, ctx)\n        if self.v6_only and isinstance(res, ipaddress.IPv4Address):\n            self.fail(f\"{value!r} is not a valid {self.name}.\", param, ctx)\n\n        return res\n\n\n#: An IP address parameter type.\nIP_ADDRESS: t.Final[IPAddressType] = IPAddressType()"
+      },
+      {
+        "file_path": "src/click/__init__.py",
+        "search_block": "from .types import INT as INT\nfrom .types import IntRange as IntRange\nfrom .types import ParamType as ParamType\nfrom .types import Path as Path\nfrom .types import STRING as STRING\nfrom .types import Tuple as Tuple\nfrom .types import UNPROCESSED as UNPROCESSED\nfrom .types import UUID as UUID",
+        "replace_block": "from .types import INT as INT\nfrom .types import IntRange as IntRange\nfrom .types import IPAddressType as IPAddressType\nfrom .types import ParamType as ParamType\nfrom .types import Path as Path\nfrom .types import STRING as STRING\nfrom .types import Tuple as Tuple\nfrom .types import UNPROCESSED as UNPROCESSED\nfrom .types import UUID as UUID"
+      },
+      {
+        "file_path": "src/click/__init__.py",
+        "search_block": "    if name == \"get_text_stream\":\n        from .utils import _get_text_stream\n\n        warnings.warn(\n            \"'get_text_stream' is deprecated and will be removed in Click 9.0.\",\n            DeprecationWarning,\n            stacklevel=2,\n        )\n        return _get_text_stream\n\n    raise AttributeError(name)",
+        "replace_block": "    if name == \"get_text_stream\":\n        from .utils import _get_text_stream\n\n        warnings.warn(\n            \"'get_text_stream' is deprecated and will be removed in Click 9.0.\",\n            DeprecationWarning,\n            stacklevel=2,\n        )\n        return _get_text_stream\n\n    if name == \"IP_ADDRESS\":\n        from .types import IP_ADDRESS\n        return IP_ADDRESS\n\n    raise AttributeError(name)"
+      }
+    ],
+    "implementation_notes": "Implemented IPAddressType parameter type in src/click/types.py leveraging the standard library ipaddress module. Validated v4_only and v6_only arguments in __init__, implemented proper conversion logic and error handling via self.fail, exported IPAddressType and IP_ADDRESS in click.types and lazily exported IPAddressType and IP_ADDRESS in click.__init__. All acceptance criteria and constraints are fully met."
+  }
+}

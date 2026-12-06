@@ -1,0 +1,109 @@
+FFFFFFF................................................................. [  2%]
+........................................................................ [  5%]
+........................................................................ [  8%]
+.......................................x................................ [ 11%]
+........................................................................ [ 14%]
+........................................................................ [ 17%]
+........................................................................ [ 20%]
+........................................................................ [ 23%]
+........................................................................ [ 26%]
+........................................................................ [ 29%]
+........................................................................ [ 32%]
+........................................................................ [ 35%]
+........................................................................ [ 37%]
+........................................................................ [ 40%]
+........................................................................ [ 43%]
+........................................................................ [ 46%]
+........................................................................ [ 49%]
+........................................................................ [ 52%]
+........................................................................ [ 55%]
+........................................................................ [ 58%]
+........................................................................ [ 61%]
+...........................................sssssssssssssssssssss........ [ 64%]
+..........ss............................................................ [ 67%]
+........................................................................ [ 70%]
+........................................................................ [ 72%]
+..............s......................................................... [ 75%]
+........................................................................ [ 78%]
+........................................................................ [ 81%]
+........................................................................ [ 84%]
+........................................................................ [ 87%]
+........................................................................ [ 90%]
+........................................................................ [ 93%]
+........................................................................ [ 96%]
+........................................................................ [ 99%]
+..................                                                       [100%]
+=================================== FAILURES ===================================
+_________________________ test_export_and_inheritance __________________________
+
+    def test_export_and_inheritance():
+        """COVERS: AC1"""
+>       ValidationErrorCollection = getattr(click.exceptions, "ValidationErrorCollection")
+                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: module 'click.exceptions' has no attribute 'ValidationErrorCollection'
+
+tests/task_factory_generated/test_validation_error_collection.py:10: AttributeError
+_____________________ test_empty_errors_raises_value_error _____________________
+
+    def test_empty_errors_raises_value_error():
+        """COVERS: AC2"""
+>       ValidationErrorCollection = getattr(click.exceptions, "ValidationErrorCollection")
+                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: module 'click.exceptions' has no attribute 'ValidationErrorCollection'
+
+tests/task_factory_generated/test_validation_error_collection.py:22: AttributeError
+_________________________ test_string_errors_wrapping __________________________
+
+    def test_string_errors_wrapping():
+        """COVERS: AC3"""
+>       ValidationErrorCollection = getattr(click.exceptions, "ValidationErrorCollection")
+                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: module 'click.exceptions' has no attribute 'ValidationErrorCollection'
+
+tests/task_factory_generated/test_validation_error_collection.py:32: AttributeError
+________________ test_existing_usage_errors_and_ctx_propagation ________________
+
+    def test_existing_usage_errors_and_ctx_propagation():
+        """COVERS: AC4"""
+>       ValidationErrorCollection = getattr(click.exceptions, "ValidationErrorCollection")
+                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: module 'click.exceptions' has no attribute 'ValidationErrorCollection'
+
+tests/task_factory_generated/test_validation_error_collection.py:44: AttributeError
+_________________________ test_custom_message_override _________________________
+
+    def test_custom_message_override():
+        """COVERS: AC5"""
+>       ValidationErrorCollection = getattr(click.exceptions, "ValidationErrorCollection")
+                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: module 'click.exceptions' has no attribute 'ValidationErrorCollection'
+
+tests/task_factory_generated/test_validation_error_collection.py:63: AttributeError
+_____________________________ test_format_message ______________________________
+
+    def test_format_message():
+        """COVERS: AC6"""
+>       ValidationErrorCollection = getattr(click.exceptions, "ValidationErrorCollection")
+                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: module 'click.exceptions' has no attribute 'ValidationErrorCollection'
+
+tests/task_factory_generated/test_validation_error_collection.py:70: AttributeError
+__________________________ test_clirunner_integration __________________________
+
+    def test_clirunner_integration():
+        """COVERS: AC7"""
+>       ValidationErrorCollection = getattr(click.exceptions, "ValidationErrorCollection")
+                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: module 'click.exceptions' has no attribute 'ValidationErrorCollection'
+
+tests/task_factory_generated/test_validation_error_collection.py:82: AttributeError
+=========================== short test summary info ============================
+FAILED tests/task_factory_generated/test_validation_error_collection.py::test_export_and_inheritance
+FAILED tests/task_factory_generated/test_validation_error_collection.py::test_empty_errors_raises_value_error
+FAILED tests/task_factory_generated/test_validation_error_collection.py::test_string_errors_wrapping
+FAILED tests/task_factory_generated/test_validation_error_collection.py::test_existing_usage_errors_and_ctx_propagation
+FAILED tests/task_factory_generated/test_validation_error_collection.py::test_custom_message_override
+FAILED tests/task_factory_generated/test_validation_error_collection.py::test_format_message
+FAILED tests/task_factory_generated/test_validation_error_collection.py::test_clirunner_integration
+7 failed, 2434 passed, 24 skipped, 31000 deselected, 1 xfailed in 8.65s
+

@@ -1,0 +1,711 @@
+{
+  "schema_version": "1.0",
+  "repository": {
+    "name": "click",
+    "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+    "tag": "8.5.1"
+  },
+  "total_evaluated": 12,
+  "total_passing": 11,
+  "selected_count": 5,
+  "selected_candidates": [
+    {
+      "candidate_id": "CAND_001",
+      "title": "IPAddress Parameter Type for CLI Network Inputs",
+      "category": "param_type",
+      "difficulty": "medium",
+      "problem_statement": "CLI applications accepting network configuration currently require manual ipaddress parsing inside callbacks, missing standard Click ParamType integration and localized error messaging.",
+      "proposed_api_summary": "Expose `IPAddress` in `click.types` and export it in `click.__init__`. Developers pass `type=click.IPAddress(ipv4=True, ipv6=True)` to convert string inputs into `ipaddress.IPv4Address` or `ipaddress.IPv6Address` instances.",
+      "new_symbols": [
+        {
+          "name": "IPAddress",
+          "kind": "class",
+          "module": "click.types",
+          "signature": "IPAddress(ipv4: bool = True, ipv6: bool = True)",
+          "summary": "ParamType subclass that parses and validates IPv4 or IPv6 network address strings into ipaddress module objects."
+        }
+      ],
+      "target_files": [
+        "src/click/types.py",
+        "src/click/__init__.py"
+      ],
+      "acceptance_criteria": [
+        "AC1: Convert valid IPv4 strings to ipaddress.IPv4Address objects when ipv4=True.",
+        "AC2: Convert valid IPv6 strings to ipaddress.IPv6Address objects when ipv6=True.",
+        "AC3: Raise BadParameter with clear error message when input fails ipaddress parsing.",
+        "AC4: Raise BadParameter when ipv4=False and an IPv4 address is provided, or when ipv6=False and an IPv6 address is provided."
+      ],
+      "novelty_rationale": "Click 8.5.1 does not provide an IP address parameter type in click.types; developers currently handle ipaddress parsing manually in callbacks.",
+      "evaluation": {
+        "score": 105,
+        "novelty_status": "novel_with_warnings",
+        "checked_against_live_exports": 87,
+        "checked_against_ast_symbols": 233,
+        "changelog_recent_identifiers_checked": 29,
+        "passed": true,
+        "reasons": [
+          "Additive low-churn category (param_type)",
+          "Well-specified (4 acceptance criteria)"
+        ],
+        "warnings": [
+          "References high-churn APIs: ['Parameter']"
+        ]
+      }
+    },
+    {
+      "candidate_id": "CAND_004",
+      "title": "ASCII and Unicode Table Formatter Utility",
+      "category": "formatting_ui",
+      "difficulty": "hard",
+      "problem_statement": "Commands outputting formatted summary data must build custom column alignment logic or rely on heavy external libraries like tabulate.",
+      "proposed_api_summary": "Expose `format_table` in `click.formatting` and export in `click.__init__`. Formats lists of rows into aligned ASCII or Unicode text tables matching Click's formatting context rules.",
+      "new_symbols": [
+        {
+          "name": "format_table",
+          "kind": "function",
+          "module": "click.formatting",
+          "signature": "format_table(headers: list[str], rows: list[list[Any]], max_width: int | None = None, border_style: str = 'ascii') -> str",
+          "summary": "Formats structured tabular data into aligned multi-column text strings."
+        }
+      ],
+      "target_files": [
+        "src/click/formatting.py",
+        "src/click/__init__.py"
+      ],
+      "acceptance_criteria": [
+        "AC1: Correctly calculates column widths and aligns text elements across rows.",
+        "AC2: Supports header separation and border styles ('ascii', 'unicode', or 'simple').",
+        "AC3: Truncates or wraps cell content cleanly when max_width is exceeded."
+      ],
+      "novelty_rationale": "Click's HelpFormatter formats help options in two columns, but Click lacks a general-purpose multi-column table formatter.",
+      "evaluation": {
+        "score": 100,
+        "novelty_status": "novel_with_warnings",
+        "checked_against_live_exports": 87,
+        "checked_against_ast_symbols": 233,
+        "changelog_recent_identifiers_checked": 29,
+        "passed": true,
+        "reasons": [
+          "Additive low-churn category (formatting_ui)"
+        ],
+        "warnings": [
+          "References high-churn APIs: ['Command']"
+        ]
+      }
+    },
+    {
+      "candidate_id": "CAND_005",
+      "title": "KeyValue Pair Parameter Type",
+      "category": "param_type",
+      "difficulty": "medium",
+      "problem_statement": "CLI tools accepting repeated configuration key-value arguments (e.g. `-e KEY=VAL`) currently require manual string splitting and validation.",
+      "proposed_api_summary": "Expose `KeyValue` in `click.types` and export in `click.__init__`. Converts string inputs like `KEY=VAL` into `(key, value)` tuples or dict entries with configurable delimiters.",
+      "new_symbols": [
+        {
+          "name": "KeyValue",
+          "kind": "class",
+          "module": "click.types",
+          "signature": "KeyValue(delimiter: str = '=', value_type: ParamType[Any] | None = None)",
+          "summary": "ParamType subclass that parses key-value pair strings into (key, value) tuples."
+        }
+      ],
+      "target_files": [
+        "src/click/types.py",
+        "src/click/__init__.py"
+      ],
+      "acceptance_criteria": [
+        "AC1: Splits input strings on the specified delimiter into key and value string pairs.",
+        "AC2: Applies inner value_type ParamType conversion to value component when value_type is provided.",
+        "AC3: Raises BadParameter if input does not contain delimiter."
+      ],
+      "novelty_rationale": "Click 8.5.1 has Tuple type for positional sequences but no KeyValue parser for key-value options.",
+      "evaluation": {
+        "score": 100,
+        "novelty_status": "novel_with_warnings",
+        "checked_against_live_exports": 87,
+        "checked_against_ast_symbols": 233,
+        "changelog_recent_identifiers_checked": 29,
+        "passed": true,
+        "reasons": [
+          "Additive low-churn category (param_type)"
+        ],
+        "warnings": [
+          "References high-churn APIs: ['Parameter']"
+        ]
+      }
+    },
+    {
+      "candidate_id": "CAND_007",
+      "title": "Aggregate Exception Class for Batch Validation Errors",
+      "category": "exception_handling",
+      "difficulty": "medium",
+      "problem_statement": "When validating multiple command options or performing multi-step CLI operations, commands can only abort on the first error instead of aggregating errors into a single structured report.",
+      "proposed_api_summary": "Expose `AggregateError` in `click.exceptions` and export in `click.__init__`. Allows collecting multiple `ClickException` instances and formatting them cleanly in stderr.",
+      "new_symbols": [
+        {
+          "name": "AggregateError",
+          "kind": "class",
+          "module": "click.exceptions",
+          "signature": "AggregateError(errors: list[ClickException], message: str = 'Multiple errors occurred:')",
+          "summary": "ClickException subclass that aggregates and formats multiple underlying ClickException instances."
+        }
+      ],
+      "target_files": [
+        "src/click/exceptions.py",
+        "src/click/__init__.py"
+      ],
+      "acceptance_criteria": [
+        "AC1: Inherits from ClickException and stores a list of ClickException objects.",
+        "AC2: Formats output by presenting the top-level message followed by bullet points for each child exception.",
+        "AC3: Preserves non-zero exit_code (defaulting to 1)."
+      ],
+      "novelty_rationale": "Click 8.5.1 exception types (UsageError, BadParameter, FileError) handle single error messages only.",
+      "evaluation": {
+        "score": 80,
+        "novelty_status": "novel_with_warnings",
+        "checked_against_live_exports": 87,
+        "checked_against_ast_symbols": 233,
+        "changelog_recent_identifiers_checked": 29,
+        "passed": true,
+        "reasons": [],
+        "warnings": [
+          "References high-churn APIs: ['Command', 'Option']"
+        ]
+      }
+    },
+    {
+      "candidate_id": "CAND_008",
+      "title": "Environment Variable String Expansion Helper",
+      "category": "utility",
+      "difficulty": "medium",
+      "problem_statement": "CLI tools accepting string configuration inputs often need to expand environment variables with default fallback syntax (e.g. `${VAR:-default}`), requiring custom regex parsing.",
+      "proposed_api_summary": "Expose `expand_envvars` in `click.utils` and export in `click.__init__`. Parses and expands variable references in strings using specified mappings or `os.environ` with fallback support.",
+      "new_symbols": [
+        {
+          "name": "expand_envvars",
+          "kind": "function",
+          "module": "click.utils",
+          "signature": "expand_envvars(value: str, env: dict[str, str] | None = None, allow_defaults: bool = True) -> str",
+          "summary": "Expands environment variable patterns like $VAR and ${VAR:-default} within string inputs."
+        }
+      ],
+      "target_files": [
+        "src/click/utils.py",
+        "src/click/__init__.py"
+      ],
+      "acceptance_criteria": [
+        "AC1: Replaces simple $VAR and ${VAR} placeholders using env dictionary or os.environ.",
+        "AC2: Supports default fallback expressions like ${VAR:-fallback} when VAR is unset or empty.",
+        "AC3: Escapes double dollar signs '$$' as literal '$'."
+      ],
+      "novelty_rationale": "Click 8.5.1 relies on stdlib os.path.expandvars in auto-envvar loading, but lacks custom placeholder fallback expansion.",
+      "evaluation": {
+        "score": 110,
+        "novelty_status": "novel",
+        "checked_against_live_exports": 87,
+        "checked_against_ast_symbols": 233,
+        "changelog_recent_identifiers_checked": 29,
+        "passed": true,
+        "reasons": [
+          "Additive low-churn category (utility)"
+        ],
+        "warnings": []
+      }
+    }
+  ],
+  "all_evaluated": [
+    {
+      "candidate_id": "CAND_008",
+      "title": "Environment Variable String Expansion Helper",
+      "category": "utility",
+      "difficulty": "medium",
+      "problem_statement": "CLI tools accepting string configuration inputs often need to expand environment variables with default fallback syntax (e.g. `${VAR:-default}`), requiring custom regex parsing.",
+      "proposed_api_summary": "Expose `expand_envvars` in `click.utils` and export in `click.__init__`. Parses and expands variable references in strings using specified mappings or `os.environ` with fallback support.",
+      "new_symbols": [
+        {
+          "name": "expand_envvars",
+          "kind": "function",
+          "module": "click.utils",
+          "signature": "expand_envvars(value: str, env: dict[str, str] | None = None, allow_defaults: bool = True) -> str",
+          "summary": "Expands environment variable patterns like $VAR and ${VAR:-default} within string inputs."
+        }
+      ],
+      "target_files": [
+        "src/click/utils.py",
+        "src/click/__init__.py"
+      ],
+      "acceptance_criteria": [
+        "AC1: Replaces simple $VAR and ${VAR} placeholders using env dictionary or os.environ.",
+        "AC2: Supports default fallback expressions like ${VAR:-fallback} when VAR is unset or empty.",
+        "AC3: Escapes double dollar signs '$$' as literal '$'."
+      ],
+      "novelty_rationale": "Click 8.5.1 relies on stdlib os.path.expandvars in auto-envvar loading, but lacks custom placeholder fallback expansion.",
+      "evaluation": {
+        "score": 110,
+        "novelty_status": "novel",
+        "checked_against_live_exports": 87,
+        "checked_against_ast_symbols": 233,
+        "changelog_recent_identifiers_checked": 29,
+        "passed": true,
+        "reasons": [
+          "Additive low-churn category (utility)"
+        ],
+        "warnings": []
+      }
+    },
+    {
+      "candidate_id": "CAND_001",
+      "title": "IPAddress Parameter Type for CLI Network Inputs",
+      "category": "param_type",
+      "difficulty": "medium",
+      "problem_statement": "CLI applications accepting network configuration currently require manual ipaddress parsing inside callbacks, missing standard Click ParamType integration and localized error messaging.",
+      "proposed_api_summary": "Expose `IPAddress` in `click.types` and export it in `click.__init__`. Developers pass `type=click.IPAddress(ipv4=True, ipv6=True)` to convert string inputs into `ipaddress.IPv4Address` or `ipaddress.IPv6Address` instances.",
+      "new_symbols": [
+        {
+          "name": "IPAddress",
+          "kind": "class",
+          "module": "click.types",
+          "signature": "IPAddress(ipv4: bool = True, ipv6: bool = True)",
+          "summary": "ParamType subclass that parses and validates IPv4 or IPv6 network address strings into ipaddress module objects."
+        }
+      ],
+      "target_files": [
+        "src/click/types.py",
+        "src/click/__init__.py"
+      ],
+      "acceptance_criteria": [
+        "AC1: Convert valid IPv4 strings to ipaddress.IPv4Address objects when ipv4=True.",
+        "AC2: Convert valid IPv6 strings to ipaddress.IPv6Address objects when ipv6=True.",
+        "AC3: Raise BadParameter with clear error message when input fails ipaddress parsing.",
+        "AC4: Raise BadParameter when ipv4=False and an IPv4 address is provided, or when ipv6=False and an IPv6 address is provided."
+      ],
+      "novelty_rationale": "Click 8.5.1 does not provide an IP address parameter type in click.types; developers currently handle ipaddress parsing manually in callbacks.",
+      "evaluation": {
+        "score": 105,
+        "novelty_status": "novel_with_warnings",
+        "checked_against_live_exports": 87,
+        "checked_against_ast_symbols": 233,
+        "changelog_recent_identifiers_checked": 29,
+        "passed": true,
+        "reasons": [
+          "Additive low-churn category (param_type)",
+          "Well-specified (4 acceptance criteria)"
+        ],
+        "warnings": [
+          "References high-churn APIs: ['Parameter']"
+        ]
+      }
+    },
+    {
+      "candidate_id": "CAND_004",
+      "title": "ASCII and Unicode Table Formatter Utility",
+      "category": "formatting_ui",
+      "difficulty": "hard",
+      "problem_statement": "Commands outputting formatted summary data must build custom column alignment logic or rely on heavy external libraries like tabulate.",
+      "proposed_api_summary": "Expose `format_table` in `click.formatting` and export in `click.__init__`. Formats lists of rows into aligned ASCII or Unicode text tables matching Click's formatting context rules.",
+      "new_symbols": [
+        {
+          "name": "format_table",
+          "kind": "function",
+          "module": "click.formatting",
+          "signature": "format_table(headers: list[str], rows: list[list[Any]], max_width: int | None = None, border_style: str = 'ascii') -> str",
+          "summary": "Formats structured tabular data into aligned multi-column text strings."
+        }
+      ],
+      "target_files": [
+        "src/click/formatting.py",
+        "src/click/__init__.py"
+      ],
+      "acceptance_criteria": [
+        "AC1: Correctly calculates column widths and aligns text elements across rows.",
+        "AC2: Supports header separation and border styles ('ascii', 'unicode', or 'simple').",
+        "AC3: Truncates or wraps cell content cleanly when max_width is exceeded."
+      ],
+      "novelty_rationale": "Click's HelpFormatter formats help options in two columns, but Click lacks a general-purpose multi-column table formatter.",
+      "evaluation": {
+        "score": 100,
+        "novelty_status": "novel_with_warnings",
+        "checked_against_live_exports": 87,
+        "checked_against_ast_symbols": 233,
+        "changelog_recent_identifiers_checked": 29,
+        "passed": true,
+        "reasons": [
+          "Additive low-churn category (formatting_ui)"
+        ],
+        "warnings": [
+          "References high-churn APIs: ['Command']"
+        ]
+      }
+    },
+    {
+      "candidate_id": "CAND_005",
+      "title": "KeyValue Pair Parameter Type",
+      "category": "param_type",
+      "difficulty": "medium",
+      "problem_statement": "CLI tools accepting repeated configuration key-value arguments (e.g. `-e KEY=VAL`) currently require manual string splitting and validation.",
+      "proposed_api_summary": "Expose `KeyValue` in `click.types` and export in `click.__init__`. Converts string inputs like `KEY=VAL` into `(key, value)` tuples or dict entries with configurable delimiters.",
+      "new_symbols": [
+        {
+          "name": "KeyValue",
+          "kind": "class",
+          "module": "click.types",
+          "signature": "KeyValue(delimiter: str = '=', value_type: ParamType[Any] | None = None)",
+          "summary": "ParamType subclass that parses key-value pair strings into (key, value) tuples."
+        }
+      ],
+      "target_files": [
+        "src/click/types.py",
+        "src/click/__init__.py"
+      ],
+      "acceptance_criteria": [
+        "AC1: Splits input strings on the specified delimiter into key and value string pairs.",
+        "AC2: Applies inner value_type ParamType conversion to value component when value_type is provided.",
+        "AC3: Raises BadParameter if input does not contain delimiter."
+      ],
+      "novelty_rationale": "Click 8.5.1 has Tuple type for positional sequences but no KeyValue parser for key-value options.",
+      "evaluation": {
+        "score": 100,
+        "novelty_status": "novel_with_warnings",
+        "checked_against_live_exports": 87,
+        "checked_against_ast_symbols": 233,
+        "changelog_recent_identifiers_checked": 29,
+        "passed": true,
+        "reasons": [
+          "Additive low-churn category (param_type)"
+        ],
+        "warnings": [
+          "References high-churn APIs: ['Parameter']"
+        ]
+      }
+    },
+    {
+      "candidate_id": "CAND_006",
+      "title": "Tree Graph Visual Formatter",
+      "category": "formatting_ui",
+      "difficulty": "hard",
+      "problem_statement": "CLI utilities displaying hierarchical data (command groups, directory trees, dependency trees) have no standard visual tree formatting helper.",
+      "proposed_api_summary": "Expose `format_tree` in `click.formatting` and export in `click.__init__`. Formats nested dictionary or tree node structures into visual tree strings using box-drawing characters.",
+      "new_symbols": [
+        {
+          "name": "format_tree",
+          "kind": "function",
+          "module": "click.formatting",
+          "signature": "format_tree(node: dict[str, Any] | str, label_key: str = 'name', children_key: str = 'children', ascii_only: bool = False) -> str",
+          "summary": "Generates a styled hierarchical tree representation of nested dict structures."
+        }
+      ],
+      "target_files": [
+        "src/click/formatting.py",
+        "src/click/__init__.py"
+      ],
+      "acceptance_criteria": [
+        "AC1: Renders root node and child branches using box-drawing characters ('├── ', '└── ', '│   ').",
+        "AC2: Renders clean ASCII fallback branches ('|-- ', '`-- ', '|   ') when ascii_only=True.",
+        "AC3: Handles deeply nested hierarchies and empty child nodes deterministically."
+      ],
+      "novelty_rationale": "Click 8.5.1 provides wrap_text and HelpFormatter, but no tree graph formatting utilities.",
+      "evaluation": {
+        "score": 100,
+        "novelty_status": "novel_with_warnings",
+        "checked_against_live_exports": 87,
+        "checked_against_ast_symbols": 233,
+        "changelog_recent_identifiers_checked": 29,
+        "passed": true,
+        "reasons": [
+          "Additive low-churn category (formatting_ui)"
+        ],
+        "warnings": [
+          "References high-churn APIs: ['Command']"
+        ]
+      }
+    },
+    {
+      "candidate_id": "CAND_009",
+      "title": "TimeDelta Parameter Type for Duration Inputs",
+      "category": "param_type",
+      "difficulty": "medium",
+      "problem_statement": "CLI parameters taking time intervals (e.g. timeouts, cache TTLs) require string inputs like '10m', '2h30m' to be manually converted into timedelta objects.",
+      "proposed_api_summary": "Expose `TimeDelta` in `click.types` and export in `click.__init__`. Parses human duration strings into standard Python `datetime.timedelta` objects.",
+      "new_symbols": [
+        {
+          "name": "TimeDelta",
+          "kind": "class",
+          "module": "click.types",
+          "signature": "TimeDelta(min: timedelta | None = None, max: timedelta | None = None)",
+          "summary": "ParamType subclass that parses duration strings (e.g. '10s', '5m', '2h') into datetime.timedelta objects."
+        }
+      ],
+      "target_files": [
+        "src/click/types.py",
+        "src/click/__init__.py"
+      ],
+      "acceptance_criteria": [
+        "AC1: Converts duration strings with units s (seconds), m (minutes), h (hours), d (days) into datetime.timedelta objects.",
+        "AC2: Supports combined component strings such as '1h30m10s'.",
+        "AC3: Raises BadParameter when string format is invalid or when value falls outside min/max bounds."
+      ],
+      "novelty_rationale": "Click 8.5.1 provides DateTime for fixed timestamps, but does not provide a TimeDelta type for relative durations.",
+      "evaluation": {
+        "score": 100,
+        "novelty_status": "novel_with_warnings",
+        "checked_against_live_exports": 87,
+        "checked_against_ast_symbols": 233,
+        "changelog_recent_identifiers_checked": 29,
+        "passed": true,
+        "reasons": [
+          "Additive low-churn category (param_type)"
+        ],
+        "warnings": [
+          "References high-churn APIs: ['Parameter']"
+        ]
+      }
+    },
+    {
+      "candidate_id": "CAND_011",
+      "title": "Key-Value Summary Formatting Helper",
+      "category": "formatting_ui",
+      "difficulty": "medium",
+      "problem_statement": "Displaying aligned key-value summary lines in CLI outputs (such as inspection command output) requires custom format string calculation.",
+      "proposed_api_summary": "Expose `format_key_values` in `click.formatting` and export in `click.__init__`. Formats key-value mappings into indented, colon-aligned text blocks matching standard Click help styling.",
+      "new_symbols": [
+        {
+          "name": "format_key_values",
+          "kind": "function",
+          "module": "click.formatting",
+          "signature": "format_key_values(items: dict[str, Any] | list[tuple[str, Any]], indent: int = 2, max_width: int | None = None) -> str",
+          "summary": "Formats key-value pairs into left-aligned colon-separated summary text."
+        }
+      ],
+      "target_files": [
+        "src/click/formatting.py",
+        "src/click/__init__.py"
+      ],
+      "acceptance_criteria": [
+        "AC1: Calculates column offset so all colons/values align cleanly across items.",
+        "AC2: Wraps long values cleanly according to max_width.",
+        "AC3: Indents lines by the specified indent step."
+      ],
+      "novelty_rationale": "Click 8.5.1 HelpFormatter formats help options in two columns, but lacks a standalone function for arbitrary key-value dict formatting.",
+      "evaluation": {
+        "score": 100,
+        "novelty_status": "novel_with_warnings",
+        "checked_against_live_exports": 87,
+        "checked_against_ast_symbols": 233,
+        "changelog_recent_identifiers_checked": 29,
+        "passed": true,
+        "reasons": [
+          "Additive low-churn category (formatting_ui)"
+        ],
+        "warnings": [
+          "References high-churn APIs: ['Command']"
+        ]
+      }
+    },
+    {
+      "candidate_id": "CAND_002",
+      "title": "Regex Parameter Type for Pattern Validation",
+      "category": "param_type",
+      "difficulty": "medium",
+      "problem_statement": "CLI options and arguments frequently need pattern matching (e.g. semver versions, alphanumeric IDs), but Click lacks a regex parameter type with custom error hints.",
+      "proposed_api_summary": "Expose `Regex` in `click.types` and export in `click.__init__`. Developers instantiate `click.Regex(r'^[a-z]+$', flags=re.IGNORECASE, return_match=False)` to validate and optionally return `re.Match` objects.",
+      "new_symbols": [
+        {
+          "name": "Regex",
+          "kind": "class",
+          "module": "click.types",
+          "signature": "Regex(pattern: str | re.Pattern[str], flags: int = 0, return_match: bool = False)",
+          "summary": "ParamType subclass that validates input strings against a regular expression pattern."
+        }
+      ],
+      "target_files": [
+        "src/click/types.py",
+        "src/click/__init__.py"
+      ],
+      "acceptance_criteria": [
+        "AC1: Successfully converts and returns strings matching the regular expression.",
+        "AC2: Returns re.Match object when return_match=True upon successful match.",
+        "AC3: Supports both string patterns and compiled re.Pattern objects in constructor.",
+        "AC4: Raises BadParameter detailing pattern mismatch when value does not match regex."
+      ],
+      "novelty_rationale": "Click 8.5.1 provides Choice and Path types but no regex pattern validation type in click.types.",
+      "evaluation": {
+        "score": 95,
+        "novelty_status": "novel_with_warnings",
+        "checked_against_live_exports": 87,
+        "checked_against_ast_symbols": 233,
+        "changelog_recent_identifiers_checked": 29,
+        "passed": true,
+        "reasons": [
+          "Additive low-churn category (param_type)",
+          "Well-specified (4 acceptance criteria)"
+        ],
+        "warnings": [
+          "References high-churn APIs: ['Option', 'Parameter']"
+        ]
+      }
+    },
+    {
+      "candidate_id": "CAND_012",
+      "title": "ByteSize Parameter Type for Data Capacity Inputs",
+      "category": "param_type",
+      "difficulty": "medium",
+      "problem_statement": "CLI options specifying buffer sizes, memory limits, or file size thresholds (e.g. '500MB', '2GiB') must be parsed manually from string to integer byte counts.",
+      "proposed_api_summary": "Expose `ByteSize` in `click.types` and export in `click.__init__`. Converts string input with units (KB, MB, GB, KiB, MiB, GiB) into integer byte counts.",
+      "new_symbols": [
+        {
+          "name": "ByteSize",
+          "kind": "class",
+          "module": "click.types",
+          "signature": "ByteSize(binary: bool = False, min: int | None = None, max: int | None = None)",
+          "summary": "ParamType subclass that parses human-readable byte size strings into integer byte values."
+        }
+      ],
+      "target_files": [
+        "src/click/types.py",
+        "src/click/__init__.py"
+      ],
+      "acceptance_criteria": [
+        "AC1: Converts metric unit strings (e.g., '100KB' -> 100,000 bytes or '1MB' -> 1,000,000 bytes) when binary=False.",
+        "AC2: Converts binary unit strings (e.g., '1KiB' -> 1024 bytes or '1MiB' -> 1,048,576 bytes) or uses 1024 base when binary=True.",
+        "AC3: Accepts pure integer string values without units as raw byte values.",
+        "AC4: Raises BadParameter when unit string is unparseable or value violates min/max constraints."
+      ],
+      "novelty_rationale": "Click 8.5.1 has IntRange and FloatRange, but no ByteSize ParamType for parsing storage/memory capacity values.",
+      "evaluation": {
+        "score": 95,
+        "novelty_status": "novel_with_warnings",
+        "checked_against_live_exports": 87,
+        "checked_against_ast_symbols": 233,
+        "changelog_recent_identifiers_checked": 29,
+        "passed": true,
+        "reasons": [
+          "Additive low-churn category (param_type)",
+          "Well-specified (4 acceptance criteria)"
+        ],
+        "warnings": [
+          "References high-churn APIs: ['Option', 'Parameter']"
+        ]
+      }
+    },
+    {
+      "candidate_id": "CAND_003",
+      "title": "JSON Parameter Type for Direct Structured Input Parsing",
+      "category": "param_type",
+      "difficulty": "medium",
+      "problem_statement": "Passing structured config data or payload overrides via CLI requires standard string parameters and boilerplate `json.loads` error handling in command callbacks.",
+      "proposed_api_summary": "Expose `JSONParamType` (or `JSON`) in `click.types` exported via `click.__init__`. Allows parsing direct JSON strings into decoded Python dicts/lists with `BadParameter` exceptions on JSONDecodeError.",
+      "new_symbols": [
+        {
+          "name": "JSON",
+          "kind": "class",
+          "module": "click.types",
+          "signature": "JSON(require_dict: bool = False)",
+          "summary": "ParamType subclass that parses JSON formatted string inputs into Python objects."
+        }
+      ],
+      "target_files": [
+        "src/click/types.py",
+        "src/click/__init__.py"
+      ],
+      "acceptance_criteria": [
+        "AC1: Converts valid JSON strings (e.g. '{\"key\": \"val\"}') into Python dict or list structures.",
+        "AC2: Raises BadParameter containing JSON syntax error line and column information when parsing fails.",
+        "AC3: When require_dict=True, raises BadParameter if decoded object is not a dict (e.g. JSON array or scalar)."
+      ],
+      "novelty_rationale": "Click 8.5.1 does not offer a native JSON ParamType for parsing structured options.",
+      "evaluation": {
+        "score": 90,
+        "novelty_status": "novel_with_warnings",
+        "checked_against_live_exports": 87,
+        "checked_against_ast_symbols": 233,
+        "changelog_recent_identifiers_checked": 29,
+        "passed": true,
+        "reasons": [
+          "Additive low-churn category (param_type)"
+        ],
+        "warnings": [
+          "References high-churn APIs: ['Command', 'Parameter']"
+        ]
+      }
+    },
+    {
+      "candidate_id": "CAND_007",
+      "title": "Aggregate Exception Class for Batch Validation Errors",
+      "category": "exception_handling",
+      "difficulty": "medium",
+      "problem_statement": "When validating multiple command options or performing multi-step CLI operations, commands can only abort on the first error instead of aggregating errors into a single structured report.",
+      "proposed_api_summary": "Expose `AggregateError` in `click.exceptions` and export in `click.__init__`. Allows collecting multiple `ClickException` instances and formatting them cleanly in stderr.",
+      "new_symbols": [
+        {
+          "name": "AggregateError",
+          "kind": "class",
+          "module": "click.exceptions",
+          "signature": "AggregateError(errors: list[ClickException], message: str = 'Multiple errors occurred:')",
+          "summary": "ClickException subclass that aggregates and formats multiple underlying ClickException instances."
+        }
+      ],
+      "target_files": [
+        "src/click/exceptions.py",
+        "src/click/__init__.py"
+      ],
+      "acceptance_criteria": [
+        "AC1: Inherits from ClickException and stores a list of ClickException objects.",
+        "AC2: Formats output by presenting the top-level message followed by bullet points for each child exception.",
+        "AC3: Preserves non-zero exit_code (defaulting to 1)."
+      ],
+      "novelty_rationale": "Click 8.5.1 exception types (UsageError, BadParameter, FileError) handle single error messages only.",
+      "evaluation": {
+        "score": 80,
+        "novelty_status": "novel_with_warnings",
+        "checked_against_live_exports": 87,
+        "checked_against_ast_symbols": 233,
+        "changelog_recent_identifiers_checked": 29,
+        "passed": true,
+        "reasons": [],
+        "warnings": [
+          "References high-churn APIs: ['Command', 'Option']"
+        ]
+      }
+    },
+    {
+      "candidate_id": "CAND_010",
+      "title": "Deprecated Option Decorator Helper",
+      "category": "decorator_extension",
+      "difficulty": "medium",
+      "problem_statement": "Adding deprecation warnings to CLI options currently requires modifying Option instantiation or attaching custom eager callbacks manually for each option.",
+      "proposed_api_summary": "Expose `deprecated_option` in `click.decorators` and export in `click.__init__`. Syntactic helper that decorates a command to declare a deprecated option with stderr warning message printing upon use.",
+      "new_symbols": [
+        {
+          "name": "deprecated_option",
+          "kind": "function",
+          "module": "click.decorators",
+          "signature": "deprecated_option(*param_decls: str, message: str | None = None, **kwargs: Any) -> Callable[[FC], FC]",
+          "summary": "Decorator that adds an Option marked as deprecated with custom warning callback on invocation."
+        }
+      ],
+      "target_files": [
+        "src/click/decorators.py",
+        "src/click/__init__.py"
+      ],
+      "acceptance_criteria": [
+        "AC1: Adds an Option parameter to the command with deprecated=True.",
+        "AC2: Emits styled warning message to stderr when the deprecated option is passed on CLI execution.",
+        "AC3: Passes standard kwargs (e.g., type, help, default) through to the option builder."
+      ],
+      "novelty_rationale": "Click 8.5.0 added deprecated parameter support to Option, but lacks a dedicated convenience decorator function for deprecated options.",
+      "evaluation": {
+        "score": 60,
+        "novelty_status": "novel_with_warnings",
+        "checked_against_live_exports": 87,
+        "checked_against_ast_symbols": 233,
+        "changelog_recent_identifiers_checked": 29,
+        "passed": false,
+        "reasons": [],
+        "warnings": [
+          "Touches decorators.py which couples closely to high-churn Command/Option",
+          "References high-churn APIs: ['Command', 'Option']"
+        ]
+      }
+    }
+  ]
+}

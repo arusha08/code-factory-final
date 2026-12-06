@@ -1,0 +1,12 @@
+{
+    "task": {
+        "path": "output\\harbor-smoke"
+    },
+    "trial_name": "harbor-smoke__LRTQyA5",
+    "trials_dir": "output\\harbor-oracle\\2026-12-03__18-27-52",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "job_id": "4e6dcbbc-a6ac-4f3c-b5fd-9cf2e438d0af"
+}

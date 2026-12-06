@@ -1,0 +1,115 @@
+FFFFFFF................................................................. [  2%]
+........................................................................ [  5%]
+........................................................................ [  8%]
+.......................................x................................ [ 11%]
+........................................................................ [ 14%]
+........................................................................ [ 17%]
+........................................................................ [ 20%]
+........................................................................ [ 23%]
+........................................................................ [ 26%]
+........................................................................ [ 29%]
+........................................................................ [ 32%]
+........................................................................ [ 35%]
+........................................................................ [ 37%]
+........................................................................ [ 40%]
+........................................................................ [ 43%]
+........................................................................ [ 46%]
+........................................................................ [ 49%]
+........................................................................ [ 52%]
+........................................................................ [ 55%]
+........................................................................ [ 58%]
+........................................................................ [ 61%]
+...........................................sssssssssssssssssssss........ [ 64%]
+..........ss............................................................ [ 67%]
+........................................................................ [ 70%]
+........................................................................ [ 72%]
+..............s......................................................... [ 75%]
+........................................................................ [ 78%]
+........................................................................ [ 81%]
+........................................................................ [ 84%]
+........................................................................ [ 87%]
+........................................................................ [ 90%]
+........................................................................ [ 93%]
+........................................................................ [ 96%]
+........................................................................ [ 99%]
+..................                                                       [100%]
+=================================== FAILURES ===================================
+_________________ test_aggregate_error_inheritance_and_export __________________
+
+    def test_aggregate_error_inheritance_and_export():
+        """COVERS: AC1"""
+>       assert hasattr(click, "AggregateError")
+E       AssertionError: assert False
+E        +  where False = hasattr(click, 'AggregateError')
+
+tests/task_factory_generated/test_aggregate_error.py:7: AssertionError
+_________________ test_aggregate_error_default_initialization __________________
+
+    def test_aggregate_error_default_initialization():
+        """COVERS: AC2"""
+>       exc = click.exceptions.AggregateError()
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: module 'click.exceptions' has no attribute 'AggregateError'
+
+tests/task_factory_generated/test_aggregate_error.py:15: AttributeError
+_______________ test_aggregate_error_with_valid_child_exceptions _______________
+
+    def test_aggregate_error_with_valid_child_exceptions():
+        """COVERS: AC3"""
+        err1 = click.exceptions.BadParameter("Missing parameter")
+        err2 = click.exceptions.BadParameter("Must be an integer")
+>       exc = click.exceptions.AggregateError(errors=[err1, err2], message="Custom title:")
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: module 'click.exceptions' has no attribute 'AggregateError'
+
+tests/task_factory_generated/test_aggregate_error.py:23: AttributeError
+__________________ test_aggregate_error_format_message_empty ___________________
+
+    def test_aggregate_error_format_message_empty():
+        """COVERS: AC4"""
+>       exc = click.exceptions.AggregateError(errors=[], message="No errors here")
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: module 'click.exceptions' has no attribute 'AggregateError'
+
+tests/task_factory_generated/test_aggregate_error.py:29: AttributeError
+______________ test_aggregate_error_format_message_with_children _______________
+
+    def test_aggregate_error_format_message_with_children():
+        """COVERS: AC5"""
+        err1 = click.exceptions.BadParameter("Missing parameter", param_hint="--foo")
+        err2 = click.exceptions.BadParameter("Must be an integer", param_hint="--bar")
+>       exc = click.exceptions.AggregateError(errors=[err1, err2])
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: module 'click.exceptions' has no attribute 'AggregateError'
+
+tests/task_factory_generated/test_aggregate_error.py:36: AttributeError
+__________________ test_aggregate_error_type_validation_error __________________
+
+    def test_aggregate_error_type_validation_error():
+        """COVERS: AC6"""
+        try:
+>           click.exceptions.AggregateError(errors=["not a ClickException"])
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           AttributeError: module 'click.exceptions' has no attribute 'AggregateError'
+
+tests/task_factory_generated/test_aggregate_error.py:48: AttributeError
+___________________ test_aggregate_error_exit_code_and_show ____________________
+
+    def test_aggregate_error_exit_code_and_show():
+        """COVERS: AC7"""
+        err1 = click.exceptions.BadParameter("Invalid foo", param_hint="--foo")
+>       exc = click.exceptions.AggregateError(errors=[err1])
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: module 'click.exceptions' has no attribute 'AggregateError'
+
+tests/task_factory_generated/test_aggregate_error.py:57: AttributeError
+=========================== short test summary info ============================
+FAILED tests/task_factory_generated/test_aggregate_error.py::test_aggregate_error_inheritance_and_export
+FAILED tests/task_factory_generated/test_aggregate_error.py::test_aggregate_error_default_initialization
+FAILED tests/task_factory_generated/test_aggregate_error.py::test_aggregate_error_with_valid_child_exceptions
+FAILED tests/task_factory_generated/test_aggregate_error.py::test_aggregate_error_format_message_empty
+FAILED tests/task_factory_generated/test_aggregate_error.py::test_aggregate_error_format_message_with_children
+FAILED tests/task_factory_generated/test_aggregate_error.py::test_aggregate_error_type_validation_error
+FAILED tests/task_factory_generated/test_aggregate_error.py::test_aggregate_error_exit_code_and_show
+7 failed, 2434 passed, 24 skipped, 31000 deselected, 1 xfailed in 9.61s
+

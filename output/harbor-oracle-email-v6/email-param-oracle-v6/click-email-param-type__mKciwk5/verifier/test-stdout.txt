@@ -1,0 +1,11 @@
+===== LOGS =====
+total 16
+drwxr-xr-x 4 root root 4096 Dec  4 13:04 .
+drwxr-xr-x 1 root root 4096 Dec  4 13:04 ..
+drwxrwxrwx 2 root root 4096 Dec  4 13:04 artifacts
+drwxrwxrwx 2 root root 4096 Dec  4 13:04 verifier
+===== ARTIFACTS =====
+/logs/artifacts
+===== CLICK SOURCE =====
+===== INSTALLED CLICK =====
+/tmp/click/src/click/__init__.py

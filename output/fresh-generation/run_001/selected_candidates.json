@@ -1,0 +1,83 @@
+{
+  "selected_count": 2,
+  "selected_candidates": [
+    {
+      "candidate_id": "CAND_001",
+      "title": "IPAddressType",
+      "category": "param_type",
+      "difficulty": "medium",
+      "problem_statement": "Developers frequently need to validate and convert CLI inputs into IPv4 or IPv6 objects, currently requiring manual validation in callbacks.",
+      "proposed_api_summary": "Add IPAddressType to click.types, exported in click.__init__.",
+      "new_symbols": [
+        {
+          "name": "IPAddressType",
+          "kind": "class",
+          "module": "click.types",
+          "signature": "class IPAddressType(ParamType)",
+          "summary": "Validates and converts input strings into ipaddress.IPv4Address or IPv6Address objects."
+        }
+      ],
+      "target_files": [
+        "src/click/types.py",
+        "src/click/__init__.py"
+      ],
+      "acceptance_criteria": [
+        "AC1: Converts valid IPv4/IPv6 strings to objects.",
+        "AC2: Raises BadParameter for invalid IP formats.",
+        "AC3: Integrates seamlessly with click.option(type=IPAddressType())."
+      ],
+      "novelty_rationale": "Click currently lacks built-in network address validation types.",
+      "evaluation": {
+        "score": 110,
+        "novelty_status": "novel",
+        "checked_against_live_exports": 87,
+        "checked_against_ast_symbols": 233,
+        "changelog_recent_identifiers_checked": 29,
+        "passed": true,
+        "reasons": [
+          "Additive low-churn category (param_type)"
+        ],
+        "warnings": []
+      }
+    },
+    {
+      "candidate_id": "CAND_003",
+      "title": "SecretType",
+      "category": "param_type",
+      "difficulty": "medium",
+      "problem_statement": "Sensitive data like API keys should not be logged or displayed in cleartext in help/error messages.",
+      "proposed_api_summary": "Add SecretType to click.types, which masks values in string representations.",
+      "new_symbols": [
+        {
+          "name": "SecretType",
+          "kind": "class",
+          "module": "click.types",
+          "signature": "class SecretType(ParamType)",
+          "summary": "A wrapper type that masks its value in __repr__ and __str__."
+        }
+      ],
+      "target_files": [
+        "src/click/types.py",
+        "src/click/__init__.py"
+      ],
+      "acceptance_criteria": [
+        "AC1: Value is stored but masked in logs.",
+        "AC2: Compatible with prompt=True.",
+        "AC3: Prevents accidental exposure in error messages."
+      ],
+      "novelty_rationale": "Existing types do not provide built-in masking for sensitive data.",
+      "evaluation": {
+        "score": 110,
+        "novelty_status": "novel",
+        "checked_against_live_exports": 87,
+        "checked_against_ast_symbols": 233,
+        "changelog_recent_identifiers_checked": 29,
+        "passed": true,
+        "reasons": [
+          "Additive low-churn category (param_type)"
+        ],
+        "warnings": []
+      }
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "stage": "solution",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "input_tokens": 4849,
+  "output_tokens": 855,
+  "data": {
+    "hunks": [
+      {
+        "file_path": "src/click/exceptions.py",
+        "search_block": "class Exit(RuntimeError):\n    \"\"\"An exception that indicates that the application should exit with some\n    status code.\n\n    :param code: the status code to exit with.\n    \"\"\"\n\n    __slots__ = (\"exit_code\",)\n\n    exit_code: t.Final[int]\n\n    def __init__(self, code: int = 0) -> None:\n        self.exit_code = code",
+        "replace_block": "class Exit(RuntimeError):\n    \"\"\"An exception that indicates that the application should exit with some\n    status code.\n\n    :param code: the status code to exit with.\n    \"\"\"\n\n    __slots__ = (\"exit_code\",)\n\n    exit_code: t.Final[int]\n\n    def __init__(self, code: int = 0) -> None:\n        self.exit_code = code\n\n\nclass AggregateError(ClickException):\n    \"\"\"An exception that collects multiple ClickException instances into a\n    single aggregate report.\n\n    .. versionadded:: 8.5.1\n\n    :param errors: a sequence of child ClickException instances.\n    :param message: the top-level error message string.\n    \"\"\"\n\n    errors: t.Final[list[ClickException]]\n\n    def __init__(\n        self,\n        errors: t.Sequence[ClickException] | None = None,\n        message: str = \"Multiple errors occurred:\",\n    ) -> None:\n        super().__init__(message)\n        if errors is None:\n            self.errors = []\n        else:\n            resolved_errors = list(errors)\n            for err in resolved_errors:\n                if not isinstance(err, ClickException):\n                    raise TypeError(\n                        \"All items in 'errors' must be instances of ClickException.\"\n                    )\n            self.errors = resolved_errors\n\n    def format_message(self) -> str:\n        if not self.errors:\n            return self.message\n        lines = [self.message]\n        for err in self.errors:\n            lines.append(f\"  - {err.format_message()}\")\n        return \"\\n\".join(lines)"
+      },
+      {
+        "file_path": "src/click/__init__.py",
+        "search_block": "from .exceptions import Abort as Abort\nfrom .exceptions import BadArgumentUsage as BadArgumentUsage\nfrom .exceptions import BadOptionUsage as BadOptionUsage\nfrom .exceptions import BadParameter as BadParameter\nfrom .exceptions import ClickException as ClickException\nfrom .exceptions import FileError as FileError",
+        "replace_block": "from .exceptions import Abort as Abort\nfrom .exceptions import AggregateError as AggregateError\nfrom .exceptions import BadArgumentUsage as BadArgumentUsage\nfrom .exceptions import BadOptionUsage as BadOptionUsage\nfrom .exceptions import BadParameter as BadParameter\nfrom .exceptions import ClickException as ClickException\nfrom .exceptions import FileError as FileError"
+      }
+    ],
+    "implementation_notes": "Implemented AggregateError in src/click/exceptions.py subclassing ClickException with attributes errors, message, and exit_code. Added validation checking that all elements in errors are instances of ClickException and raising TypeError otherwise. Implemented format_message() to format self.message followed by bullet points for each child exception. Re-exported AggregateError in src/click/__init__.py."
+  }
+}

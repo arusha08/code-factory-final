@@ -1,0 +1,159 @@
+diff --git a/src/click/__init__.py b/src/click/__init__.py
+index a34ab02..d46e198 100644
+--- a/src/click/__init__.py
++++ b/src/click/__init__.py
+@@ -37,6 +37,7 @@ from .exceptions import MissingParameter as MissingParameter
+ from .exceptions import NoSuchCommand as NoSuchCommand
+ from .exceptions import NoSuchOption as NoSuchOption
+ from .exceptions import UsageError as UsageError
++from .exceptions import ValidationErrorCollection as ValidationErrorCollection
+ from .formatting import HelpFormatter as HelpFormatter
+ from .formatting import wrap_text as wrap_text
+ from .globals import get_current_context as get_current_context
+@@ -72,6 +73,74 @@ from .utils import format_filename as format_filename
+ from .utils import get_app_dir as get_app_dir
+ from .utils import open_file as open_file
+ 
++__all__ = [
++    "Argument",
++    "Command",
++    "CommandCollection",
++    "Context",
++    "Group",
++    "Option",
++    "Parameter",
++    "ParameterSource",
++    "argument",
++    "command",
++    "confirmation_option",
++    "custom_version_option",
++    "group",
++    "help_option",
++    "make_pass_decorator",
++    "option",
++    "pass_context",
++    "pass_obj",
++    "password_option",
++    "version_option",
++    "Abort",
++    "BadArgumentUsage",
++    "BadOptionUsage",
++    "BadParameter",
++    "ClickException",
++    "FileError",
++    "MissingParameter",
++    "NoSuchCommand",
++    "NoSuchOption",
++    "UsageError",
++    "ValidationErrorCollection",
++    "HelpFormatter",
++    "wrap_text",
++    "get_current_context",
++    "clear",
++    "confirm",
++    "echo_via_pager",
++    "edit",
++    "get_pager_file",
++    "getchar",
++    "launch",
++    "pause",
++    "progressbar",
++    "prompt",
++    "secho",
++    "style",
++    "unstyle",
++    "BOOL",
++    "Choice",
++    "DateTime",
++    "File",
++    "FLOAT",
++    "FloatRange",
++    "INT",
++    "IntRange",
++    "ParamType",
++    "Path",
++    "STRING",
++    "Tuple",
++    "UNPROCESSED",
++    "UUID",
++    "echo",
++    "format_filename",
++    "get_app_dir",
++    "open_file",
++]
++
+ 
+ def __getattr__(name: str) -> object:
+     import warnings
+diff --git a/src/click/exceptions.py b/src/click/exceptions.py
+index 6272c38..7b33535 100644
+--- a/src/click/exceptions.py
++++ b/src/click/exceptions.py
+@@ -339,6 +339,46 @@ class NoArgsIsHelpError(UsageError):
+         echo(self.format_message(), file=file, err=True, color=self.ctx.color)
+ 
+ 
++class ValidationErrorCollection(UsageError):
++    """An exception that aggregates multiple validation errors into a single
++    error output.
++    """
++
++    errors: list[UsageError]
++
++    def __init__(
++        self,
++        errors: cabc.Sequence[str | UsageError],
++        message: str | None = None,
++        ctx: Context | None = None,
++    ) -> None:
++        if not errors:
++            raise ValueError("ValidationErrorCollection requires at least one error.")
++
++        errors_list: list[UsageError] = []
++        for err in errors:
++            if isinstance(err, str):
++                errors_list.append(UsageError(err, ctx=ctx))
++            elif isinstance(err, UsageError):
++                if err.ctx is None and ctx is not None:
++                    err.ctx = ctx
++                    if err.cmd is None:
++                        err.cmd = ctx.command
++                errors_list.append(err)
++
++        self.errors = errors_list
++        if message is None:
++            message = f"{len(self.errors)} validation error(s):"
++
++        super().__init__(message, ctx=ctx)
++
++    def format_message(self) -> str:
++        lines = [self.message]
++        for err in self.errors:
++            lines.append(f"  - {err.format_message()}")
++        return "\n".join(lines)
++
++
+ class FileError(ClickException):
+     """Raised if a file cannot be opened."""
+ 
+@@ -376,3 +416,20 @@ class Exit(RuntimeError):
+ 
+     def __init__(self, code: int = 0) -> None:
+         self.exit_code = code
++
++
++__all__ = [
++    "ClickException",
++    "UsageError",
++    "BadParameter",
++    "MissingParameter",
++    "NoSuchOption",
++    "NoSuchCommand",
++    "BadOptionUsage",
++    "BadArgumentUsage",
++    "NoArgsIsHelpError",
++    "FileError",
++    "Abort",
++    "Exit",
++    "ValidationErrorCollection",
++]

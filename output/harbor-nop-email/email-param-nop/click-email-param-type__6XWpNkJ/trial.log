@@ -1,0 +1,4 @@
+Skipping image OS validation for hb__81fcf9ae12b0d8ed3ed040bd1ba284ee: docker inspect returned 1
+Collecting main service artifacts
+Skipping image OS validation for hb__fb9f9a40c9ed1db2a252e0aa936c958a: docker inspect returned 1
+Trial click-email-param-type__6XWpNkJ failed: No reward file found at output\harbor-nop-email\email-param-nop\click-email-param-type__6XWpNkJ\verifier\reward.txt or output\harbor-nop-email\email-param-nop\click-email-param-type__6XWpNkJ\verifier\reward.json

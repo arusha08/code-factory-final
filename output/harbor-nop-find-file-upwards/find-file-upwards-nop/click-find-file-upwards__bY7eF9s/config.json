@@ -1,0 +1,11 @@
+{
+    "task": {
+        "path": "output\\harbor-tasks\\click-find-file-upwards"
+    },
+    "trial_name": "click-find-file-upwards__bY7eF9s",
+    "trials_dir": "output\\harbor-nop-find-file-upwards\\find-file-upwards-nop",
+    "agent": {
+        "name": "nop"
+    },
+    "job_id": "9dac6dc3-2c8c-4f5e-9a75-e48c50d0b2ab"
+}

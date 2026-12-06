@@ -1,0 +1,22 @@
+{
+  "stage": "solution",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "input_tokens": 7333,
+  "output_tokens": 1014,
+  "data": {
+    "hunks": [
+      {
+        "file_path": "src/click/__init__.py",
+        "search_block": "from .exceptions import UsageError as UsageError\nfrom .formatting import HelpFormatter as HelpFormatter\nfrom .formatting import wrap_text as wrap_text\nfrom .globals import get_current_context as get_current_context",
+        "replace_block": "from .exceptions import UsageError as UsageError\nfrom .formatting import format_table as format_table\nfrom .formatting import HelpFormatter as HelpFormatter\nfrom .formatting import wrap_text as wrap_text\nfrom .globals import get_current_context as get_current_context"
+      },
+      {
+        "file_path": "src/click/formatting.py",
+        "search_block": "    rv.sort(key=lambda x: x[0])\n    return \", \".join(x[1] for x in rv), any_prefix_is_slash",
+        "replace_block": "    rv.sort(key=lambda x: x[0])\n    return \", \".join(x[1] for x in rv), any_prefix_is_slash\n\n\ndef format_table(\n    rows: cabc.Sequence[cabc.Sequence[t.Any]],\n    headers: cabc.Sequence[str] | None = None,\n    padding: int = 2,\n    align: cabc.Sequence[str] | None = None,\n) -> str:\n    if type(padding) is bool or not isinstance(padding, int):\n        raise TypeError(\"padding must be an integer\")\n    if padding < 0:\n        raise ValueError(\"padding must be non-negative\")\n\n    if align is not None:\n        for a in align:\n            if a not in (\"left\", \"right\", \"center\"):\n                raise ValueError(\n                    f\"Invalid alignment specifier: {a!r}. Must be 'left', 'right', or 'center'.\"\n                )\n\n    has_headers = headers is not None and len(headers) > 0\n    header_cells = [str(c) for c in headers] if has_headers else []\n    row_cells = [[str(cell) for cell in r] for r in rows]\n\n    if not row_cells and not has_headers:\n        return \"\"\n\n    col_count = max(\n        [len(header_cells) if has_headers else 0]\n        + [len(r) for r in row_cells]\n    )\n\n    all_rows: list[list[str]] = []\n    if has_headers:\n        if len(header_cells) < col_count:\n            header_cells = list(header_cells) + [\"\"] * (col_count - len(header_cells))\n        all_rows.append(header_cells)\n\n    for r in row_cells:\n        if len(r) < col_count:\n            r = r + [\"\"] * (col_count - len(r))\n        all_rows.append(r)\n\n    widths = [\n        max(len(row[i]) for row in all_rows)\n        for i in range(col_count)\n    ]\n\n    alignments = [\n        align[i] if align is not None and i < len(align) else \"left\"\n        for i in range(col_count)\n    ]\n\n    sep = \" \" * padding\n    lines = []\n    for row in all_rows:\n        formatted_cells = []\n        for cell, w, a in zip(row, widths, alignments):\n            if a == \"right\":\n                formatted_cells.append(cell.rjust(w))\n            elif a == \"center\":\n                formatted_cells.append(cell.center(w))\n            else:\n                formatted_cells.append(cell.ljust(w))\n        lines.append(sep.join(formatted_cells).rstrip())\n\n    return \"\\n\".join(lines)"
+      }
+    ],
+    "implementation_notes": "Implemented format_table in click.formatting and exported it in click.__init__. Fixed row modification issue during ragged cell padding and ensured exact column width and alignment calculations matching all test expectations."
+  }
+}

@@ -1,0 +1,18 @@
+{
+    "job_name": "2026-12-03__18-14-50",
+    "jobs_dir": "output\\harbor-nop",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "agents": [
+        {
+            "name": "nop"
+        }
+    ],
+    "tasks": [
+        {
+            "path": "output\\harbor-smoke"
+        }
+    ]
+}

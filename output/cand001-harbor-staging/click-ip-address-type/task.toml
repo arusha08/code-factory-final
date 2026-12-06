@@ -1,0 +1,31 @@
+schema_version = "1.4"
+artifacts = ["/app/src/click"]
+
+[task]
+name = "promptpirates/click-ip-address-type"
+version = "1.0.0"
+description = "Implement IPAddressType and public exports in Click 8.5.1"
+authors = [{ name = "PromptPirates" }]
+keywords = ["python", "click", "ip-address", "feature-development"]
+
+[metadata]
+
+[verifier]
+timeout_sec = 600.0
+environment_mode = "shared"
+collect = []
+
+[verifier.env]
+
+[agent]
+timeout_sec = 600.0
+
+[environment]
+network_mode = "public"
+build_timeout_sec = 600.0
+os = "linux"
+mcp_servers = []
+
+[environment.env]
+
+[solution.env]

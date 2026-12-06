@@ -1,0 +1,52 @@
+{
+  "task_id": "click-cand-003-secret-type",
+  "task_type": "feature_development",
+  "repository_url": "https://github.com/pallets/click",
+  "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+  "title": "Add SecretType parameter type and SecretValue wrapper for sensitive data",
+  "problem_statement": "Command line applications frequently handle sensitive parameters such as API keys, tokens, and passwords. When options containing sensitive values are logged, printed via str() or repr(), or inspected during context evaluation, standard Click string and default parameter types expose the raw value in cleartext. Developers currently lack a standard ParamType mechanism in Click to automatically wrap sensitive inputs into a masked value container that hides cleartext in string representations while preserving programmatic access.",
+  "expected_behavior": "Add a new parameter type class `SecretType` and wrapper class `SecretValue` to `click.types`, exported in both `click.types` and `click.__init__` alongside a default instance `SECRET`.\n\n1. `click.types.SecretValue`:\n- Signature: `class SecretValue(value: Any, mask: str = \"*****\")`\n- Attributes: `value` (Any), `mask` (str).\n- Method `get_value(self) -> Any`: Returns `self.value`.\n- `__str__(self) -> str`: Returns `self.mask`.\n- `__repr__(self) -> str`: Returns `f\"SecretValue({self.mask!r})\"`.\n- `__eq__(self, other: object) -> bool`: Returns `True` if `isinstance(other, SecretValue)` and `self.value == other.value` and `self.mask == other.mask`, otherwise `False`.\n\n2. `click.types.SecretType`:\n- Signature: `class SecretType(inner_type: click.ParamType | type | None = None, mask: str = \"*****\")` inheriting from `click.ParamType`.\n- `name: str = \"secret\"`.\n- `inner_type`: Converted via `click.types.convert_type(inner_type)` if `inner_type` is supplied; defaults to `click.STRING` when `inner_type` is `None`.\n- `mask`: Store the mask string (default `\"*****\"`).\n- `convert(self, value: Any, param: Parameter | None, ctx: Context | None) -> SecretValue | None`: If `value is None`, return `None`. If `isinstance(value, SecretValue)`, return `value`. Otherwise, convert `value` using `self.inner_type.convert(value, param, ctx)` and wrap the result in `SecretValue(converted_value, mask=self.mask)`.\n- `get_metavar(self, param: Parameter, ctx: Context) -> str | None`: Returns `self.inner_type.get_metavar(param, ctx)` or `\"SECRET\"` if `get_metavar` returns `None`.\n\n3. Singleton export:\n- `SECRET = SecretType()` defined in `click.types` and re-exported in `click`.\n- `SecretType`, `SecretValue`, and `SECRET` must be included in `click.__all__` and `click.types.__all__`.",
+  "acceptance_criteria": [
+    {
+      "id": "AC1",
+      "description": "SecretType converts non-None CLI string inputs and default values into SecretValue instances wrapping the underlying converted value."
+    },
+    {
+      "id": "AC2",
+      "description": "SecretValue str() returns the mask string (defaulting to '*****') and repr() returns f\"SecretValue('{mask}')\", hiding the underlying value in cleartext formatting."
+    },
+    {
+      "id": "AC3",
+      "description": "SecretValue provides access to the raw underlying value via secret_obj.value and secret_obj.get_value(), and SecretValue instances with equal value and mask evaluate as equal (==)."
+    },
+    {
+      "id": "AC4",
+      "description": "SecretType accepts an inner_type parameter (ParamType or Python type like int) and custom mask string, converting inputs through the inner type before wrapping into SecretValue with the custom mask."
+    },
+    {
+      "id": "AC5",
+      "description": "SecretType.convert returns None when passed None as the value."
+    },
+    {
+      "id": "AC6",
+      "description": "SecretType, SecretValue, and SECRET are importable from both click.types and the top-level click package."
+    },
+    {
+      "id": "AC7",
+      "description": "When used in a Click CLI command option with prompt=True and hide_input=True, the resulting parameter passed to the callback is a SecretValue instance."
+    }
+  ],
+  "constraints": [
+    "Must be fully compatible with Python standard library only.",
+    "Must preserve existing ParamType subclassing contract in Click 8.5.1.",
+    "Public exports must follow Click 8.5.1's existing explicit re-export convention in click/__init__.py."
+  ],
+  "affected_areas": [
+    "src/click/types.py",
+    "src/click/__init__.py"
+  ],
+  "evidence": [
+    "Click standard types (STRING, INT, FLOAT, BOOL, UUID) exist in click.types as subclasses of ParamType and are exported at top level.",
+    "No built-in ParamType currently wraps values to prevent cleartext exposure in str() and repr()."
+  ]
+}

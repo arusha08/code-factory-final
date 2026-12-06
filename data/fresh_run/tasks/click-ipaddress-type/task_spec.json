@@ -1,0 +1,50 @@
+{
+  "task_id": "click-ipaddress-type",
+  "task_type": "feature_development",
+  "repository_url": "https://github.com/pallets/click",
+  "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+  "title": "IPAddressType for network address validation",
+  "problem_statement": "Developers using Click 8.5.1 frequently need to accept and validate IPv4 and IPv6 address CLI arguments and options. Currently, applications must write custom `click.ParamType` subclasses or convert strings manually inside command callbacks using `ipaddress`. Adding a built-in `IPAddressType` class and singleton `IP_ADDRESS` to `click.types` streamlines network address validation, providing standard Click error handling and direct conversion to `ipaddress.IPv4Address` and `ipaddress.IPv6Address` objects.",
+  "expected_behavior": "Add `IPAddressType` class in `click.types` inheriting from `click.types.ParamType` and export singleton `IP_ADDRESS = IPAddressType()` in `click.types`.\nRe-export both `IPAddressType` and `IP_ADDRESS` in `click/__init__.py` using explicit aliased imports (`from .types import IPAddressType as IPAddressType` and `from .types import IP_ADDRESS as IP_ADDRESS`).\n\nClass Signature:\n`class IPAddressType(ParamType):`\n  `name: str = \"ip_address\"`\n  `def __init__(self, ipv4: bool = True, ipv6: bool = True) -> None:`\n\nInitialization behavior:\nIf both `ipv4` and `ipv6` parameters are `False`, `__init__` must raise `ValueError(\"At least one of ipv4 or ipv6 must be True.\")`.\n\nConversion behavior:\n`convert(self, value: typing.Any, param: click.Parameter | None, ctx: click.Context | None) -> ipaddress.IPv4Address | ipaddress.IPv6Address`:\n1. If `value` is already an `ipaddress.IPv4Address` or `ipaddress.IPv6Address` instance:\n   - If `isinstance(value, ipaddress.IPv4Address)` and `not self.ipv4`, call `self.fail(f\"{value!r} is not a valid IPv6 address.\", param, ctx)`.\n   - If `isinstance(value, ipaddress.IPv6Address)` and `not self.ipv6`, call `self.fail(f\"{value!r} is not a valid IPv4 address.\", param, ctx)`.\n   - Otherwise, return `value` directly.\n2. If `value` is a string (or object whose string representation can be parsed by `ipaddress.ip_address`):\n   - Attempt `ipaddress.ip_address(value)`.\n   - If `ipaddress.ip_address` raises `ValueError`, call `self.fail(f\"{value!r} is not a valid IP address.\", param, ctx)` which raises `click.BadParameter`.\n   - If the resulting address is `ipaddress.IPv4Address` and `not self.ipv4`, call `self.fail(f\"{value!r} is not a valid IPv6 address.\", param, ctx)`.\n   - If the resulting address is `ipaddress.IPv6Address` and `not self.ipv6`, call `self.fail(f\"{value!r} is not a valid IPv4 address.\", param, ctx)`.\n   - Return the converted `ipaddress.IPv4Address` or `ipaddress.IPv6Address` object.\n3. Any unparseable value must trigger `self.fail(...)` raising `click.BadParameter`.",
+  "acceptance_criteria": [
+    {
+      "id": "AC1",
+      "description": "click.IP_ADDRESS and IPAddressType() convert valid IPv4 string '192.168.1.1' to ipaddress.IPv4Address('192.168.1.1') and valid IPv6 string '::1' to ipaddress.IPv6Address('::1')."
+    },
+    {
+      "id": "AC2",
+      "description": "click.IP_ADDRESS raises click.BadParameter when passed invalid IP address strings such as '256.0.0.1', '1.2.3', or 'not-an-ip'."
+    },
+    {
+      "id": "AC3",
+      "description": "IPAddressType(ipv4=True, ipv6=False) accepts valid IPv4 strings and rejects IPv6 strings with click.BadParameter; IPAddressType(ipv4=False, ipv6=True) accepts valid IPv6 strings and rejects IPv4 strings with click.BadParameter."
+    },
+    {
+      "id": "AC4",
+      "description": "Instantiating IPAddressType(ipv4=False, ipv6=False) raises ValueError with message 'At least one of ipv4 or ipv6 must be True.'."
+    },
+    {
+      "id": "AC5",
+      "description": "IPAddressType returns existing ipaddress.IPv4Address and ipaddress.IPv6Address instances directly if compatible with ipv4/ipv6 configuration, or raises click.BadParameter if incompatible."
+    },
+    {
+      "id": "AC6",
+      "description": "IPAddressType and IP_ADDRESS are defined in click.types and exposed at click top-level via click.IPAddressType and click.IP_ADDRESS."
+    }
+  ],
+  "constraints": [
+    "Must target Python >= 3.10 as declared in pyproject.toml.",
+    "Do not define __all__ in src/click/types.py or src/click/__init__.py, adhering to repository conventions.",
+    "Top-level re-exports in src/click/__init__.py must use explicit aliased imports (from .types import IPAddressType as IPAddressType, IP_ADDRESS as IP_ADDRESS).",
+    "Conversion failures must use self.fail(..., param, ctx) to preserve Click standard parameter error handling and context tracing."
+  ],
+  "affected_areas": [
+    "src/click/types.py",
+    "src/click/__init__.py"
+  ],
+  "evidence": [
+    "src/click/types.py defines ParamType subclasses such as UUIDParameterType, Path, File, Choice, and singletons such as UUID, STRING, INT, FLOAT, BOOL.",
+    "src/click/types.py currently lacks an IP address validation type.",
+    "src/click/__init__.py re-exports parameter types and singletons explicitly."
+  ]
+}

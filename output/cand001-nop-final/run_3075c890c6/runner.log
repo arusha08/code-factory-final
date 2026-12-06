@@ -1,0 +1,112 @@
+FFFFFFF................................................................. [  2%]
+........................................................................ [  5%]
+........................................................................ [  8%]
+.......................................x................................ [ 11%]
+........................................................................ [ 14%]
+........................................................................ [ 17%]
+........................................................................ [ 20%]
+........................................................................ [ 23%]
+........................................................................ [ 26%]
+........................................................................ [ 29%]
+........................................................................ [ 32%]
+........................................................................ [ 35%]
+........................................................................ [ 37%]
+........................................................................ [ 40%]
+........................................................................ [ 43%]
+........................................................................ [ 46%]
+........................................................................ [ 49%]
+........................................................................ [ 52%]
+........................................................................ [ 55%]
+........................................................................ [ 58%]
+........................................................................ [ 61%]
+...........................................sssssssssssssssssssss........ [ 64%]
+..........ss............................................................ [ 67%]
+........................................................................ [ 70%]
+........................................................................ [ 72%]
+..............s......................................................... [ 75%]
+........................................................................ [ 78%]
+........................................................................ [ 81%]
+........................................................................ [ 84%]
+........................................................................ [ 87%]
+........................................................................ [ 90%]
+........................................................................ [ 93%]
+........................................................................ [ 96%]
+........................................................................ [ 99%]
+..................                                                       [100%]
+=================================== FAILURES ===================================
+____________________ test_ip_address_type_mutual_exclusive _____________________
+
+    def test_ip_address_type_mutual_exclusive():
+        """COVERS: AC1"""
+        with pytest.raises(ValueError):
+>           IPAddressType(v4_only=True, v6_only=True)
+E           TypeError: 'NoneType' object is not callable
+
+tests/task_factory_generated/test_cand_001_ip_address_type.py:11: TypeError
+______________________ test_ip_address_type_convert_valid ______________________
+
+    def test_ip_address_type_convert_valid():
+        """COVERS: AC2"""
+>       t = IPAddressType()
+            ^^^^^^^^^^^^^^^
+E       TypeError: 'NoneType' object is not callable
+
+tests/task_factory_generated/test_cand_001_ip_address_type.py:15: TypeError
+_____________________ test_ip_address_type_convert_invalid _____________________
+
+    def test_ip_address_type_convert_invalid():
+        """COVERS: AC3"""
+>       t = IPAddressType()
+            ^^^^^^^^^^^^^^^
+E       TypeError: 'NoneType' object is not callable
+
+tests/task_factory_generated/test_cand_001_ip_address_type.py:26: TypeError
+_________________________ test_ip_address_type_v4_only _________________________
+
+    def test_ip_address_type_v4_only():
+        """COVERS: AC4"""
+>       t = IPAddressType(v4_only=True)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: 'NoneType' object is not callable
+
+tests/task_factory_generated/test_cand_001_ip_address_type.py:34: TypeError
+_________________________ test_ip_address_type_v6_only _________________________
+
+    def test_ip_address_type_v6_only():
+        """COVERS: AC5"""
+>       t = IPAddressType(v6_only=True)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: 'NoneType' object is not callable
+
+tests/task_factory_generated/test_cand_001_ip_address_type.py:45: TypeError
+________________ test_ip_address_type_pre_instantiated_objects _________________
+
+    def test_ip_address_type_pre_instantiated_objects():
+        """COVERS: AC6"""
+        obj_v4 = ipaddress.IPv4Address("10.0.0.1")
+        obj_v6 = ipaddress.IPv6Address("::1")
+    
+>       t_any = IPAddressType()
+                ^^^^^^^^^^^^^^^
+E       TypeError: 'NoneType' object is not callable
+
+tests/task_factory_generated/test_cand_001_ip_address_type.py:59: TypeError
+_____________________ test_ip_address_type_exports_and_cli _____________________
+
+    def test_ip_address_type_exports_and_cli():
+        """COVERS: AC7"""
+>       assert hasattr(click, "IPAddressType")
+E       AssertionError: assert False
+E        +  where False = hasattr(click, 'IPAddressType')
+
+tests/task_factory_generated/test_cand_001_ip_address_type.py:75: AssertionError
+=========================== short test summary info ============================
+FAILED tests/task_factory_generated/test_cand_001_ip_address_type.py::test_ip_address_type_mutual_exclusive
+FAILED tests/task_factory_generated/test_cand_001_ip_address_type.py::test_ip_address_type_convert_valid
+FAILED tests/task_factory_generated/test_cand_001_ip_address_type.py::test_ip_address_type_convert_invalid
+FAILED tests/task_factory_generated/test_cand_001_ip_address_type.py::test_ip_address_type_v4_only
+FAILED tests/task_factory_generated/test_cand_001_ip_address_type.py::test_ip_address_type_v6_only
+FAILED tests/task_factory_generated/test_cand_001_ip_address_type.py::test_ip_address_type_pre_instantiated_objects
+FAILED tests/task_factory_generated/test_cand_001_ip_address_type.py::test_ip_address_type_exports_and_cli
+7 failed, 2434 passed, 24 skipped, 31000 deselected, 1 xfailed in 9.47s
+

@@ -1,0 +1,116 @@
+{
+  "status": "passed",
+  "pipeline_type": "integrated_reuse_and_validation",
+  "discovery_provenance": "historical_cached_response_reused",
+  "spec_patch_test_provenance": "preexisting_member_b_artifacts_audited_not_regenerated",
+  "fresh_stages": [
+    "repository_scan",
+    "source_analysis",
+    "documentation_analysis",
+    "test_analysis",
+    "inventory_build_and_self_validation",
+    "candidate_selection",
+    "docker_nop_oracle_validation"
+  ],
+  "selected_candidate_count": 5,
+  "selected_candidate_ids": [
+    "CAND_002",
+    "CAND_004",
+    "CAND_006",
+    "CAND_008",
+    "CAND_010"
+  ],
+  "task_count": 5,
+  "validation": {
+    "click-email-param-type": {
+      "nop": {
+        "status": "failed",
+        "passed": 2434,
+        "failed": 7,
+        "skipped": 25,
+        "regression_failures": [],
+        "log_path": "C:\\Users\\Hitanshi Shah\\Desktop\\code-factory\\output\\integrated-pipeline-run\\validation\\click-email-param-type\\nop\\run_4e7611ee17\\runner.log"
+      },
+      "oracle": {
+        "status": "passed",
+        "passed": 2441,
+        "failed": 0,
+        "skipped": 25,
+        "regression_failures": [],
+        "log_path": "C:\\Users\\Hitanshi Shah\\Desktop\\code-factory\\output\\integrated-pipeline-run\\validation\\click-email-param-type\\oracle\\run_4e9aa9f8bc\\runner.log"
+      }
+    },
+    "click-format-table": {
+      "nop": {
+        "status": "failed",
+        "passed": 2434,
+        "failed": 8,
+        "skipped": 25,
+        "regression_failures": [],
+        "log_path": "C:\\Users\\Hitanshi Shah\\Desktop\\code-factory\\output\\integrated-pipeline-run\\validation\\click-format-table\\nop\\run_ed71aa15bd\\runner.log"
+      },
+      "oracle": {
+        "status": "passed",
+        "passed": 2442,
+        "failed": 0,
+        "skipped": 25,
+        "regression_failures": [],
+        "log_path": "C:\\Users\\Hitanshi Shah\\Desktop\\code-factory\\output\\integrated-pipeline-run\\validation\\click-format-table\\oracle\\run_911dbf3c8d\\runner.log"
+      }
+    },
+    "click-format-dl": {
+      "nop": {
+        "status": "failed",
+        "passed": 2434,
+        "failed": 6,
+        "skipped": 25,
+        "regression_failures": [],
+        "log_path": "C:\\Users\\Hitanshi Shah\\Desktop\\code-factory\\output\\integrated-pipeline-run\\validation\\click-format-dl\\nop\\run_723aeffc66\\runner.log"
+      },
+      "oracle": {
+        "status": "passed",
+        "passed": 2440,
+        "failed": 0,
+        "skipped": 25,
+        "regression_failures": [],
+        "log_path": "C:\\Users\\Hitanshi Shah\\Desktop\\code-factory\\output\\integrated-pipeline-run\\validation\\click-format-dl\\oracle\\run_2166a13b97\\runner.log"
+      }
+    },
+    "click-find-file-upwards": {
+      "nop": {
+        "status": "failed",
+        "passed": 2434,
+        "failed": 8,
+        "skipped": 25,
+        "regression_failures": [],
+        "log_path": "C:\\Users\\Hitanshi Shah\\Desktop\\code-factory\\output\\integrated-pipeline-run\\validation\\click-find-file-upwards\\nop\\run_e3a066c3f4\\runner.log"
+      },
+      "oracle": {
+        "status": "passed",
+        "passed": 2442,
+        "failed": 0,
+        "skipped": 25,
+        "regression_failures": [],
+        "log_path": "C:\\Users\\Hitanshi Shah\\Desktop\\code-factory\\output\\integrated-pipeline-run\\validation\\click-find-file-upwards\\oracle\\run_dc833c2e61\\runner.log"
+      }
+    },
+    "click-validation-error-collection": {
+      "nop": {
+        "status": "failed",
+        "passed": 2434,
+        "failed": 7,
+        "skipped": 25,
+        "regression_failures": [],
+        "log_path": "C:\\Users\\Hitanshi Shah\\Desktop\\code-factory\\output\\integrated-pipeline-run\\validation\\click-validation-error-collection\\nop\\run_a749a8044b\\runner.log"
+      },
+      "oracle": {
+        "status": "passed",
+        "passed": 2441,
+        "failed": 0,
+        "skipped": 25,
+        "regression_failures": [],
+        "log_path": "C:\\Users\\Hitanshi Shah\\Desktop\\code-factory\\output\\integrated-pipeline-run\\validation\\click-validation-error-collection\\oracle\\run_0e05d26cc1\\runner.log"
+      }
+    }
+  }
+}

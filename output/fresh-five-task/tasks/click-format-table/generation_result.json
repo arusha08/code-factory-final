@@ -1,0 +1,34 @@
+{
+  "task_id": "click-format-table",
+  "spec_path": "output/fresh-five-task/tasks/click-format-table/task_spec.json",
+  "solution_patch_path": "output/fresh-five-task/tasks/click-format-table/reference.patch",
+  "feature_test_paths": [
+    "output/fresh-five-task/tasks/click-format-table/tests/test_format_table.py"
+  ],
+  "generated_by": "workstream-b:gemini",
+  "feedback": {
+    "ac_count": 6,
+    "test_count": 6,
+    "ac_coverage_complete": true,
+    "coverage_map": {
+      "test_format_table_ascii": [
+        "AC1"
+      ],
+      "test_format_table_unicode_and_simple": [
+        "AC2"
+      ],
+      "test_format_table_max_width_truncation": [
+        "AC3"
+      ],
+      "test_format_table_edge_cases_and_conversions": [
+        "AC4"
+      ],
+      "test_format_table_exceptions": [
+        "AC5"
+      ],
+      "test_format_table_exports": [
+        "AC6"
+      ]
+    }
+  }
+}

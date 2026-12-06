@@ -1,0 +1,32 @@
+{
+  "stage": "solution",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash",
+  "input_tokens": 4777,
+  "output_tokens": 1847,
+  "data": {
+    "hunks": [
+      {
+        "file_path": "src/click/exceptions.py",
+        "search_block": "class NoArgsIsHelpError(UsageError):\n    ctx: Context\n\n    def __init__(self, ctx: Context) -> None:\n        super().__init__(ctx.get_help(), ctx=ctx)\n\n    def show(self, file: t.IO[t.Any] | None = None) -> None:\n        echo(self.format_message(), file=file, err=True, color=self.ctx.color)\n\n\nclass FileError(ClickException):",
+        "replace_block": "class NoArgsIsHelpError(UsageError):\n    ctx: Context\n\n    def __init__(self, ctx: Context) -> None:\n        super().__init__(ctx.get_help(), ctx=ctx)\n\n    def show(self, file: t.IO[t.Any] | None = None) -> None:\n        echo(self.format_message(), file=file, err=True, color=self.ctx.color)\n\n\nclass ValidationErrorCollection(UsageError):\n    \"\"\"An exception that aggregates multiple validation errors into a single\n    error output.\n    \"\"\"\n\n    errors: list[UsageError]\n\n    def __init__(\n        self,\n        errors: cabc.Sequence[str | UsageError],\n        message: str | None = None,\n        ctx: Context | None = None,\n    ) -> None:\n        if not errors:\n            raise ValueError(\"ValidationErrorCollection requires at least one error.\")\n\n        errors_list: list[UsageError] = []\n        for err in errors:\n            if isinstance(err, str):\n                errors_list.append(UsageError(err, ctx=ctx))\n            elif isinstance(err, UsageError):\n                if err.ctx is None and ctx is not None:\n                    err.ctx = ctx\n                    if err.cmd is None:\n                        err.cmd = ctx.command\n                errors_list.append(err)\n\n        self.errors = errors_list\n        if message is None:\n            message = f\"{len(self.errors)} validation error(s):\"\n\n        super().__init__(message, ctx=ctx)\n\n    def format_message(self) -> str:\n        lines = [self.message]\n        for err in self.errors:\n            lines.append(f\"  - {err.format_message()}\")\n        return \"\\n\".join(lines)\n\n\nclass FileError(ClickException):"
+      },
+      {
+        "file_path": "src/click/exceptions.py",
+        "search_block": "class Exit(RuntimeError):\n    \"\"\"An exception that indicates that the application should exit with some\n    status code.\n\n    :param code: the status code to exit with.\n    \"\"\"\n\n    __slots__ = (\"exit_code\",)\n\n    exit_code: t.Final[int]\n\n    def __init__(self, code: int = 0) -> None:\n        self.exit_code = code",
+        "replace_block": "class Exit(RuntimeError):\n    \"\"\"An exception that indicates that the application should exit with some\n    status code.\n\n    :param code: the status code to exit with.\n    \"\"\"\n\n    __slots__ = (\"exit_code\",)\n\n    exit_code: t.Final[int]\n\n    def __init__(self, code: int = 0) -> None:\n        self.exit_code = code\n\n\n__all__ = [\n    \"ClickException\",\n    \"UsageError\",\n    \"BadParameter\",\n    \"MissingParameter\",\n    \"NoSuchOption\",\n    \"NoSuchCommand\",\n    \"BadOptionUsage\",\n    \"BadArgumentUsage\",\n    \"NoArgsIsHelpError\",\n    \"FileError\",\n    \"Abort\",\n    \"Exit\",\n    \"ValidationErrorCollection\",\n]"
+      },
+      {
+        "file_path": "src/click/__init__.py",
+        "search_block": "from .exceptions import NoSuchCommand as NoSuchCommand\nfrom .exceptions import NoSuchOption as NoSuchOption\nfrom .exceptions import UsageError as UsageError\nfrom .formatting import HelpFormatter as HelpFormatter",
+        "replace_block": "from .exceptions import NoSuchCommand as NoSuchCommand\nfrom .exceptions import NoSuchOption as NoSuchOption\nfrom .exceptions import UsageError as UsageError\nfrom .exceptions import ValidationErrorCollection as ValidationErrorCollection\nfrom .formatting import HelpFormatter as HelpFormatter"
+      },
+      {
+        "file_path": "src/click/__init__.py",
+        "search_block": "from .utils import format_filename as format_filename\nfrom .utils import get_app_dir as get_app_dir\nfrom .utils import open_file as open_file\n\n\ndef __getattr__(name: str) -> object:",
+        "replace_block": "from .utils import format_filename as format_filename\nfrom .utils import get_app_dir as get_app_dir\nfrom .utils import open_file as open_file\n\n__all__ = [\n    \"Argument\",\n    \"Command\",\n    \"CommandCollection\",\n    \"Context\",\n    \"Group\",\n    \"Option\",\n    \"Parameter\",\n    \"ParameterSource\",\n    \"argument\",\n    \"command\",\n    \"confirmation_option\",\n    \"custom_version_option\",\n    \"group\",\n    \"help_option\",\n    \"make_pass_decorator\",\n    \"option\",\n    \"pass_context\",\n    \"pass_obj\",\n    \"password_option\",\n    \"version_option\",\n    \"Abort\",\n    \"BadArgumentUsage\",\n    \"BadOptionUsage\",\n    \"BadParameter\",\n    \"ClickException\",\n    \"FileError\",\n    \"MissingParameter\",\n    \"NoSuchCommand\",\n    \"NoSuchOption\",\n    \"UsageError\",\n    \"ValidationErrorCollection\",\n    \"HelpFormatter\",\n    \"wrap_text\",\n    \"get_current_context\",\n    \"clear\",\n    \"confirm\",\n    \"echo_via_pager\",\n    \"edit\",\n    \"get_pager_file\",\n    \"getchar\",\n    \"launch\",\n    \"pause\",\n    \"progressbar\",\n    \"prompt\",\n    \"secho\",\n    \"style\",\n    \"unstyle\",\n    \"BOOL\",\n    \"Choice\",\n    \"DateTime\",\n    \"File\",\n    \"FLOAT\",\n    \"FloatRange\",\n    \"INT\",\n    \"IntRange\",\n    \"ParamType\",\n    \"Path\",\n    \"STRING\",\n    \"Tuple\",\n    \"UNPROCESSED\",\n    \"UUID\",\n    \"echo\",\n    \"format_filename\",\n    \"get_app_dir\",\n    \"open_file\",\n]\n\n\ndef __getattr__(name: str) -> object:"
+      }
+    ],
+    "implementation_notes": "Added `ValidationErrorCollection` subclassing `UsageError` in `click.exceptions`. Validated empty sequence handling, string item conversion to `UsageError`, preserving `UsageError`/`BadParameter` instances while updating their `ctx` if `None` and `ctx` was provided. Standardized formatting in `format_message()` with header and bullet points (`  - `). Exported symbol in `click.exceptions` and `click` namespace as well as `__all__` in both modules."
+  }
+}

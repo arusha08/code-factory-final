@@ -1,0 +1,37 @@
+{
+  "task_id": "click-ip-address",
+  "spec_path": "output/fresh-five-task/tasks/click-ip-address/task_spec.json",
+  "solution_patch_path": "output/fresh-five-task/tasks/click-ip-address/reference.patch",
+  "feature_test_paths": [
+    "output/fresh-five-task/tasks/click-ip-address/tests/test_ip_address.py"
+  ],
+  "generated_by": "workstream-b:gemini",
+  "feedback": {
+    "ac_count": 7,
+    "test_count": 7,
+    "ac_coverage_complete": true,
+    "coverage_map": {
+      "test_ipaddress_ipv4_conversion": [
+        "AC1"
+      ],
+      "test_ipaddress_ipv6_conversion": [
+        "AC2"
+      ],
+      "test_ipaddress_invalid_string_raises_bad_parameter": [
+        "AC3"
+      ],
+      "test_ipaddress_disallowed_version_raises_bad_parameter": [
+        "AC4"
+      ],
+      "test_ipaddress_preconstructed_objects": [
+        "AC5"
+      ],
+      "test_ipaddress_both_disabled_raises_value_error": [
+        "AC6"
+      ],
+      "test_ipaddress_exports_and_cli_integration": [
+        "AC7"
+      ]
+    }
+  }
+}

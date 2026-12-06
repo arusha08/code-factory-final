@@ -1,0 +1,51 @@
+{
+  "stage": "spec",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash",
+  "input_tokens": 716,
+  "output_tokens": 1208,
+  "data": {
+    "title": "ASCII and Unicode Table Formatter Utility",
+    "problem_statement": "CLI commands in Click applications often need to format structured tabular data for display in standard output. Currently, developers must write custom string alignment logic or introduce heavy third-party dependencies (such as tabulate or rich). Adding a lightweight, deterministic table formatting utility directly to Click's formatting module allows developers to format tabular data seamlessly while adhering to Click's formatting conventions.",
+    "expected_behavior": "Implement `format_table` in `click.formatting` and export it in `click.__init__` (`click.format_table`).\n\nSignature:\n`format_table(headers: list[str], rows: list[list[Any]], max_width: int | None = None, border_style: str = 'ascii') -> str`\n\nBehavior and Specifications:\n1. Parameters and Types:\n   - `headers`: A list of strings representing column names. If empty and `rows` is empty, returns an empty string `\"\"`.\n   - `rows`: A list of rows, where each row is a list of arbitrary Python objects. Non-string cell values are converted to strings via `str(val)`. If a row has fewer cells than `headers`, missing cells are treated as empty strings `\"\"`. If a row has more cells than `headers`, extra cells are ignored.\n   - `max_width`: `int | None` (default `None`). Maximum character width allowed for the output table. If specified and total rendered width exceeds `max_width`, column widths are proportionally shrunk and cell contents exceeding column width are truncated with an ellipsis `'...'` (or truncated without ellipsis if column width <= 3).\n   - `border_style`: `str` (default `'ascii'`). Accepted values: `'ascii'`, `'unicode'`, `'simple'`.\n\n2. Border Styles:\n   - `'ascii'`: Uses `+` for corners/intersections, `-` for top/bottom/row borders, `=` for header separator line, and `|` for vertical dividers. Each cell has 1 space of inner padding on left and right.\n     Example with `headers=[\"Name\", \"Age\"]` and `rows=[[\"Alice\", 30]]`:\n     +-------+----+\n     | Name  | Age |\n     +=======+====+\n     | Alice | 30  |\n     +-------+----+\n   - `'unicode'`: Uses Unicode box-drawing characters: `┌`, `─`, `┬`, `┐` (top), `╞`, `═`, `╪`, `╡` (header divider), `└`, `─`, `┴`, `┘` (bottom), and `│` (vertical borders). Each cell has 1 space of inner padding on left and right.\n   - `'simple'`: Uses no top, bottom, or vertical borders. 2 spaces separate adjacent columns. The header separator consists of `-` repeated for each column width, separated by 2 spaces.\n     Example:\n     Name   Age\n     ----   ---\n     Alice  30\n\n3. Exception Handling:\n   - If `border_style` is not one of `'ascii'`, `'unicode'`, `'simple'`, raise `ValueError` with message including the invalid style name.\n   - If `max_width` is provided and is less than the total overhead width required for borders and padding, raise `ValueError`.",
+    "acceptance_criteria": [
+      {
+        "id": "AC1",
+        "description": "`format_table` formats headers and rows into an ASCII table matching border style 'ascii' with correct column padding and alignment."
+      },
+      {
+        "id": "AC2",
+        "description": "`format_table` supports `border_style='unicode'` using Unicode box-drawing characters and `border_style='simple'` with space-separated columns and underline headers."
+      },
+      {
+        "id": "AC3",
+        "description": "When `max_width` is specified and exceeded, column widths are constrained and text exceeding column bounds is truncated with '...'."
+      },
+      {
+        "id": "AC4",
+        "description": "Empty headers and rows return empty string \"\", non-string cell values are converted using str(), and short rows are padded with empty strings."
+      },
+      {
+        "id": "AC5",
+        "description": "Invalid `border_style` values raise `ValueError`, and `max_width` less than required border overhead raises `ValueError`."
+      },
+      {
+        "id": "AC6",
+        "description": "`format_table` is exported in `click.formatting` and top-level `click` module (`click.format_table`)."
+      }
+    ],
+    "constraints": [
+      "Must use standard library tools only (no external dependencies).",
+      "Must be exported in `click.formatting.__all__` and `click.__all__`.",
+      "Must pass under pytest with filterwarnings=error."
+    ],
+    "affected_areas": [
+      "src/click/formatting.py",
+      "src/click/__init__.py"
+    ],
+    "evidence": [
+      "Click currently provides HelpFormatter for 2-column help listings but lacks a general-purpose table formatter.",
+      "format_table adds zero breaking changes to existing formatting functions while expanding UI utilities."
+    ]
+  }
+}

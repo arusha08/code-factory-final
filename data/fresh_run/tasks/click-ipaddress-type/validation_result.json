@@ -1,0 +1,11 @@
+{
+  "status": "passed",
+  "exit_code": 0,
+  "passed": 799,
+  "failed": 0,
+  "skipped": 0,
+  "duration_seconds": 4.176,
+  "failing_tests": [],
+  "log_path": "data/fresh_run/tasks/click-ipaddress-type/logs/oracle_attempt_0.log",
+  "failure_details": null
+}

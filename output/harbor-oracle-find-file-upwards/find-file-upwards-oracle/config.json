@@ -1,0 +1,10 @@
+{
+    "job_name": "find-file-upwards-oracle",
+    "jobs_dir": "output\\harbor-oracle-find-file-upwards",
+    "n_concurrent_trials": 1,
+    "tasks": [
+        {
+            "path": "output\\harbor-tasks\\click-find-file-upwards"
+        }
+    ]
+}

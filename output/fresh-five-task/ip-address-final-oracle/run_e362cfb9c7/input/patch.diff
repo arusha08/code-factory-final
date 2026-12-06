@@ -1,0 +1,67 @@
+diff --git a/src/click/__init__.py b/src/click/__init__.py
+index a34ab02..d19da8e 100644
+--- a/src/click/__init__.py
++++ b/src/click/__init__.py
+@@ -60,6 +60,7 @@ from .types import File as File
+ from .types import FLOAT as FLOAT
+ from .types import FloatRange as FloatRange
+ from .types import INT as INT
++from .types import IPAddress as IPAddress
+ from .types import IntRange as IntRange
+ from .types import ParamType as ParamType
+ from .types import Path as Path
+diff --git a/src/click/types.py b/src/click/types.py
+index b6e98a9..b00d6f2 100644
+--- a/src/click/types.py
++++ b/src/click/types.py
+@@ -1430,6 +1430,50 @@ BOOL: t.Final[BoolParamType] = BoolParamType()
+ UUID: t.Final[UUIDParameterType] = UUIDParameterType()
+ 
+ 
++class IPAddress(ParamType):
++    """A parameter type that parses IP addresses (v4 or v6)."""
++
++    name: str = "ipaddress"
++
++    def __init__(self, ipv4: bool = True, ipv6: bool = True) -> None:
++        if not ipv4 and not ipv6:
++            raise ValueError("At least one of ipv4 or ipv6 must be True.")
++
++        self.ipv4 = ipv4
++        self.ipv6 = ipv6
++
++    def convert(
++        self,
++        value: t.Any,
++        param: Parameter | None,
++        ctx: Context | None,
++    ) -> t.Any:
++        import ipaddress
++
++        if isinstance(value, ipaddress.IPv4Address):
++            if not self.ipv4:
++                self.fail(f"{value!r} is an IPv4 address, which is not allowed.", param, ctx)
++            return value
++
++        if isinstance(value, ipaddress.IPv6Address):
++            if not self.ipv6:
++                self.fail(f"{value!r} is an IPv6 address, which is not allowed.", param, ctx)
++            return value
++
++        try:
++            addr = ipaddress.ip_address(value)
++        except ValueError:
++            self.fail(f"{value!r} is not a valid IP address.", param, ctx)
++
++        if isinstance(addr, ipaddress.IPv4Address) and not self.ipv4:
++            self.fail(f"{value!r} is an IPv4 address, which is not allowed.", param, ctx)
++
++        if isinstance(addr, ipaddress.IPv6Address) and not self.ipv6:
++            self.fail(f"{value!r} is an IPv6 address, which is not allowed.", param, ctx)
++
++        return addr
++
++
+ class OptionHelpExtra(t.TypedDict, total=False):
+     envvars: tuple[str, ...]
+     default: str

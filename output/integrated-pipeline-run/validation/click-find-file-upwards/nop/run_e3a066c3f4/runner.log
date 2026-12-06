@@ -1,0 +1,632 @@
+FFFFFFFF................................................................ [  2%]
+........................................................................ [  5%]
+........................................................................ [  8%]
+........................................x............................... [ 11%]
+........................................................................ [ 14%]
+........................................................................ [ 17%]
+........................................................................ [ 20%]
+........................................................................ [ 23%]
+........................................................................ [ 26%]
+........................................................................ [ 29%]
+........................................................................ [ 32%]
+........................................................................ [ 35%]
+........................................................................ [ 37%]
+........................................................................ [ 40%]
+........................................................................ [ 43%]
+........................................................................ [ 46%]
+........................................................................ [ 49%]
+........................................................................ [ 52%]
+........................................................................ [ 55%]
+........................................................................ [ 58%]
+........................................................................ [ 61%]
+............................................sssssssssssssssssssss....... [ 64%]
+...........ss........................................................... [ 67%]
+........................................................................ [ 70%]
+........................................................................ [ 72%]
+...............s........................................................ [ 75%]
+........................................................................ [ 78%]
+........................................................................ [ 81%]
+........................................................................ [ 84%]
+........................................................................ [ 87%]
+........................................................................ [ 90%]
+........................................................................ [ 93%]
+........................................................................ [ 96%]
+........................................................................ [ 99%]
+...................                                                      [100%]
+=================================== FAILURES ===================================
+_________________ test_find_file_upwards_export_and_signature __________________
+
+    def test_find_file_upwards_export_and_signature():
+        """COVERS: AC1"""
+>       assert hasattr(click, "find_file_upwards")
+E       AssertionError: assert False
+E        +  where False = hasattr(click, 'find_file_upwards')
+
+tests/task_factory_generated/test_find_file_upwards.py:12: AssertionError
+_____________________ test_find_file_upwards_in_start_dir ______________________
+
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-0/test_find_file_upwards_in_star0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x74edc3038c30>
+
+    def test_find_file_upwards_in_start_dir(tmp_path, monkeypatch):
+        """COVERS: AC2"""
+        target = tmp_path / "config.toml"
+        target.write_text("[project]\nname = 'test'\n", encoding="utf-8")
+    
+>       result = click.find_file_upwards("config.toml", start_dir=tmp_path)
+                 ^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/task_factory_generated/test_find_file_upwards.py:29: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+name = 'find_file_upwards'
+
+    def __getattr__(name: str) -> object:
+        import warnings
+    
+        if name == "BaseCommand":
+            from .core import _BaseCommand
+    
+            warnings.warn(
+                "'BaseCommand' is deprecated and will be removed in Click 9.0. Use"
+                " 'Command' instead.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return _BaseCommand
+    
+        if name == "MultiCommand":
+            from .core import _MultiCommand
+    
+            warnings.warn(
+                "'MultiCommand' is deprecated and will be removed in Click 9.0. Use"
+                " 'Group' instead.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return _MultiCommand
+    
+        if name == "OptionParser":
+            from .parser import _OptionParser
+    
+            warnings.warn(
+                "'OptionParser' is deprecated and will be removed in Click 9.0. The"
+                " old parser is available in 'optparse'.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return _OptionParser
+    
+        if name == "__version__":
+            import importlib.metadata
+    
+            warnings.warn(
+                "The '__version__' attribute is deprecated and will be removed in"
+                " Click 9.1. Use feature detection or"
+                " 'importlib.metadata.version(\"click\")' instead.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return importlib.metadata.version("click")
+    
+        if name == "get_binary_stream":
+            from .utils import _get_binary_stream
+    
+            warnings.warn(
+                "'get_binary_stream' is deprecated and will be removed in Click 9.0.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return _get_binary_stream
+    
+        if name == "get_text_stream":
+            from .utils import _get_text_stream
+    
+            warnings.warn(
+                "'get_text_stream' is deprecated and will be removed in Click 9.0.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return _get_text_stream
+    
+>       raise AttributeError(name)
+E       AttributeError: find_file_upwards
+
+src/click/__init__.py:144: AttributeError
+___________________ test_find_file_upwards_parent_traversal ____________________
+
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-0/test_find_file_upwards_parent_0')
+
+    def test_find_file_upwards_parent_traversal(tmp_path):
+        """COVERS: AC3"""
+        parent = tmp_path / "parent"
+        child = parent / "child"
+        grandchild = child / "grandchild"
+        grandchild.mkdir(parents=True)
+    
+        target = parent / "settings.yaml"
+        target.write_text("debug: true\n", encoding="utf-8")
+    
+>       result = click.find_file_upwards("settings.yaml", start_dir=grandchild)
+                 ^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/task_factory_generated/test_find_file_upwards.py:51: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+name = 'find_file_upwards'
+
+    def __getattr__(name: str) -> object:
+        import warnings
+    
+        if name == "BaseCommand":
+            from .core import _BaseCommand
+    
+            warnings.warn(
+                "'BaseCommand' is deprecated and will be removed in Click 9.0. Use"
+                " 'Command' instead.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return _BaseCommand
+    
+        if name == "MultiCommand":
+            from .core import _MultiCommand
+    
+            warnings.warn(
+                "'MultiCommand' is deprecated and will be removed in Click 9.0. Use"
+                " 'Group' instead.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return _MultiCommand
+    
+        if name == "OptionParser":
+            from .parser import _OptionParser
+    
+            warnings.warn(
+                "'OptionParser' is deprecated and will be removed in Click 9.0. The"
+                " old parser is available in 'optparse'.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return _OptionParser
+    
+        if name == "__version__":
+            import importlib.metadata
+    
+            warnings.warn(
+                "The '__version__' attribute is deprecated and will be removed in"
+                " Click 9.1. Use feature detection or"
+                " 'importlib.metadata.version(\"click\")' instead.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return importlib.metadata.version("click")
+    
+        if name == "get_binary_stream":
+            from .utils import _get_binary_stream
+    
+            warnings.warn(
+                "'get_binary_stream' is deprecated and will be removed in Click 9.0.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return _get_binary_stream
+    
+        if name == "get_text_stream":
+            from .utils import _get_text_stream
+    
+            warnings.warn(
+                "'get_text_stream' is deprecated and will be removed in Click 9.0.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return _get_text_stream
+    
+>       raise AttributeError(name)
+E       AttributeError: find_file_upwards
+
+src/click/__init__.py:144: AttributeError
+___________________ test_find_file_upwards_start_dir_is_file ___________________
+
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-0/test_find_file_upwards_start_d0')
+
+    def test_find_file_upwards_start_dir_is_file(tmp_path):
+        """COVERS: AC4"""
+        sub_dir = tmp_path / "sub_dir"
+        sub_dir.mkdir()
+    
+        regular_file = sub_dir / "app.py"
+        regular_file.write_text("print('hello')\n", encoding="utf-8")
+    
+        target_in_same_dir = sub_dir / "pytest.ini"
+        target_in_same_dir.write_text("[pytest]\n", encoding="utf-8")
+    
+>       result1 = click.find_file_upwards("pytest.ini", start_dir=regular_file)
+                  ^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/task_factory_generated/test_find_file_upwards.py:66: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+name = 'find_file_upwards'
+
+    def __getattr__(name: str) -> object:
+        import warnings
+    
+        if name == "BaseCommand":
+            from .core import _BaseCommand
+    
+            warnings.warn(
+                "'BaseCommand' is deprecated and will be removed in Click 9.0. Use"
+                " 'Command' instead.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return _BaseCommand
+    
+        if name == "MultiCommand":
+            from .core import _MultiCommand
+    
+            warnings.warn(
+                "'MultiCommand' is deprecated and will be removed in Click 9.0. Use"
+                " 'Group' instead.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return _MultiCommand
+    
+        if name == "OptionParser":
+            from .parser import _OptionParser
+    
+            warnings.warn(
+                "'OptionParser' is deprecated and will be removed in Click 9.0. The"
+                " old parser is available in 'optparse'.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return _OptionParser
+    
+        if name == "__version__":
+            import importlib.metadata
+    
+            warnings.warn(
+                "The '__version__' attribute is deprecated and will be removed in"
+                " Click 9.1. Use feature detection or"
+                " 'importlib.metadata.version(\"click\")' instead.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return importlib.metadata.version("click")
+    
+        if name == "get_binary_stream":
+            from .utils import _get_binary_stream
+    
+            warnings.warn(
+                "'get_binary_stream' is deprecated and will be removed in Click 9.0.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return _get_binary_stream
+    
+        if name == "get_text_stream":
+            from .utils import _get_text_stream
+    
+            warnings.warn(
+                "'get_text_stream' is deprecated and will be removed in Click 9.0.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return _get_text_stream
+    
+>       raise AttributeError(name)
+E       AttributeError: find_file_upwards
+
+src/click/__init__.py:144: AttributeError
+_______________________ test_find_file_upwards_stop_dir ________________________
+
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-0/test_find_file_upwards_stop_di0')
+
+    def test_find_file_upwards_stop_dir(tmp_path):
+        """COVERS: AC5"""
+        root_dir = tmp_path / "root"
+        middle_dir = root_dir / "middle"
+        sub_dir = middle_dir / "sub"
+        sub_dir.mkdir(parents=True)
+    
+        file_in_root = root_dir / "app.cfg"
+        file_in_root.write_text("key=root\n", encoding="utf-8")
+    
+        file_in_middle = middle_dir / "middle.cfg"
+        file_in_middle.write_text("key=middle\n", encoding="utf-8")
+    
+>       res1 = click.find_file_upwards("middle.cfg", start_dir=sub_dir, stop_dir=middle_dir)
+               ^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/task_factory_generated/test_find_file_upwards.py:89: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+name = 'find_file_upwards'
+
+    def __getattr__(name: str) -> object:
+        import warnings
+    
+        if name == "BaseCommand":
+            from .core import _BaseCommand
+    
+            warnings.warn(
+                "'BaseCommand' is deprecated and will be removed in Click 9.0. Use"
+                " 'Command' instead.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return _BaseCommand
+    
+        if name == "MultiCommand":
+            from .core import _MultiCommand
+    
+            warnings.warn(
+                "'MultiCommand' is deprecated and will be removed in Click 9.0. Use"
+                " 'Group' instead.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return _MultiCommand
+    
+        if name == "OptionParser":
+            from .parser import _OptionParser
+    
+            warnings.warn(
+                "'OptionParser' is deprecated and will be removed in Click 9.0. The"
+                " old parser is available in 'optparse'.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return _OptionParser
+    
+        if name == "__version__":
+            import importlib.metadata
+    
+            warnings.warn(
+                "The '__version__' attribute is deprecated and will be removed in"
+                " Click 9.1. Use feature detection or"
+                " 'importlib.metadata.version(\"click\")' instead.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return importlib.metadata.version("click")
+    
+        if name == "get_binary_stream":
+            from .utils import _get_binary_stream
+    
+            warnings.warn(
+                "'get_binary_stream' is deprecated and will be removed in Click 9.0.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return _get_binary_stream
+    
+        if name == "get_text_stream":
+            from .utils import _get_text_stream
+    
+            warnings.warn(
+                "'get_text_stream' is deprecated and will be removed in Click 9.0.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return _get_text_stream
+    
+>       raise AttributeError(name)
+E       AttributeError: find_file_upwards
+
+src/click/__init__.py:144: AttributeError
+_______________________ test_find_file_upwards_not_found _______________________
+
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-0/test_find_file_upwards_not_fou0')
+
+    def test_find_file_upwards_not_found(tmp_path):
+        """COVERS: AC6"""
+        search_dir = tmp_path / "a" / "b"
+        search_dir.mkdir(parents=True)
+    
+>       result = click.find_file_upwards("missing_file.txt", start_dir=search_dir)
+                 ^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/task_factory_generated/test_find_file_upwards.py:106: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+name = 'find_file_upwards'
+
+    def __getattr__(name: str) -> object:
+        import warnings
+    
+        if name == "BaseCommand":
+            from .core import _BaseCommand
+    
+            warnings.warn(
+                "'BaseCommand' is deprecated and will be removed in Click 9.0. Use"
+                " 'Command' instead.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return _BaseCommand
+    
+        if name == "MultiCommand":
+            from .core import _MultiCommand
+    
+            warnings.warn(
+                "'MultiCommand' is deprecated and will be removed in Click 9.0. Use"
+                " 'Group' instead.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return _MultiCommand
+    
+        if name == "OptionParser":
+            from .parser import _OptionParser
+    
+            warnings.warn(
+                "'OptionParser' is deprecated and will be removed in Click 9.0. The"
+                " old parser is available in 'optparse'.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return _OptionParser
+    
+        if name == "__version__":
+            import importlib.metadata
+    
+            warnings.warn(
+                "The '__version__' attribute is deprecated and will be removed in"
+                " Click 9.1. Use feature detection or"
+                " 'importlib.metadata.version(\"click\")' instead.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return importlib.metadata.version("click")
+    
+        if name == "get_binary_stream":
+            from .utils import _get_binary_stream
+    
+            warnings.warn(
+                "'get_binary_stream' is deprecated and will be removed in Click 9.0.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return _get_binary_stream
+    
+        if name == "get_text_stream":
+            from .utils import _get_text_stream
+    
+            warnings.warn(
+                "'get_text_stream' is deprecated and will be removed in Click 9.0.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return _get_text_stream
+    
+>       raise AttributeError(name)
+E       AttributeError: find_file_upwards
+
+src/click/__init__.py:144: AttributeError
+___________________ test_find_file_upwards_invalid_filename ____________________
+
+    def test_find_file_upwards_invalid_filename():
+        """COVERS: AC7"""
+        for invalid in ["", "folder/file.txt", "folder\\file.txt", "/", "\\", "a/b/c"]:
+            with pytest.raises(ValueError):
+>               click.find_file_upwards(invalid)
+                ^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/task_factory_generated/test_find_file_upwards.py:114: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+name = 'find_file_upwards'
+
+    def __getattr__(name: str) -> object:
+        import warnings
+    
+        if name == "BaseCommand":
+            from .core import _BaseCommand
+    
+            warnings.warn(
+                "'BaseCommand' is deprecated and will be removed in Click 9.0. Use"
+                " 'Command' instead.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return _BaseCommand
+    
+        if name == "MultiCommand":
+            from .core import _MultiCommand
+    
+            warnings.warn(
+                "'MultiCommand' is deprecated and will be removed in Click 9.0. Use"
+                " 'Group' instead.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return _MultiCommand
+    
+        if name == "OptionParser":
+            from .parser import _OptionParser
+    
+            warnings.warn(
+                "'OptionParser' is deprecated and will be removed in Click 9.0. The"
+                " old parser is available in 'optparse'.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return _OptionParser
+    
+        if name == "__version__":
+            import importlib.metadata
+    
+            warnings.warn(
+                "The '__version__' attribute is deprecated and will be removed in"
+                " Click 9.1. Use feature detection or"
+                " 'importlib.metadata.version(\"click\")' instead.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return importlib.metadata.version("click")
+    
+        if name == "get_binary_stream":
+            from .utils import _get_binary_stream
+    
+            warnings.warn(
+                "'get_binary_stream' is deprecated and will be removed in Click 9.0.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return _get_binary_stream
+    
+        if name == "get_text_stream":
+            from .utils import _get_text_stream
+    
+            warnings.warn(
+                "'get_text_stream' is deprecated and will be removed in Click 9.0.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return _get_text_stream
+    
+>       raise AttributeError(name)
+E       AttributeError: find_file_upwards
+
+src/click/__init__.py:144: AttributeError
+______________________ test_find_file_upwards_cli_runner _______________________
+
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-0/test_find_file_upwards_cli_run0')
+
+    def test_find_file_upwards_cli_runner(tmp_path):
+        """COVERS: AC1, AC2, AC3"""
+        parent = tmp_path / "project"
+        child = parent / "src"
+        child.mkdir(parents=True)
+        target = parent / "config.ini"
+        target.write_text("[section]\n", encoding="utf-8")
+    
+        @click.command()
+        @click.option("--name", default="config.ini")
+        def cli(name):
+            found = click.find_file_upwards(name, start_dir=child)
+            click.echo(f"FOUND:{found}")
+    
+        runner = CliRunner()
+        result = runner.invoke(cli)
+>       assert result.exit_code == 0
+E       AssertionError: assert 1 == 0
+E        +  where 1 = <Result AttributeError('find_file_upwards')>.exit_code
+
+tests/task_factory_generated/test_find_file_upwards.py:133: AssertionError
+=========================== short test summary info ============================
+FAILED tests/task_factory_generated/test_find_file_upwards.py::test_find_file_upwards_export_and_signature
+FAILED tests/task_factory_generated/test_find_file_upwards.py::test_find_file_upwards_in_start_dir
+FAILED tests/task_factory_generated/test_find_file_upwards.py::test_find_file_upwards_parent_traversal
+FAILED tests/task_factory_generated/test_find_file_upwards.py::test_find_file_upwards_start_dir_is_file
+FAILED tests/task_factory_generated/test_find_file_upwards.py::test_find_file_upwards_stop_dir
+FAILED tests/task_factory_generated/test_find_file_upwards.py::test_find_file_upwards_not_found
+FAILED tests/task_factory_generated/test_find_file_upwards.py::test_find_file_upwards_invalid_filename
+FAILED tests/task_factory_generated/test_find_file_upwards.py::test_find_file_upwards_cli_runner
+8 failed, 2434 passed, 24 skipped, 31000 deselected, 1 xfailed in 8.71s
+

@@ -1,0 +1,43 @@
+{
+  "task_id": "click-email-param-type",
+  "spec_path": "data/tasks/click-email-param-type/task_spec.json",
+  "solution_patch_path": "data/tasks/click-email-param-type/reference.patch",
+  "feature_test_paths": [
+    "data/tasks/click-email-param-type/tests/test_email_param_type.py"
+  ],
+  "generated_by": "workstream-b:gemini",
+  "feedback": {
+    "ac_count": 6,
+    "test_count": 7,
+    "ac_coverage_complete": true,
+    "coverage_map": {
+      "test_email_param_type_basic": [
+        "AC1"
+      ],
+      "test_invalid_local_parts": [
+        "AC2"
+      ],
+      "test_invalid_domains": [
+        "AC3"
+      ],
+      "test_allow_display_name": [
+        "AC4"
+      ],
+      "test_exports": [
+        "AC5"
+      ],
+      "test_non_string_and_control_chars": [
+        "AC6"
+      ],
+      "test_cli_runner_integration": [
+        "AC1",
+        "AC2",
+        "AC3",
+        "AC4"
+      ]
+    },
+    "nop_status": "failed",
+    "oracle_status": "passed",
+    "repair_attempts": 0
+  }
+}

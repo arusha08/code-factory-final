@@ -1,0 +1,430 @@
+{
+  "schema_version": "1.0",
+  "repo_path": "C:\\Users\\Hitanshi Shah\\Desktop\\code-factory\\data\\repository\\click",
+  "package_dir": "src/click",
+  "source_files": [
+    {
+      "path": "src/click/__init__.py",
+      "line_count": 144,
+      "is_private": false
+    },
+    {
+      "path": "src/click/_compat.py",
+      "line_count": 590,
+      "is_private": true
+    },
+    {
+      "path": "src/click/_termui_impl.py",
+      "line_count": 970,
+      "is_private": true
+    },
+    {
+      "path": "src/click/_textwrap.py",
+      "line_count": 188,
+      "is_private": true
+    },
+    {
+      "path": "src/click/_utils.py",
+      "line_count": 45,
+      "is_private": true
+    },
+    {
+      "path": "src/click/_winconsole.py",
+      "line_count": 292,
+      "is_private": true
+    },
+    {
+      "path": "src/click/core.py",
+      "line_count": 3825,
+      "is_private": false
+    },
+    {
+      "path": "src/click/decorators.py",
+      "line_count": 625,
+      "is_private": false
+    },
+    {
+      "path": "src/click/exceptions.py",
+      "line_count": 378,
+      "is_private": false
+    },
+    {
+      "path": "src/click/formatting.py",
+      "line_count": 320,
+      "is_private": false
+    },
+    {
+      "path": "src/click/globals.py",
+      "line_count": 67,
+      "is_private": false
+    },
+    {
+      "path": "src/click/parser.py",
+      "line_count": 533,
+      "is_private": false
+    },
+    {
+      "path": "src/click/shell_completion.py",
+      "line_count": 796,
+      "is_private": false
+    },
+    {
+      "path": "src/click/termui.py",
+      "line_count": 1024,
+      "is_private": false
+    },
+    {
+      "path": "src/click/testing.py",
+      "line_count": 796,
+      "is_private": false
+    },
+    {
+      "path": "src/click/types.py",
+      "line_count": 1437,
+      "is_private": false
+    },
+    {
+      "path": "src/click/utils.py",
+      "line_count": 676,
+      "is_private": false
+    }
+  ],
+  "test_files": [
+    {
+      "path": "tests/conftest.py",
+      "is_test_module": false
+    },
+    {
+      "path": "tests/test_abort_interrupt.py",
+      "is_test_module": true
+    },
+    {
+      "path": "tests/test_arguments.py",
+      "is_test_module": true
+    },
+    {
+      "path": "tests/test_basic.py",
+      "is_test_module": true
+    },
+    {
+      "path": "tests/test_chain.py",
+      "is_test_module": true
+    },
+    {
+      "path": "tests/test_command_decorators.py",
+      "is_test_module": true
+    },
+    {
+      "path": "tests/test_commands.py",
+      "is_test_module": true
+    },
+    {
+      "path": "tests/test_compat.py",
+      "is_test_module": true
+    },
+    {
+      "path": "tests/test_context.py",
+      "is_test_module": true
+    },
+    {
+      "path": "tests/test_custom_classes.py",
+      "is_test_module": true
+    },
+    {
+      "path": "tests/test_defaults.py",
+      "is_test_module": true
+    },
+    {
+      "path": "tests/test_deprecations.py",
+      "is_test_module": true
+    },
+    {
+      "path": "tests/test_exceptions/__init__.py",
+      "is_test_module": false
+    },
+    {
+      "path": "tests/test_exceptions/test_FileError.py",
+      "is_test_module": true
+    },
+    {
+      "path": "tests/test_formatting.py",
+      "is_test_module": true
+    },
+    {
+      "path": "tests/test_imports.py",
+      "is_test_module": true
+    },
+    {
+      "path": "tests/test_info_dict.py",
+      "is_test_module": true
+    },
+    {
+      "path": "tests/test_normalization.py",
+      "is_test_module": true
+    },
+    {
+      "path": "tests/test_options.py",
+      "is_test_module": true
+    },
+    {
+      "path": "tests/test_parser.py",
+      "is_test_module": true
+    },
+    {
+      "path": "tests/test_shell_completion.py",
+      "is_test_module": true
+    },
+    {
+      "path": "tests/test_stream_lifecycle.py",
+      "is_test_module": true
+    },
+    {
+      "path": "tests/test_termui.py",
+      "is_test_module": true
+    },
+    {
+      "path": "tests/test_testing.py",
+      "is_test_module": true
+    },
+    {
+      "path": "tests/test_types/__init__.py",
+      "is_test_module": false
+    },
+    {
+      "path": "tests/test_types/test_Choice.py",
+      "is_test_module": true
+    },
+    {
+      "path": "tests/test_types/test_convert_type.py",
+      "is_test_module": true
+    },
+    {
+      "path": "tests/test_types/test_File.py",
+      "is_test_module": true
+    },
+    {
+      "path": "tests/test_types/test_FloatRange.py",
+      "is_test_module": true
+    },
+    {
+      "path": "tests/test_types/test_FuncParamType.py",
+      "is_test_module": true
+    },
+    {
+      "path": "tests/test_types/test_IntRange.py",
+      "is_test_module": true
+    },
+    {
+      "path": "tests/test_types/test_ParamType.py",
+      "is_test_module": true
+    },
+    {
+      "path": "tests/test_types/test_Path.py",
+      "is_test_module": true
+    },
+    {
+      "path": "tests/test_utils/__init__.py",
+      "is_test_module": false
+    },
+    {
+      "path": "tests/test_utils/test__detect_program_name.py",
+      "is_test_module": true
+    },
+    {
+      "path": "tests/test_utils/test__expand_args.py",
+      "is_test_module": true
+    },
+    {
+      "path": "tests/test_utils/test_confirm.py",
+      "is_test_module": true
+    },
+    {
+      "path": "tests/test_utils/test_echo.py",
+      "is_test_module": true
+    },
+    {
+      "path": "tests/test_utils/test_echo_via_pager.py",
+      "is_test_module": true
+    },
+    {
+      "path": "tests/test_utils/test_format_filename.py",
+      "is_test_module": true
+    },
+    {
+      "path": "tests/test_utils/test_KeepOpenFile.py",
+      "is_test_module": true
+    },
+    {
+      "path": "tests/test_utils/test_LazyFile.py",
+      "is_test_module": true
+    },
+    {
+      "path": "tests/test_utils/test_make_default_short_help.py",
+      "is_test_module": true
+    },
+    {
+      "path": "tests/test_utils/test_open_file.py",
+      "is_test_module": true
+    },
+    {
+      "path": "tests/test_utils/test_prompt.py",
+      "is_test_module": true
+    },
+    {
+      "path": "tests/test_utils/test_sentinel.py",
+      "is_test_module": true
+    },
+    {
+      "path": "tests/test_utils/test_style.py",
+      "is_test_module": true
+    },
+    {
+      "path": "tests/typing/typing_aliased_group.py",
+      "is_test_module": false
+    },
+    {
+      "path": "tests/typing/typing_confirmation_option.py",
+      "is_test_module": false
+    },
+    {
+      "path": "tests/typing/typing_edit.py",
+      "is_test_module": false
+    },
+    {
+      "path": "tests/typing/typing_group_kw_options.py",
+      "is_test_module": false
+    },
+    {
+      "path": "tests/typing/typing_help_option.py",
+      "is_test_module": false
+    },
+    {
+      "path": "tests/typing/typing_options.py",
+      "is_test_module": false
+    },
+    {
+      "path": "tests/typing/typing_password_option.py",
+      "is_test_module": false
+    },
+    {
+      "path": "tests/typing/typing_path.py",
+      "is_test_module": false
+    },
+    {
+      "path": "tests/typing/typing_progressbar.py",
+      "is_test_module": false
+    },
+    {
+      "path": "tests/typing/typing_prompt.py",
+      "is_test_module": false
+    },
+    {
+      "path": "tests/typing/typing_simple_example.py",
+      "is_test_module": false
+    },
+    {
+      "path": "tests/typing/typing_version_option.py",
+      "is_test_module": false
+    }
+  ],
+  "doc_files": [
+    "docs/advanced.md",
+    "docs/api.md",
+    "docs/arguments.md",
+    "docs/changes.md",
+    "docs/click-concepts.md",
+    "docs/command-line-reference.md",
+    "docs/commands-and-groups.md",
+    "docs/commands.md",
+    "docs/complex.md",
+    "docs/contrib.md",
+    "docs/contributing.md",
+    "docs/design-opinions.md",
+    "docs/documentation.md",
+    "docs/entry-points.md",
+    "docs/exceptions.md",
+    "docs/extending-click.md",
+    "docs/faqs.md",
+    "docs/handling-files.md",
+    "docs/index.md",
+    "docs/license.md",
+    "docs/option-decorators.md",
+    "docs/options.md",
+    "docs/parameter-types.md",
+    "docs/parameters.md",
+    "docs/prompts.md",
+    "docs/quickstart.md",
+    "docs/setuptools.md",
+    "docs/shell-completion.md",
+    "docs/standalone-apps-briefcase.md",
+    "docs/standalone-apps-nuitka.md",
+    "docs/support-multiple-versions.md",
+    "docs/testing.md",
+    "docs/unicode-support.md",
+    "docs/upgrade-guides.md",
+    "docs/utils.md",
+    "docs/virtualenv.md",
+    "docs/why.md",
+    "docs/wincmd.md"
+  ],
+  "changelog": "CHANGES.md",
+  "project": {
+    "name": "click",
+    "requires_python": ">=3.10",
+    "dependencies": [],
+    "dependency_groups": {
+      "dev": [
+        "ruff",
+        "tox",
+        "tox-uv"
+      ],
+      "docs": [
+        "myst-parser",
+        "pallets-sphinx-themes",
+        "sphinx",
+        "sphinx-tabs",
+        "sphinxcontrib-log-cabinet"
+      ],
+      "docs-auto": [
+        "sphinx-autobuild"
+      ],
+      "gha-update": [
+        "gha-update ; python_full_version >= '3.12'"
+      ],
+      "pre-commit": [
+        "pre-commit",
+        "pre-commit-uv"
+      ],
+      "tests": [
+        "pytest"
+      ],
+      "tests-random": [
+        "pytest",
+        "pytest-randomly",
+        "pytest-xdist"
+      ],
+      "typing": [
+        "mypy",
+        "pyright",
+        "pytest"
+      ]
+    },
+    "pytest_config": {
+      "testpaths": [
+        "tests"
+      ],
+      "filterwarnings": [
+        "error"
+      ],
+      "markers": [
+        "stress: high-iteration stress tests for race conditions (deselect with '-m \"not stress\"')"
+      ],
+      "addopts": "-m 'not stress'"
+    }
+  },
+  "git": {
+    "head_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+    "tag": "8.5.1",
+    "is_clean": true
+  }
+}

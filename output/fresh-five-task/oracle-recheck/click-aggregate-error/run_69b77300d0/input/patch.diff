@@ -1,0 +1,52 @@
+diff --git a/src/click/__init__.py b/src/click/__init__.py
+index a34ab02..1dc54ee 100644
+--- a/src/click/__init__.py
++++ b/src/click/__init__.py
+@@ -28,6 +28,7 @@ from .decorators import pass_obj as pass_obj
+ from .decorators import password_option as password_option
+ from .decorators import version_option as version_option
+ from .exceptions import Abort as Abort
++from .exceptions import AggregateError as AggregateError
+ from .exceptions import BadArgumentUsage as BadArgumentUsage
+ from .exceptions import BadOptionUsage as BadOptionUsage
+ from .exceptions import BadParameter as BadParameter
+diff --git a/src/click/exceptions.py b/src/click/exceptions.py
+index 6272c38..6809f93 100644
+--- a/src/click/exceptions.py
++++ b/src/click/exceptions.py
+@@ -376,3 +376,35 @@ class Exit(RuntimeError):
+ 
+     def __init__(self, code: int = 0) -> None:
+         self.exit_code = code
++
++
++class AggregateError(ClickException):
++    """An exception that collects multiple validation or operation errors."""
++
++    errors: t.Final[list[ClickException]]
++
++    def __init__(
++        self,
++        errors: t.Sequence[ClickException] | None = None,
++        message: str = "Multiple errors occurred:",
++    ) -> None:
++        super().__init__(message)
++        if errors is None:
++            self.errors = []
++        else:
++            validated_errors = []
++            for err in errors:
++                if not isinstance(err, ClickException):
++                    raise TypeError(
++                        "All items in 'errors' must be instances of ClickException."
++                    )
++                validated_errors.append(err)
++            self.errors = validated_errors
++
++    def format_message(self) -> str:
++        if not self.errors:
++            return self.message
++        lines = [self.message]
++        for err in self.errors:
++            lines.append(f"  - {err.format_message()}")
++        return "\n".join(lines)

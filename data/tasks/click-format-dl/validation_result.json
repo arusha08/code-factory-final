@@ -1,0 +1,11 @@
+{
+  "status": "passed",
+  "exit_code": 0,
+  "passed": 82,
+  "failed": 0,
+  "skipped": 0,
+  "duration_seconds": 2.581,
+  "failing_tests": [],
+  "log_path": "data/tasks/click-format-dl/logs/oracle_attempt_0.log",
+  "failure_details": null
+}

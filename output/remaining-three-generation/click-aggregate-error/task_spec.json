@@ -1,0 +1,52 @@
+{
+  "task_id": "click-aggregate-error",
+  "task_type": "feature_development",
+  "repository_url": "https://github.com/pallets/click",
+  "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+  "title": "Aggregate Exception Class for Batch Validation Errors",
+  "problem_statement": "When validating multiple command options or performing multi-step CLI operations in Click 8.5.1, commands can only raise a single exception (such as UsageError or BadParameter) at a time, aborting execution on the first failure. There is currently no canonical exception type in Click to collect multiple validation errors into a single structured report for stderr formatting.",
+  "expected_behavior": "Implement `AggregateError` in `click.exceptions` as a subclass of `ClickException` and export it in `click.__init__` (`click.AggregateError`).\\n\\n1. Signature:\\n`click.exceptions.AggregateError(errors: typing.Sequence[ClickException] | None = None, message: str = 'Multiple errors occurred:') -> None`\\n\\n2. Attributes:\\n- `self.errors`: `list[ClickException]` containing the collected child exceptions. Defaults to `[]` if `errors` is `None`.\\n- `self.message`: `str` representing the top-level aggregate error message string. Defaults to `'Multiple errors occurred:'`.\\n- `self.exit_code`: `int` defaulting to 1.\\n\\n3. Validation:\\nIf any element in `errors` is not an instance of `ClickException`, `__init__` must raise `TypeError(\"All items in 'errors' must be instances of ClickException.\")`.\\n\\n4. Formatting (`format_message(self) -> str`):\\n- If `self.errors` is empty, `format_message()` returns `self.message`.\\n- If `self.errors` contains one or more `ClickException` instances, `format_message()` returns `self.message` followed by `\\n`, where each child error's `format_message()` output is indented as a bullet point `  - {child.format_message()}` separated by `\\n`. For example:\\n`Multiple errors occurred:\\n  - Invalid value for --foo: Missing parameter\\n  - Invalid value for --bar: Must be an integer`\\n\\n5. Export:\\n`AggregateError` must be defined in `click.exceptions` and re-exported at top level in `click.__init__` (`click.AggregateError`).",
+  "acceptance_criteria": [
+    {
+      "id": "AC1",
+      "description": "click.exceptions.AggregateError inherits from click.exceptions.ClickException and is exported as click.AggregateError."
+    },
+    {
+      "id": "AC2",
+      "description": "AggregateError defaults message to 'Multiple errors occurred:' and errors to an empty list when initialized with no arguments."
+    },
+    {
+      "id": "AC3",
+      "description": "AggregateError stores a list of ClickException objects in the errors attribute when passed a sequence of valid ClickException instances."
+    },
+    {
+      "id": "AC4",
+      "description": "AggregateError.format_message() returns self.message when self.errors is empty."
+    },
+    {
+      "id": "AC5",
+      "description": "AggregateError.format_message() formats each child exception on a new line prefixed with '  - ' following self.message when self.errors contains ClickException instances."
+    },
+    {
+      "id": "AC6",
+      "description": "AggregateError raises TypeError when initialized with any non-ClickException object inside the errors sequence."
+    },
+    {
+      "id": "AC7",
+      "description": "AggregateError maintains exit_code equal to 1 by default and formats output cleanly to stderr when show() is called."
+    }
+  ],
+  "constraints": [
+    "Must use standard library typing and Click base exception classes only.",
+    "Must maintain compatibility with Click 8.5.1 exception handling and warning configurations (filterwarnings=error).",
+    "Must re-export AggregateError in click.__init__ as click.AggregateError."
+  ],
+  "affected_areas": [
+    "src/click/exceptions.py",
+    "src/click/__init__.py"
+  ],
+  "evidence": [
+    "In src/click/exceptions.py, exception classes (ClickException, UsageError, BadParameter, FileError) handle single error strings without support for aggregate error reporting.",
+    "src/click/__init__.py exposes ClickException and its subclasses, so adding AggregateError there ensures canonical top-level module accessibility."
+  ]
+}

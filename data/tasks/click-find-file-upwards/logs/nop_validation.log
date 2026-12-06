@@ -1,0 +1,64 @@
+FFFFFFFF                                                                 [100%]
+================================== FAILURES ===================================
+_________________ test_find_file_upwards_export_and_signature _________________
+tests\task_factory_generated\test_find_file_upwards.py:12: in test_find_file_upwards_export_and_signature
+    assert hasattr(click, "find_file_upwards")
+E   AssertionError: assert False
+E    +  where False = hasattr(click, 'find_file_upwards')
+_____________________ test_find_file_upwards_in_start_dir _____________________
+tests\task_factory_generated\test_find_file_upwards.py:29: in test_find_file_upwards_in_start_dir
+    result = click.find_file_upwards("config.toml", start_dir=tmp_path)
+             ^^^^^^^^^^^^^^^^^^^^^^^
+src\click\__init__.py:144: in __getattr__
+    raise AttributeError(name)
+E   AttributeError: find_file_upwards
+___________________ test_find_file_upwards_parent_traversal ___________________
+tests\task_factory_generated\test_find_file_upwards.py:51: in test_find_file_upwards_parent_traversal
+    result = click.find_file_upwards("settings.yaml", start_dir=grandchild)
+             ^^^^^^^^^^^^^^^^^^^^^^^
+src\click\__init__.py:144: in __getattr__
+    raise AttributeError(name)
+E   AttributeError: find_file_upwards
+__________________ test_find_file_upwards_start_dir_is_file ___________________
+tests\task_factory_generated\test_find_file_upwards.py:66: in test_find_file_upwards_start_dir_is_file
+    result1 = click.find_file_upwards("pytest.ini", start_dir=regular_file)
+              ^^^^^^^^^^^^^^^^^^^^^^^
+src\click\__init__.py:144: in __getattr__
+    raise AttributeError(name)
+E   AttributeError: find_file_upwards
+_______________________ test_find_file_upwards_stop_dir _______________________
+tests\task_factory_generated\test_find_file_upwards.py:89: in test_find_file_upwards_stop_dir
+    res1 = click.find_file_upwards("middle.cfg", start_dir=sub_dir, stop_dir=middle_dir)
+           ^^^^^^^^^^^^^^^^^^^^^^^
+src\click\__init__.py:144: in __getattr__
+    raise AttributeError(name)
+E   AttributeError: find_file_upwards
+______________________ test_find_file_upwards_not_found _______________________
+tests\task_factory_generated\test_find_file_upwards.py:106: in test_find_file_upwards_not_found
+    result = click.find_file_upwards("missing_file.txt", start_dir=search_dir)
+             ^^^^^^^^^^^^^^^^^^^^^^^
+src\click\__init__.py:144: in __getattr__
+    raise AttributeError(name)
+E   AttributeError: find_file_upwards
+___________________ test_find_file_upwards_invalid_filename ___________________
+tests\task_factory_generated\test_find_file_upwards.py:114: in test_find_file_upwards_invalid_filename
+    click.find_file_upwards(invalid)
+    ^^^^^^^^^^^^^^^^^^^^^^^
+src\click\__init__.py:144: in __getattr__
+    raise AttributeError(name)
+E   AttributeError: find_file_upwards
+______________________ test_find_file_upwards_cli_runner ______________________
+tests\task_factory_generated\test_find_file_upwards.py:133: in test_find_file_upwards_cli_runner
+    assert result.exit_code == 0
+E   AssertionError: assert 1 == 0
+E    +  where 1 = <Result AttributeError('find_file_upwards')>.exit_code
+=========================== short test summary info ===========================
+FAILED tests/task_factory_generated/test_find_file_upwards.py::test_find_file_upwards_export_and_signature
+FAILED tests/task_factory_generated/test_find_file_upwards.py::test_find_file_upwards_in_start_dir
+FAILED tests/task_factory_generated/test_find_file_upwards.py::test_find_file_upwards_parent_traversal
+FAILED tests/task_factory_generated/test_find_file_upwards.py::test_find_file_upwards_start_dir_is_file
+FAILED tests/task_factory_generated/test_find_file_upwards.py::test_find_file_upwards_stop_dir
+FAILED tests/task_factory_generated/test_find_file_upwards.py::test_find_file_upwards_not_found
+FAILED tests/task_factory_generated/test_find_file_upwards.py::test_find_file_upwards_invalid_filename
+FAILED tests/task_factory_generated/test_find_file_upwards.py::test_find_file_upwards_cli_runner
+8 failed in 0.40s

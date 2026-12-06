@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="1" failures="0" skipped="0" tests="1" time="3.187" timestamp="2026-12-05T07:10:02.781049+00:00" hostname="48ff0252dd91"><testcase classname="" name="tests.task_factory_generated.test_expand_envvars" time="0.000"><error message="collection failure">ImportError while importing test module '/opt/click/tests/task_factory_generated/test_expand_envvars.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/local/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/task_factory_generated/test_expand_envvars.py:4: in &lt;module&gt;
+    from click.utils import expand_envvars
+E   ImportError: cannot import name 'expand_envvars' from 'click.utils' (/opt/click/src/click/utils.py)</error></testcase></testsuite></testsuites>

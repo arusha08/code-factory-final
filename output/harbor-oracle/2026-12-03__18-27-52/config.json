@@ -1,0 +1,12 @@
+{
+    "jobs_dir": "output\\harbor-oracle",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "tasks": [
+        {
+            "path": "output\\harbor-smoke"
+        }
+    ]
+}

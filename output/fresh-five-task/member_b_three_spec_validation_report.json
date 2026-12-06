@@ -1,0 +1,32 @@
+{
+  "repo_dir": "data/repository/click",
+  "package_name": "click",
+  "requires_python": ">=3.10",
+  "uses_dunder_all": false,
+  "init_reexport_style": "explicit_alias",
+  "specs_checked": 3,
+  "all_valid": true,
+  "results": [
+    {
+      "task_id": "click-aggregate-error",
+      "valid": true,
+      "errors": [],
+      "warnings": [],
+      "spec_path": "tmp/fresh_five_specs_review/click-aggregate-error/task_spec.json"
+    },
+    {
+      "task_id": "click-format-table",
+      "valid": true,
+      "errors": [],
+      "warnings": [],
+      "spec_path": "tmp/fresh_five_specs_review/click-format-table/task_spec.json"
+    },
+    {
+      "task_id": "click-key-value",
+      "valid": true,
+      "errors": [],
+      "warnings": [],
+      "spec_path": "tmp/fresh_five_specs_review/click-key-value/task_spec.json"
+    }
+  ]
+}

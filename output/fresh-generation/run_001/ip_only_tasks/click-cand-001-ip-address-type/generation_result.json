@@ -1,0 +1,37 @@
+{
+  "task_id": "click-cand-001-ip-address-type",
+  "spec_path": "output/fresh-generation/run_001/ip_only_tasks/click-cand-001-ip-address-type/task_spec.json",
+  "solution_patch_path": "output/fresh-generation/run_001/ip_only_tasks/click-cand-001-ip-address-type/reference.patch",
+  "feature_test_paths": [
+    "output/fresh-generation/run_001/ip_only_tasks/click-cand-001-ip-address-type/tests/test_cand_001_ip_address_type.py"
+  ],
+  "generated_by": "workstream-b:gemini",
+  "feedback": {
+    "ac_count": 7,
+    "test_count": 7,
+    "ac_coverage_complete": true,
+    "coverage_map": {
+      "test_ip_address_type_mutual_exclusive": [
+        "AC1"
+      ],
+      "test_ip_address_type_convert_valid": [
+        "AC2"
+      ],
+      "test_ip_address_type_convert_invalid_raises": [
+        "AC3"
+      ],
+      "test_ip_address_type_v4_only": [
+        "AC4"
+      ],
+      "test_ip_address_type_v6_only": [
+        "AC5"
+      ],
+      "test_ip_address_type_object_inputs": [
+        "AC6"
+      ],
+      "test_ip_address_type_exports_and_cli": [
+        "AC7"
+      ]
+    }
+  }
+}

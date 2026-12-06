@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="7" skipped="0" tests="7" time="0.079" timestamp="2026-12-04T13:22:30.935655+00:00" hostname="95891b89b3f1"><testcase classname="test_validation_error_collection" name="test_export_and_inheritance" time="0.001"><failure message="AttributeError: module 'click.exceptions' has no attribute 'ValidationErrorCollection'">def test_export_and_inheritance():
+        """COVERS: AC1"""
+&gt;       ValidationErrorCollection = getattr(click.exceptions, "ValidationErrorCollection")
+                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: module 'click.exceptions' has no attribute 'ValidationErrorCollection'
+
+/tests/test_validation_error_collection.py:10: AttributeError</failure></testcase><testcase classname="test_validation_error_collection" name="test_empty_errors_raises_value_error" time="0.000"><failure message="AttributeError: module 'click.exceptions' has no attribute 'ValidationErrorCollection'">def test_empty_errors_raises_value_error():
+        """COVERS: AC2"""
+&gt;       ValidationErrorCollection = getattr(click.exceptions, "ValidationErrorCollection")
+                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: module 'click.exceptions' has no attribute 'ValidationErrorCollection'
+
+/tests/test_validation_error_collection.py:22: AttributeError</failure></testcase><testcase classname="test_validation_error_collection" name="test_string_errors_wrapping" time="0.000"><failure message="AttributeError: module 'click.exceptions' has no attribute 'ValidationErrorCollection'">def test_string_errors_wrapping():
+        """COVERS: AC3"""
+&gt;       ValidationErrorCollection = getattr(click.exceptions, "ValidationErrorCollection")
+                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: module 'click.exceptions' has no attribute 'ValidationErrorCollection'
+
+/tests/test_validation_error_collection.py:32: AttributeError</failure></testcase><testcase classname="test_validation_error_collection" name="test_existing_usage_errors_and_ctx_propagation" time="0.000"><failure message="AttributeError: module 'click.exceptions' has no attribute 'ValidationErrorCollection'">def test_existing_usage_errors_and_ctx_propagation():
+        """COVERS: AC4"""
+&gt;       ValidationErrorCollection = getattr(click.exceptions, "ValidationErrorCollection")
+                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: module 'click.exceptions' has no attribute 'ValidationErrorCollection'
+
+/tests/test_validation_error_collection.py:44: AttributeError</failure></testcase><testcase classname="test_validation_error_collection" name="test_custom_message_override" time="0.001"><failure message="AttributeError: module 'click.exceptions' has no attribute 'ValidationErrorCollection'">def test_custom_message_override():
+        """COVERS: AC5"""
+&gt;       ValidationErrorCollection = getattr(click.exceptions, "ValidationErrorCollection")
+                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: module 'click.exceptions' has no attribute 'ValidationErrorCollection'
+
+/tests/test_validation_error_collection.py:63: AttributeError</failure></testcase><testcase classname="test_validation_error_collection" name="test_format_message" time="0.000"><failure message="AttributeError: module 'click.exceptions' has no attribute 'ValidationErrorCollection'">def test_format_message():
+        """COVERS: AC6"""
+&gt;       ValidationErrorCollection = getattr(click.exceptions, "ValidationErrorCollection")
+                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: module 'click.exceptions' has no attribute 'ValidationErrorCollection'
+
+/tests/test_validation_error_collection.py:70: AttributeError</failure></testcase><testcase classname="test_validation_error_collection" name="test_clirunner_integration" time="0.000"><failure message="AttributeError: module 'click.exceptions' has no attribute 'ValidationErrorCollection'">def test_clirunner_integration():
+        """COVERS: AC7"""
+&gt;       ValidationErrorCollection = getattr(click.exceptions, "ValidationErrorCollection")
+                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: module 'click.exceptions' has no attribute 'ValidationErrorCollection'
+
+/tests/test_validation_error_collection.py:82: AttributeError</failure></testcase></testsuite></testsuites>

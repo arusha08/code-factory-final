@@ -1,0 +1,76 @@
+diff --git a/src/click/__init__.py b/src/click/__init__.py
+index a34ab02..060d29b 100644
+--- a/src/click/__init__.py
++++ b/src/click/__init__.py
+@@ -68,6 +68,7 @@ from .types import Tuple as Tuple
+ from .types import UNPROCESSED as UNPROCESSED
+ from .types import UUID as UUID
+ from .utils import echo as echo
++from .utils import expand_envvars as expand_envvars
+ from .utils import format_filename as format_filename
+ from .utils import get_app_dir as get_app_dir
+ from .utils import open_file as open_file
+diff --git a/src/click/utils.py b/src/click/utils.py
+index 617ff5e..2384f1b 100644
+--- a/src/click/utils.py
++++ b/src/click/utils.py
+@@ -602,6 +602,59 @@ def _detect_program_name(
+     return f"python -m {py_module.lstrip('.')}"
+ 
+ 
++def expand_envvars(
++    value: str,
++    env: cabc.Mapping[str, str] | None = None,
++    allow_defaults: bool = True,
++) -> str:
++    """Expand environment variables in a string.
++
++    Supports ``$VAR``, ``${VAR}``, and default fallback syntax
++    ``${VAR:-default}`` or ``${VAR:default}`` when ``allow_defaults`` is True.
++    Escaped dollar signs ``$$`` are converted to a literal ``$``.
++
++    :param value: Input string containing variable placeholders.
++    :param env: Optional mapping of environment variables.
++    :param allow_defaults: Whether to parse default fallback syntax.
++
++    .. versionadded:: 8.5.1
++    """
++    if not isinstance(value, str):
++        raise TypeError(f"Expected string, got {type(value).__name__}")
++
++    if env is None:
++        env = os.environ
++
++    # Pattern matches escaped dollar signs, simple variables, and braced variables
++    pattern = re.compile(r"(\$\$)|\$([a-zA-Z_][a-zA-Z0-9_]*)|\$\{([^}]+)\}")
++
++    def _repl(match: re.Match[str]) -> str:
++        if match.group(1):
++            return "$"
++        if match.group(2):
++            var_name = match.group(2)
++            return env.get(var_name, "")
++        if match.group(3):
++            content = match.group(3)
++            if allow_defaults:
++                if ":-" in content:
++                    var_name, _, default = content.partition(":-")
++                elif ":" in content:
++                    var_name, _, default = content.partition(":")
++                else:
++                    var_name, default = content, None
++                
++                val = env.get(var_name, "")
++                if not val and default is not None:
++                    return default
++                return val
++            else:
++                return env.get(content, "")
++        return match.group(0)
++
++    return pattern.sub(_repl, value)
++
++
+ def _expand_args(
+     args: cabc.Iterable[str],
+     *,

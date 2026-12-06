@@ -1,0 +1,14 @@
+....F................................................................... [ 85%]
+............                                                             [100%]
+================================== FAILURES ===================================
+________________________ test_format_table_alignments _________________________
+tests\task_factory_generated\test_format_table.py:93: in test_format_table_alignments
+    assert lines[0] == "Left       Right   Center   Default"
+E   AssertionError: assert 'Left       R...nter  Default' == 'Left       R...ter   Default'
+E     
+E     - Left       Right   Center   Default
+E     ?                          -
+E     + Left       Right   Center  Default
+=========================== short test summary info ===========================
+FAILED tests/task_factory_generated/test_format_table.py::test_format_table_alignments
+1 failed, 83 passed in 0.66s

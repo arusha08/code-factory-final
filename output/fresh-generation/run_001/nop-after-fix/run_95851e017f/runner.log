@@ -1,0 +1,217 @@
+FFFFFFF................................................................. [  2%]
+........................................................................ [  5%]
+........................................................................ [  8%]
+.......................................x................................ [ 11%]
+........................................................................ [ 14%]
+........................................................................ [ 17%]
+........................................................................ [ 20%]
+........................................................................ [ 23%]
+........................................................................ [ 26%]
+........................................................................ [ 29%]
+........................................................................ [ 32%]
+........................................................................ [ 35%]
+........................................................................ [ 37%]
+........................................................................ [ 40%]
+........................................................................ [ 43%]
+........................................................................ [ 46%]
+........................................................................ [ 49%]
+........................................................................ [ 52%]
+........................................................................ [ 55%]
+........................................................................ [ 58%]
+........................................................................ [ 61%]
+...........................................sssssssssssssssssssss........ [ 64%]
+..........ss............................................................ [ 67%]
+........................................................................ [ 70%]
+........................................................................ [ 72%]
+..............s......................................................... [ 75%]
+........................................................................ [ 78%]
+........................................................................ [ 81%]
+........................................................................ [ 84%]
+........................................................................ [ 87%]
+........................................................................ [ 90%]
+........................................................................ [ 93%]
+........................................................................ [ 96%]
+........................................................................ [ 99%]
+..................                                                       [100%]
+=================================== FAILURES ===================================
+____________________ test_ip_address_type_mutual_exclusive _____________________
+
+    def get_ip_address_type():
+        try:
+>           from click.types import IPAddressType
+E           ImportError: cannot import name 'IPAddressType' from 'click.types' (/opt/click/src/click/types.py)
+
+tests/task_factory_generated/test_cand_001_ip_address_type.py:9: ImportError
+
+During handling of the above exception, another exception occurred:
+
+    def test_ip_address_type_mutual_exclusive():
+        """COVERS: AC1"""
+>       IPAddressType = get_ip_address_type()
+                        ^^^^^^^^^^^^^^^^^^^^^
+
+tests/task_factory_generated/test_cand_001_ip_address_type.py:17: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def get_ip_address_type():
+        try:
+            from click.types import IPAddressType
+        except ImportError:
+>           pytest.fail("IPAddressType is not implemented")
+E           Failed: IPAddressType is not implemented
+
+tests/task_factory_generated/test_cand_001_ip_address_type.py:11: Failed
+______________________ test_ip_address_type_convert_valid ______________________
+
+    def get_ip_address_type():
+        try:
+>           from click.types import IPAddressType
+E           ImportError: cannot import name 'IPAddressType' from 'click.types' (/opt/click/src/click/types.py)
+
+tests/task_factory_generated/test_cand_001_ip_address_type.py:9: ImportError
+
+During handling of the above exception, another exception occurred:
+
+    def test_ip_address_type_convert_valid():
+        """COVERS: AC2"""
+>       IPAddressType = get_ip_address_type()
+                        ^^^^^^^^^^^^^^^^^^^^^
+
+tests/task_factory_generated/test_cand_001_ip_address_type.py:24: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def get_ip_address_type():
+        try:
+            from click.types import IPAddressType
+        except ImportError:
+>           pytest.fail("IPAddressType is not implemented")
+E           Failed: IPAddressType is not implemented
+
+tests/task_factory_generated/test_cand_001_ip_address_type.py:11: Failed
+_________________ test_ip_address_type_convert_invalid_raises __________________
+
+    def get_ip_address_type():
+        try:
+>           from click.types import IPAddressType
+E           ImportError: cannot import name 'IPAddressType' from 'click.types' (/opt/click/src/click/types.py)
+
+tests/task_factory_generated/test_cand_001_ip_address_type.py:9: ImportError
+
+During handling of the above exception, another exception occurred:
+
+    def test_ip_address_type_convert_invalid_raises():
+        """COVERS: AC3"""
+>       IPAddressType = get_ip_address_type()
+                        ^^^^^^^^^^^^^^^^^^^^^
+
+tests/task_factory_generated/test_cand_001_ip_address_type.py:37: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def get_ip_address_type():
+        try:
+            from click.types import IPAddressType
+        except ImportError:
+>           pytest.fail("IPAddressType is not implemented")
+E           Failed: IPAddressType is not implemented
+
+tests/task_factory_generated/test_cand_001_ip_address_type.py:11: Failed
+_________________________ test_ip_address_type_v4_only _________________________
+
+    def get_ip_address_type():
+        try:
+>           from click.types import IPAddressType
+E           ImportError: cannot import name 'IPAddressType' from 'click.types' (/opt/click/src/click/types.py)
+
+tests/task_factory_generated/test_cand_001_ip_address_type.py:9: ImportError
+
+During handling of the above exception, another exception occurred:
+
+    def test_ip_address_type_v4_only():
+        """COVERS: AC4"""
+>       IPAddressType = get_ip_address_type()
+                        ^^^^^^^^^^^^^^^^^^^^^
+
+tests/task_factory_generated/test_cand_001_ip_address_type.py:47: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def get_ip_address_type():
+        try:
+            from click.types import IPAddressType
+        except ImportError:
+>           pytest.fail("IPAddressType is not implemented")
+E           Failed: IPAddressType is not implemented
+
+tests/task_factory_generated/test_cand_001_ip_address_type.py:11: Failed
+_________________________ test_ip_address_type_v6_only _________________________
+
+    def get_ip_address_type():
+        try:
+>           from click.types import IPAddressType
+E           ImportError: cannot import name 'IPAddressType' from 'click.types' (/opt/click/src/click/types.py)
+
+tests/task_factory_generated/test_cand_001_ip_address_type.py:9: ImportError
+
+During handling of the above exception, another exception occurred:
+
+    def test_ip_address_type_v6_only():
+        """COVERS: AC5"""
+>       IPAddressType = get_ip_address_type()
+                        ^^^^^^^^^^^^^^^^^^^^^
+
+tests/task_factory_generated/test_cand_001_ip_address_type.py:60: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def get_ip_address_type():
+        try:
+            from click.types import IPAddressType
+        except ImportError:
+>           pytest.fail("IPAddressType is not implemented")
+E           Failed: IPAddressType is not implemented
+
+tests/task_factory_generated/test_cand_001_ip_address_type.py:11: Failed
+______________________ test_ip_address_type_object_inputs ______________________
+
+    def get_ip_address_type():
+        try:
+>           from click.types import IPAddressType
+E           ImportError: cannot import name 'IPAddressType' from 'click.types' (/opt/click/src/click/types.py)
+
+tests/task_factory_generated/test_cand_001_ip_address_type.py:9: ImportError
+
+During handling of the above exception, another exception occurred:
+
+    def test_ip_address_type_object_inputs():
+        """COVERS: AC6"""
+>       IPAddressType = get_ip_address_type()
+                        ^^^^^^^^^^^^^^^^^^^^^
+
+tests/task_factory_generated/test_cand_001_ip_address_type.py:73: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def get_ip_address_type():
+        try:
+            from click.types import IPAddressType
+        except ImportError:
+>           pytest.fail("IPAddressType is not implemented")
+E           Failed: IPAddressType is not implemented
+
+tests/task_factory_generated/test_cand_001_ip_address_type.py:11: Failed
+_____________________ test_ip_address_type_exports_and_cli _____________________
+
+    def test_ip_address_type_exports_and_cli():
+        """COVERS: AC7"""
+>       assert hasattr(click, "IPAddressType")
+E       AssertionError: assert False
+E        +  where False = hasattr(click, 'IPAddressType')
+
+tests/task_factory_generated/test_cand_001_ip_address_type.py:94: AssertionError
+=========================== short test summary info ============================
+FAILED tests/task_factory_generated/test_cand_001_ip_address_type.py::test_ip_address_type_mutual_exclusive
+FAILED tests/task_factory_generated/test_cand_001_ip_address_type.py::test_ip_address_type_convert_valid
+FAILED tests/task_factory_generated/test_cand_001_ip_address_type.py::test_ip_address_type_convert_invalid_raises
+FAILED tests/task_factory_generated/test_cand_001_ip_address_type.py::test_ip_address_type_v4_only
+FAILED tests/task_factory_generated/test_cand_001_ip_address_type.py::test_ip_address_type_v6_only
+FAILED tests/task_factory_generated/test_cand_001_ip_address_type.py::test_ip_address_type_object_inputs
+FAILED tests/task_factory_generated/test_cand_001_ip_address_type.py::test_ip_address_type_exports_and_cli
+7 failed, 2434 passed, 24 skipped, 31000 deselected, 1 xfailed in 9.49s
+

@@ -1,0 +1,3 @@
+RUNNER_SETUP_ERROR: Reference patch cannot be applied.
+
+error: No valid patches in input (allow with "--allow-empty")

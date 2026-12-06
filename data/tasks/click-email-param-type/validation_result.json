@@ -1,0 +1,11 @@
+{
+  "status": "passed",
+  "exit_code": 0,
+  "passed": 800,
+  "failed": 0,
+  "skipped": 0,
+  "duration_seconds": 6.202,
+  "failing_tests": [],
+  "log_path": "data/tasks/click-email-param-type/logs/oracle_attempt_0.log",
+  "failure_details": null
+}

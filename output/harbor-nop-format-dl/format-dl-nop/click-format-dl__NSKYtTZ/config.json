@@ -1,0 +1,11 @@
+{
+    "task": {
+        "path": "output\\harbor-tasks\\click-format-dl"
+    },
+    "trial_name": "click-format-dl__NSKYtTZ",
+    "trials_dir": "output\\harbor-nop-format-dl\\format-dl-nop",
+    "agent": {
+        "name": "nop"
+    },
+    "job_id": "b4bbba0a-c877-452f-ae16-b1e3cd8f501f"
+}

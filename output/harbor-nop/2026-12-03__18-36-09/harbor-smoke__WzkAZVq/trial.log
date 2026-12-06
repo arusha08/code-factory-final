@@ -1,0 +1,26 @@
+Skipping image OS validation for hb__f49474d2c0613e9a46f5327f3c0b9e41: docker inspect returned 1
+Collecting main service artifacts
+compose cp failed; retrying download with engine cp: Docker compose command failed for environment harbor-smoke. Command: docker compose --project-name harbor-smoke__wzkazvq__env --project-directory C:\Users\Hitanshi Shah\Desktop\code-factory\output\harbor-smoke\environment -f C:\Users\Hitanshi Shah\AppData\Local\Temp\tmpe44vxhdv\harbor-smoke__WzkAZVq__env-docker-compose-resources.json -f C:\Users\Hitanshi Shah\Desktop\code-factory\.venv\Lib\site-packages\harbor\environments\docker\docker-compose-build.yaml -f C:\Users\Hitanshi Shah\AppData\Local\Temp\tmpyu2k_kt9\docker-compose-environment.json -f C:\Users\Hitanshi Shah\AppData\Local\Temp\tmp1yp1tqw4\docker-compose-mounts.json cp main:/app/answer.py C:\Users\Hitanshi Shah\Desktop\code-factory\output\harbor-nop\2026-12-03__18-36-09\harbor-smoke__WzkAZVq\artifacts\app\answer.py. Return code: 1. Stdout:  harbor-smoke__wzkazvq__env-main-1 Copying harbor-smoke__wzkazvq__env-main-1:/app/answer.py to C:\Users\Hitanshi Shah\Desktop\code-factory\output\harbor-nop\2026-12-03__18-36-09\harbor-smoke__WzkAZVq\artifacts\app\answer.py
+Error response from daemon: Could not find the file /app/answer.py in container 91ac1c618e1f392eb43940f45ce9ff72da684f3e2e1fe7cd4bd38fd809ea7d4c
+. Stderr: None. 
+Failed to download artifact '/app/answer.py' from service 'main' (best-effort)
+Traceback (most recent call last):
+  File "C:\Users\Hitanshi Shah\Desktop\code-factory\.venv\Lib\site-packages\harbor\trial\artifact_handler.py", line 351, in _download_artifact
+    await source_env.service_download_file(
+    ...<3 lines>...
+    )
+  File "C:\Users\Hitanshi Shah\Desktop\code-factory\.venv\Lib\site-packages\harbor\environments\docker\docker.py", line 1319, in service_download_file
+    await self.download_file(source_path, target_path)
+  File "C:\Users\Hitanshi Shah\Desktop\code-factory\.venv\Lib\site-packages\harbor\environments\docker\docker.py", line 1304, in download_file
+    await self._platform.download_file(source_path, target_path)
+  File "C:\Users\Hitanshi Shah\Desktop\code-factory\.venv\Lib\site-packages\harbor\environments\docker\docker_unix.py", line 278, in download_file
+    await self._download_via_engine_cp(source_path, target_path, service)
+  File "C:\Users\Hitanshi Shah\Desktop\code-factory\.venv\Lib\site-packages\harbor\environments\docker\docker_unix.py", line 253, in _download_via_engine_cp
+    await self._engine_cp(f"{container}:{container_path}", str(target_path))
+  File "C:\Users\Hitanshi Shah\Desktop\code-factory\.venv\Lib\site-packages\harbor\environments\docker\docker_unix.py", line 244, in _engine_cp
+    raise RuntimeError(
+        f"Engine cp failed ({source!r} -> {destination!r}): {output}"
+    )
+RuntimeError: Engine cp failed ('91ac1c618e1f:/app/answer.py' -> 'output\\harbor-nop\\2026-12-03__18-36-09\\harbor-smoke__WzkAZVq\\artifacts\\app\\answer.py'): Error response from daemon: Could not find the file /app/answer.py in container 91ac1c618e1f
+
+Skipping image OS validation for hb__8cfddd5f7c770bc1b5bfe8d4e99cb3b5: docker inspect returned 1

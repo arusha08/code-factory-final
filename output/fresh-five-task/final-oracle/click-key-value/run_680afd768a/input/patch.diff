@@ -1,0 +1,86 @@
+diff --git a/src/click/__init__.py b/src/click/__init__.py
+index a34ab02..a242bbc 100644
+--- a/src/click/__init__.py
++++ b/src/click/__init__.py
+@@ -60,6 +60,7 @@ from .types import File as File
+ from .types import FLOAT as FLOAT
+ from .types import FloatRange as FloatRange
+ from .types import INT as INT
++from .types import KeyValue as KeyValue
+ from .types import IntRange as IntRange
+ from .types import ParamType as ParamType
+ from .types import Path as Path
+diff --git a/src/click/types.py b/src/click/types.py
+index b6e98a9..cf0b866 100644
+--- a/src/click/types.py
++++ b/src/click/types.py
+@@ -62,6 +62,69 @@ class ParamTypeInfoDict(t.TypedDict):
+     name: str
+ 
+ 
++class KeyValue(ParamType[tuple[str, t.Any], str | tuple[str, t.Any]]):
++    """A parameter type that parses delimiter-separated key-value pairs into
++    typed ``(key, value)`` tuples.
++
++    .. versionadded:: 8.5.1
++    """
++
++    name: str = "key-value"
++
++    def __init__(
++        self,
++        delimiter: str = "=",
++        value_type: ParamType[t.Any] | type[t.Any] | None = None,
++    ) -> None:
++        if not delimiter:
++            raise ValueError("delimiter cannot be empty.")
++
++        self.delimiter = delimiter
++        self.value_type = convert_type(value_type) if value_type is not None else None
++
++    def convert(
++        self,
++        value: t.Any,
++        param: Parameter | None,
++        ctx: Context | None,
++    ) -> tuple[str, t.Any]:
++        if isinstance(value, tuple) and len(value) == 2:
++            key, raw_val = value
++            key_str = str(key)
++
++            if self.value_type is not None:
++                conv_val = self.value_type.convert(raw_val, param, ctx)
++            else:
++                conv_val = raw_val
++
++            return key_str, conv_val
++
++        if isinstance(value, str):
++            parts = value.split(self.delimiter, 1)
++
++            if len(parts) == 1:
++                raise BadParameter(
++                    f"{value!r} is not a valid key-value pair, missing {self.delimiter!r}.",
++                    ctx=ctx,
++                    param=param,
++                )
++
++            key, raw_val = parts
++
++            if self.value_type is not None:
++                conv_val = self.value_type.convert(raw_val, param, ctx)
++            else:
++                conv_val = raw_val
++
++            return key, conv_val
++
++        raise BadParameter(
++            f"{value!r} is not a valid key-value pair.",
++            ctx=ctx,
++            param=param,
++        )
++
++
+ class ParamType(t.Generic[_ValueT_co, _InputT_contra], abc.ABC):
+     """Represents the type of a parameter. Validates and converts values
+     from the command line or Python into the correct type.

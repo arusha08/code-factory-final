@@ -1,0 +1,343 @@
+{
+  "schema_version": "1.0",
+  "repository": {
+    "name": "click",
+    "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+    "tag": "8.5.1"
+  },
+  "llm_summary": {
+    "mode": "live",
+    "provider": "gemini",
+    "provider_calls": 1,
+    "cache_hits": 0,
+    "input_tokens": 8167,
+    "output_tokens": 3188
+  },
+  "candidate_count": 12,
+  "candidates": [
+    {
+      "candidate_id": "CAND_001",
+      "title": "IPAddressType",
+      "category": "param_type",
+      "difficulty": "medium",
+      "problem_statement": "Developers frequently need to validate and convert CLI inputs into IPv4 or IPv6 objects, currently requiring manual validation in callbacks.",
+      "proposed_api_summary": "Add IPAddressType to click.types, exported in click.__init__.",
+      "new_symbols": [
+        {
+          "name": "IPAddressType",
+          "kind": "class",
+          "module": "click.types",
+          "signature": "class IPAddressType(ParamType)",
+          "summary": "Validates and converts input strings into ipaddress.IPv4Address or IPv6Address objects."
+        }
+      ],
+      "target_files": [
+        "src/click/types.py",
+        "src/click/__init__.py"
+      ],
+      "acceptance_criteria": [
+        "AC1: Converts valid IPv4/IPv6 strings to objects.",
+        "AC2: Raises BadParameter for invalid IP formats.",
+        "AC3: Integrates seamlessly with click.option(type=IPAddressType())."
+      ],
+      "novelty_rationale": "Click currently lacks built-in network address validation types."
+    },
+    {
+      "candidate_id": "CAND_002",
+      "title": "TableFormatter",
+      "category": "formatting_ui",
+      "difficulty": "hard",
+      "problem_statement": "Formatting tabular data in CLI help or output is manual and error-prone using HelpFormatter.",
+      "proposed_api_summary": "Add TableFormatter to click.formatting, providing a clean API for column-aligned output.",
+      "new_symbols": [
+        {
+          "name": "TableFormatter",
+          "kind": "class",
+          "module": "click.formatting",
+          "signature": "class TableFormatter(columns: int, padding: int = 2)",
+          "summary": "Helper class to format rows of data into aligned columns."
+        }
+      ],
+      "target_files": [
+        "src/click/formatting.py",
+        "src/click/__init__.py"
+      ],
+      "acceptance_criteria": [
+        "AC1: Automatically calculates column widths.",
+        "AC2: Handles multi-line cell content.",
+        "AC3: Supports custom padding between columns."
+      ],
+      "novelty_rationale": "Click's HelpFormatter is designed for help text, not generic data table rendering."
+    },
+    {
+      "candidate_id": "CAND_003",
+      "title": "SecretType",
+      "category": "param_type",
+      "difficulty": "medium",
+      "problem_statement": "Sensitive data like API keys should not be logged or displayed in cleartext in help/error messages.",
+      "proposed_api_summary": "Add SecretType to click.types, which masks values in string representations.",
+      "new_symbols": [
+        {
+          "name": "SecretType",
+          "kind": "class",
+          "module": "click.types",
+          "signature": "class SecretType(ParamType)",
+          "summary": "A wrapper type that masks its value in __repr__ and __str__."
+        }
+      ],
+      "target_files": [
+        "src/click/types.py",
+        "src/click/__init__.py"
+      ],
+      "acceptance_criteria": [
+        "AC1: Value is stored but masked in logs.",
+        "AC2: Compatible with prompt=True.",
+        "AC3: Prevents accidental exposure in error messages."
+      ],
+      "novelty_rationale": "Existing types do not provide built-in masking for sensitive data."
+    },
+    {
+      "candidate_id": "CAND_004",
+      "title": "confirm_or_abort",
+      "category": "utility",
+      "difficulty": "medium",
+      "problem_statement": "Common pattern of confirming an action and aborting if denied is repetitive.",
+      "proposed_api_summary": "Add confirm_or_abort helper to click.termui.",
+      "new_symbols": [
+        {
+          "name": "confirm_or_abort",
+          "kind": "function",
+          "module": "click.termui",
+          "signature": "confirm_or_abort(text: str, abort_message: str = 'Aborted!') -> None",
+          "summary": "Prompts for confirmation and calls click.Abort if the user declines."
+        }
+      ],
+      "target_files": [
+        "src/click/termui.py",
+        "src/click/__init__.py"
+      ],
+      "acceptance_criteria": [
+        "AC1: Aborts execution on 'n'.",
+        "AC2: Returns None on 'y'.",
+        "AC3: Customizes abort message."
+      ],
+      "novelty_rationale": "While confirm() exists, it requires manual logic to handle the abort flow."
+    },
+    {
+      "candidate_id": "CAND_005",
+      "title": "EnumChoice",
+      "category": "param_type",
+      "difficulty": "medium",
+      "problem_statement": "Using Python Enums as choices requires manual mapping to Choice().",
+      "proposed_api_summary": "Add EnumChoice to click.types that accepts an Enum class.",
+      "new_symbols": [
+        {
+          "name": "EnumChoice",
+          "kind": "class",
+          "module": "click.types",
+          "signature": "class EnumChoice(Choice)",
+          "summary": "Choice subclass that automatically extracts values from an Enum class."
+        }
+      ],
+      "target_files": [
+        "src/click/types.py",
+        "src/click/__init__.py"
+      ],
+      "acceptance_criteria": [
+        "AC1: Automatically populates choices from Enum members.",
+        "AC2: Converts input string to Enum member.",
+        "AC3: Handles case sensitivity."
+      ],
+      "novelty_rationale": "Choice currently requires an explicit list of values."
+    },
+    {
+      "candidate_id": "CAND_006",
+      "title": "echo_json",
+      "category": "utility",
+      "difficulty": "medium",
+      "problem_statement": "Printing JSON objects to stdout with consistent formatting is common but requires boilerplate.",
+      "proposed_api_summary": "Add echo_json to click.utils.",
+      "new_symbols": [
+        {
+          "name": "echo_json",
+          "kind": "function",
+          "module": "click.utils",
+          "signature": "echo_json(data: t.Any, indent: int = 2, **kwargs: t.Any) -> None",
+          "summary": "Serializes data to JSON and echoes it to the terminal."
+        }
+      ],
+      "target_files": [
+        "src/click/utils.py",
+        "src/click/__init__.py"
+      ],
+      "acceptance_criteria": [
+        "AC1: Correctly handles non-serializable types.",
+        "AC2: Supports indentation.",
+        "AC3: Uses click.echo internally."
+      ],
+      "novelty_rationale": "Click does not provide a dedicated JSON output helper."
+    },
+    {
+      "candidate_id": "CAND_007",
+      "title": "ValidationException",
+      "category": "exception_handling",
+      "difficulty": "medium",
+      "problem_statement": "Custom validation logic often needs to raise errors that look like standard Click parameter errors.",
+      "proposed_api_summary": "Add ValidationException to click.exceptions.",
+      "new_symbols": [
+        {
+          "name": "ValidationException",
+          "kind": "class",
+          "module": "click.exceptions",
+          "signature": "class ValidationException(UsageError)",
+          "summary": "Exception for custom validation logic that triggers a clean CLI exit."
+        }
+      ],
+      "target_files": [
+        "src/click/exceptions.py",
+        "src/click/__init__.py"
+      ],
+      "acceptance_criteria": [
+        "AC1: Inherits from UsageError.",
+        "AC2: Properly formats error message.",
+        "AC3: Can be caught by Command.main."
+      ],
+      "novelty_rationale": "Existing exceptions are tied to specific parameter parsing phases."
+    },
+    {
+      "candidate_id": "CAND_008",
+      "title": "pass_terminal_size",
+      "category": "decorator_extension",
+      "difficulty": "medium",
+      "problem_statement": "Commands often need to know terminal dimensions for dynamic output formatting.",
+      "proposed_api_summary": "Add pass_terminal_size decorator to click.decorators.",
+      "new_symbols": [
+        {
+          "name": "pass_terminal_size",
+          "kind": "function",
+          "module": "click.decorators",
+          "signature": "pass_terminal_size(f: t.Callable) -> t.Callable",
+          "summary": "Decorator that passes (width, height) to the command function."
+        }
+      ],
+      "target_files": [
+        "src/click/decorators.py",
+        "src/click/__init__.py"
+      ],
+      "acceptance_criteria": [
+        "AC1: Injects tuple of ints.",
+        "AC2: Falls back to default if not a TTY.",
+        "AC3: Works with existing pass decorators."
+      ],
+      "novelty_rationale": "No current decorator provides direct access to terminal dimensions."
+    },
+    {
+      "candidate_id": "CAND_009",
+      "title": "RangeType",
+      "category": "param_type",
+      "difficulty": "medium",
+      "problem_statement": "Generic range validation for non-numeric types (e.g., string length) is missing.",
+      "proposed_api_summary": "Add RangeType to click.types.",
+      "new_symbols": [
+        {
+          "name": "RangeType",
+          "kind": "class",
+          "module": "click.types",
+          "signature": "class RangeType(ParamType, t.Generic[T])",
+          "summary": "Validates that a value falls within a specified range or length."
+        }
+      ],
+      "target_files": [
+        "src/click/types.py",
+        "src/click/__init__.py"
+      ],
+      "acceptance_criteria": [
+        "AC1: Supports min/max bounds.",
+        "AC2: Works for strings (length) and numbers.",
+        "AC3: Provides clear error messages."
+      ],
+      "novelty_rationale": "IntRange and FloatRange are specific to numbers; this is generic."
+    },
+    {
+      "candidate_id": "CAND_010",
+      "title": "get_terminal_color_support",
+      "category": "utility",
+      "difficulty": "medium",
+      "problem_statement": "Detecting if the current terminal supports color is useful for conditional output logic.",
+      "proposed_api_summary": "Add get_terminal_color_support to click.termui.",
+      "new_symbols": [
+        {
+          "name": "get_terminal_color_support",
+          "kind": "function",
+          "module": "click.termui",
+          "signature": "get_terminal_color_support() -> bool",
+          "summary": "Returns True if the current terminal supports ANSI colors."
+        }
+      ],
+      "target_files": [
+        "src/click/termui.py",
+        "src/click/__init__.py"
+      ],
+      "acceptance_criteria": [
+        "AC1: Respects NO_COLOR env var.",
+        "AC2: Checks stream capabilities.",
+        "AC3: Returns boolean."
+      ],
+      "novelty_rationale": "Click handles color internally but does not expose the detection logic."
+    },
+    {
+      "candidate_id": "CAND_011",
+      "title": "LazyChoice",
+      "category": "param_type",
+      "difficulty": "hard",
+      "problem_statement": "Choices that depend on external state (e.g., database) need to be evaluated lazily.",
+      "proposed_api_summary": "Add LazyChoice to click.types.",
+      "new_symbols": [
+        {
+          "name": "LazyChoice",
+          "kind": "class",
+          "module": "click.types",
+          "signature": "class LazyChoice(Choice)",
+          "summary": "Choice subclass that accepts a callable to generate choices at runtime."
+        }
+      ],
+      "target_files": [
+        "src/click/types.py",
+        "src/click/__init__.py"
+      ],
+      "acceptance_criteria": [
+        "AC1: Callable is invoked only when needed.",
+        "AC2: Caches results for the request lifecycle.",
+        "AC3: Handles dynamic choice updates."
+      ],
+      "novelty_rationale": "Choice requires a static iterable at initialization."
+    },
+    {
+      "candidate_id": "CAND_012",
+      "title": "format_duration",
+      "category": "utility",
+      "difficulty": "medium",
+      "problem_statement": "Formatting time durations for CLI output is a common requirement.",
+      "proposed_api_summary": "Add format_duration to click.utils.",
+      "new_symbols": [
+        {
+          "name": "format_duration",
+          "kind": "function",
+          "module": "click.utils",
+          "signature": "format_duration(seconds: float) -> str",
+          "summary": "Converts seconds into a human-readable string (e.g., '1h 2m 3s')."
+        }
+      ],
+      "target_files": [
+        "src/click/utils.py",
+        "src/click/__init__.py"
+      ],
+      "acceptance_criteria": [
+        "AC1: Handles sub-second values.",
+        "AC2: Formats large durations correctly.",
+        "AC3: Returns concise string representation."
+      ],
+      "novelty_rationale": "Click has no time-formatting utilities."
+    }
+  ]
+}

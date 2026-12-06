@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="1" failures="0" skipped="0" tests="1" time="3.147" timestamp="2026-12-05T07:10:18.549520+00:00" hostname="479c37df4f54"><testcase classname="" name="tests.task_factory_generated.test_format_table" time="0.000"><error message="collection failure">ImportError while importing test module '/opt/click/tests/task_factory_generated/test_format_table.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/local/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/task_factory_generated/test_format_table.py:4: in &lt;module&gt;
+    from click.formatting import format_table
+E   ImportError: cannot import name 'format_table' from 'click.formatting' (/opt/click/src/click/formatting.py)</error></testcase></testsuite></testsuites>

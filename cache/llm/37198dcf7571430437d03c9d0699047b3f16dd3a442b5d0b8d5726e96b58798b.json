@@ -1,0 +1,27 @@
+{
+  "stage": "solution",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "input_tokens": 5334,
+  "output_tokens": 1056,
+  "data": {
+    "hunks": [
+      {
+        "file_path": "src/click/types.py",
+        "search_block": "from .utils import _LazyFile\nfrom .utils import _safecall\nfrom .utils import format_filename\n\nif t.TYPE_CHECKING:",
+        "replace_block": "from .utils import _LazyFile\nfrom .utils import _safecall\nfrom .utils import format_filename\n\n\nclass KeyValue(ParamType):\n    \"\"\"A parameter type that parses delimiter-separated key-value pairs\n    into a ``(key, value)`` tuple.\n\n    .. versionadded:: 8.5.1\n    \"\"\"\n\n    name = \"key-value\"\n\n    def __init__(\n        self,\n        delimiter: str = \"=\",\n        value_type: ParamType | type | None = None,\n    ) -> None:\n        if not delimiter:\n            raise ValueError(\"delimiter cannot be empty.\")\n\n        self.delimiter = delimiter\n        self.value_type = convert_type(value_type) if value_type is not None else None\n\n    def convert(\n        self,\n        value: t.Any,\n        param: Parameter | None,\n        ctx: Context | None,\n    ) -> tuple[str, t.Any]:\n        if isinstance(value, tuple) and len(value) == 2:\n            key, val = value\n            key = str(key)\n            if self.value_type is not None:\n                val = self.value_type.convert(val, param, ctx)\n            return (key, val)\n\n        if isinstance(value, str):\n            parts = value.split(self.delimiter, 1)\n            if len(parts) < 2:\n                raise BadParameter(\n                    f\"{value!r} is not a valid key-value pair, missing {self.delimiter!r}.\",\n                    ctx=ctx,\n                    param=param,\n                )\n            key, raw_val = parts\n            if self.value_type is not None:\n                val = self.value_type.convert(raw_val, param, ctx)\n            else:\n                val = raw_val\n            return (key, val)\n\n        raise BadParameter(\n            f\"{value!r} is not a valid key-value pair.\",\n            ctx=ctx,\n            param=param,\n        )\n\nif t.TYPE_CHECKING:"
+      },
+      {
+        "file_path": "src/click/types.py",
+        "search_block": "__all__ = [\n    \"BOOL\",\n    \"Choice\",\n    \"DateTime\",\n    \"File\",\n    \"FLOAT\",\n    \"FloatRange\",\n    \"INT\",\n    \"IntRange\",\n    \"ParamType\",\n    \"Path\",\n    \"STRING\",\n    \"Tuple\",\n    \"UNPROCESSED\",\n    \"UUID\",\n]",
+        "replace_block": "__all__ = [\n    \"BOOL\",\n    \"Choice\",\n    \"DateTime\",\n    \"File\",\n    \"FLOAT\",\n    \"FloatRange\",\n    \"INT\",\n    \"IntRange\",\n    \"KeyValue\",\n    \"ParamType\",\n    \"Path\",\n    \"STRING\",\n    \"Tuple\",\n    \"UNPROCESSED\",\n    \"UUID\",\n]"
+      },
+      {
+        "file_path": "src/click/__init__.py",
+        "search_block": "from .types import INT as INT\nfrom .types import IntRange as IntRange\nfrom .types import ParamType as ParamType",
+        "replace_block": "from .types import INT as INT\nfrom .types import IntRange as IntRange\nfrom .types import KeyValue as KeyValue\nfrom .types import ParamType as ParamType"
+      }
+    ],
+    "implementation_notes": "Implemented the `KeyValue` parameter type in `click.types` inheriting from `ParamType`, with validation for non-empty delimiters, support for optional `value_type` conversion via `convert_type`, handling of both pre-parsed 2-tuples and string inputs, and proper exception raising of `BadParameter` maintaining context and parameter. Exported `KeyValue` in both `click.types.__all__` and `click` with lazy import compliance."
+  }
+}

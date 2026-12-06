@@ -1,0 +1,75 @@
+diff --git a/src/click/__init__.py b/src/click/__init__.py
+index a34ab02..0602fd5 100644
+--- a/src/click/__init__.py
++++ b/src/click/__init__.py
+@@ -37,6 +37,7 @@ from .exceptions import MissingParameter as MissingParameter
+ from .exceptions import NoSuchCommand as NoSuchCommand
+ from .exceptions import NoSuchOption as NoSuchOption
+ from .exceptions import UsageError as UsageError
++from .formatting import format_table as format_table
+ from .formatting import HelpFormatter as HelpFormatter
+ from .formatting import wrap_text as wrap_text
+ from .globals import get_current_context as get_current_context
+diff --git a/src/click/formatting.py b/src/click/formatting.py
+index c4aa2de..19f4d9c 100644
+--- a/src/click/formatting.py
++++ b/src/click/formatting.py
+@@ -318,3 +318,58 @@ def join_options(options: cabc.Iterable[str]) -> tuple[str, bool]:
+ 
+     rv.sort(key=lambda x: x[0])
+     return ", ".join(x[1] for x in rv), any_prefix_is_slash
++
++
++def format_table(
++    rows: cabc.Sequence[cabc.Sequence[t.Any]],
++    headers: cabc.Sequence[str] | None = None,
++    padding: int = 2,
++    align: cabc.Sequence[str] | None = None,
++) -> str:
++    import typing as t
++
++    if not isinstance(padding, int) or isinstance(padding, bool):
++        raise TypeError("padding must be an integer")
++    if padding < 0:
++        raise ValueError("padding must be non-negative")
++
++    if align is not None:
++        for a in align:
++            if a not in ("left", "right", "center"):
++                raise ValueError(
++                    f"Invalid alignment specifier: {a!r}. Must be 'left', 'right', or 'center'."
++                )
++
++    header_cells = [str(c) for c in headers] if headers is not None else []
++    row_cells = [[str(cell) for cell in r] for r in rows]
++
++    if not row_cells and not header_cells:
++        return ""
++
++    col_count = max([len(header_cells)] + [len(r) for r in row_cells])
++    all_rows: list[list[str]] = []
++
++    if headers is not None:
++        all_rows.append(header_cells + [""] * (col_count - len(header_cells)))
++
++    for r in row_cells:
++        all_rows.append(r + [""] * (col_count - len(r)))
++
++    widths = [max(len(row[i]) for row in all_rows) for i in range(col_count)]
++    sep = " " * padding
++    lines = []
++
++    for row in all_rows:
++        formatted_cells = []
++        for i, cell in enumerate(row):
++            w = widths[i]
++            a = align[i] if align is not None and i < len(align) else "left"
++            if a == "right":
++                formatted_cells.append(cell.rjust(w))
++            elif a == "center":
++                formatted_cells.append(cell.center(w))
++            else:
++                formatted_cells.append(cell.ljust(w))
++        lines.append(sep.join(formatted_cells).rstrip())
++
++    return "\n".join(lines)

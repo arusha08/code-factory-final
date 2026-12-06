@@ -1,0 +1,25 @@
+Traceback (most recent call last):
+  File "C:\Users\Hitanshi Shah\Desktop\code-factory\.venv\Lib\site-packages\harbor\trial\trial.py", line 609, in run
+    await self._run()
+  File "C:\Users\Hitanshi Shah\Desktop\code-factory\.venv\Lib\site-packages\harbor\trial\single_step.py", line 51, in _run
+    await self._run_verifier()
+  File "C:\Users\Hitanshi Shah\Desktop\code-factory\.venv\Lib\site-packages\harbor\trial\single_step.py", line 98, in _run_verifier
+    self.result.verifier_result = await self._run_separate_verifier(
+                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<4 lines>...
+    )
+    ^
+  File "C:\Users\Hitanshi Shah\Desktop\code-factory\.venv\Lib\site-packages\harbor\trial\trial.py", line 1081, in _run_separate_verifier
+    return await self._verify_with_timeout(verifier, timeout_sec)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Hitanshi Shah\Desktop\code-factory\.venv\Lib\site-packages\harbor\trial\trial.py", line 974, in _verify_with_timeout
+    return await asyncio.wait_for(verifier.verify(), timeout=timeout_sec)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Hitanshi Shah\AppData\Local\Programs\Python\Python313\Lib\asyncio\tasks.py", line 514, in wait_for
+    return await fut
+           ^^^^^^^^^
+  File "C:\Users\Hitanshi Shah\Desktop\code-factory\.venv\Lib\site-packages\harbor\verifier\verifier.py", line 304, in verify
+    raise RewardFileNotFoundError(
+    ...<3 lines>...
+    )
+harbor.verifier.verifier.RewardFileNotFoundError: No reward file found at output\harbor-nop-email\email-param-nop\click-email-param-type__6XWpNkJ\verifier\reward.txt or output\harbor-nop-email\email-param-nop\click-email-param-type__6XWpNkJ\verifier\reward.json

@@ -1,0 +1,256 @@
+{
+  "baseline_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+  "image": "click-task-env:8.5.1",
+  "validation_count": 10,
+  "results": [
+    {
+      "task_id": "click-aggregate-error",
+      "mode": "NOP",
+      "status": "failed",
+      "exit_code": 2,
+      "passed": 0,
+      "failed": 1,
+      "skipped": 0,
+      "duration_seconds": 13.796,
+      "failing_tests": [
+        "::tests.task_factory_generated.test_aggregate_error"
+      ],
+      "log_path": "C:\\Users\\Hitanshi Shah\\Desktop\\code-factory\\output\\fresh-five-task\\validation\\NOP\\click-aggregate-error\\run_8e4962455a\\runner.log",
+      "failure_details": {
+        "feature_test_failures": [],
+        "regression_test_failures": [
+          "::tests.task_factory_generated.test_aggregate_error"
+        ],
+        "failure_excerpt": "\n==================================== ERRORS ====================================\n____ ERROR collecting tests/task_factory_generated/test_aggregate_error.py _____\nImportError while importing test module '/opt/click/tests/task_factory_generated/test_aggregate_error.py'.\nHint: make sure your test modules/packages have valid Python names.\nTraceback:\n/usr/local/lib/python3.13/importlib/__init__.py:88: in import_module\n    return _bootstrap._gcd_import(name[level:], package, level)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\ntests/task_factory_generated/test_aggregate_error.py:3: in <module>\n    from click.exceptions import ClickException, AggregateError, UsageError, BadParameter\nE   ImportError: cannot import name 'AggregateError' from 'click.exceptions' (/opt/click/src/click/exceptions.py)\n=========================== short test summary info ============================\nERROR tests/task_factory_generated/test_aggregate_error.py\n!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!\n31000 deselected, 1 error in 2.84s\n",
+        "junit_path": "C:\\Users\\Hitanshi Shah\\Desktop\\code-factory\\output\\fresh-five-task\\validation\\NOP\\click-aggregate-error\\run_8e4962455a\\results\\junit.xml"
+      }
+    },
+    {
+      "task_id": "click-aggregate-error",
+      "mode": "ORACLE",
+      "status": "failed",
+      "exit_code": 1,
+      "passed": 2438,
+      "failed": 3,
+      "skipped": 25,
+      "duration_seconds": 9.792,
+      "failing_tests": [
+        "tests.task_factory_generated.test_aggregate_error::test_aggregate_error_inheritance_and_export",
+        "tests.task_factory_generated.test_aggregate_error::test_aggregate_error_format_message_with_children",
+        "tests.task_factory_generated.test_aggregate_error::test_aggregate_error_exit_code_and_show"
+      ],
+      "log_path": "C:\\Users\\Hitanshi Shah\\Desktop\\code-factory\\output\\fresh-five-task\\validation\\ORACLE\\click-aggregate-error\\run_e29943142f\\runner.log",
+      "failure_details": {
+        "feature_test_failures": [
+          "tests.task_factory_generated.test_aggregate_error::test_aggregate_error_inheritance_and_export",
+          "tests.task_factory_generated.test_aggregate_error::test_aggregate_error_format_message_with_children",
+          "tests.task_factory_generated.test_aggregate_error::test_aggregate_error_exit_code_and_show"
+        ],
+        "regression_test_failures": [],
+        "failure_excerpt": "E       AttributeError: module 'click.exceptions' has no attribute '__all__'. Did you mean: '__file__'?\n\ntests/task_factory_generated/test_aggregate_error.py:12: AttributeError\n______________ test_aggregate_error_format_message_with_children _______________\n\n    def test_aggregate_error_format_message_with_children():\n        \"\"\"COVERS: AC5\"\"\"\n        child1 = BadParameter(\"Invalid value for '--foo': Missing parameter\")\n        child2 = BadParameter(\"Invalid value for '--bar': Must be an integer\")\n        err = AggregateError(errors=[child1, child2])\n        expected = (\n             \"Multiple errors occurred:\\n\"\n             \"  - Invalid value for '--foo': Missing parameter\\n\"\n             \"  - Invalid value for '--bar': Must be an integer\"\n        )\n>       assert err.format_message() == expected\nE       AssertionError: assert 'Multiple err...be an integer' == 'Multiple err...be an integer'\nE         \nE         Skipping 33 identical leading characters in diff, use -v to show\nE         - alid value for '--foo': Missing parameter\nE         + alid value: Invalid value for '--foo': Missing parameter\nE         ?           +++++++++++++++\nE         -   - Invalid value for '--bar': Must be an integer\nE         +   - Invalid value: Invalid value for '--bar': Must be an integer\nE         ?                  +++++++++++++++\n\ntests/task_factory_generated/test_aggregate_error.py:48: AssertionError\n___________________ test_aggregate_error_exit_code_and_show ____________________\n\ncapsys = <_pytest.capture.CaptureFixture object at 0x7b15e32eb620>\n\n    def test_aggregate_error_exit_code_and_show(capsys):\n        \"\"\"COVERS: AC7\"\"\"\n        err = AggregateError(errors=[BadParameter(\"bad parameter\")])\n        assert err.exit_code == 1\n    \n        err.show()\n        captured = capsys.readouterr()\n        assert \"Multiple errors occurred:\" in captured.err\n>       assert \"- bad parameter\" in captured.err\nE       AssertionError: assert '- bad parameter' in 'Error: Multiple errors occurred:\\n  - Invalid value: bad parameter\\n'\nE        +  where 'Error: Multiple errors occurred:\\n  - Invalid value: bad parameter\\n' = CaptureResult(out='', err='Error: Multiple errors occurred:\\n  - Invalid value: bad parameter\\n').err\n\ntests/task_factory_generated/test_aggregate_error.py:65: AssertionError\n=========================== short test summary info ============================\nFAILED tests/task_factory_generated/test_aggregate_error.py::test_aggregate_error_inheritance_and_export\nFAILED tests/task_factory_generated/test_aggregate_error.py::test_aggregate_error_format_message_with_children\nFAILED tests/task_factory_generated/test_aggregate_error.py::test_aggregate_error_exit_code_and_show\n3 failed, 2438 passed, 24 skipped, 31000 deselected, 1 xfailed in 7.28s\n",
+        "junit_path": "C:\\Users\\Hitanshi Shah\\Desktop\\code-factory\\output\\fresh-five-task\\validation\\ORACLE\\click-aggregate-error\\run_e29943142f\\results\\junit.xml"
+      }
+    },
+    {
+      "task_id": "click-expand-envvars",
+      "mode": "NOP",
+      "status": "failed",
+      "exit_code": 2,
+      "passed": 0,
+      "failed": 1,
+      "skipped": 0,
+      "duration_seconds": 5.626,
+      "failing_tests": [
+        "::tests.task_factory_generated.test_expand_envvars"
+      ],
+      "log_path": "C:\\Users\\Hitanshi Shah\\Desktop\\code-factory\\output\\fresh-five-task\\validation\\NOP\\click-expand-envvars\\run_d625fb61b7\\runner.log",
+      "failure_details": {
+        "feature_test_failures": [],
+        "regression_test_failures": [
+          "::tests.task_factory_generated.test_expand_envvars"
+        ],
+        "failure_excerpt": "\n==================================== ERRORS ====================================\n_____ ERROR collecting tests/task_factory_generated/test_expand_envvars.py _____\nImportError while importing test module '/opt/click/tests/task_factory_generated/test_expand_envvars.py'.\nHint: make sure your test modules/packages have valid Python names.\nTraceback:\n/usr/local/lib/python3.13/importlib/__init__.py:88: in import_module\n    return _bootstrap._gcd_import(name[level:], package, level)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\ntests/task_factory_generated/test_expand_envvars.py:4: in <module>\n    from click.utils import expand_envvars\nE   ImportError: cannot import name 'expand_envvars' from 'click.utils' (/opt/click/src/click/utils.py)\n=========================== short test summary info ============================\nERROR tests/task_factory_generated/test_expand_envvars.py\n!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!\n31000 deselected, 1 error in 3.19s\n",
+        "junit_path": "C:\\Users\\Hitanshi Shah\\Desktop\\code-factory\\output\\fresh-five-task\\validation\\NOP\\click-expand-envvars\\run_d625fb61b7\\results\\junit.xml"
+      }
+    },
+    {
+      "task_id": "click-expand-envvars",
+      "mode": "ORACLE",
+      "status": "passed",
+      "exit_code": 0,
+      "passed": 2441,
+      "failed": 0,
+      "skipped": 25,
+      "duration_seconds": 10.111,
+      "failing_tests": [],
+      "log_path": "C:\\Users\\Hitanshi Shah\\Desktop\\code-factory\\output\\fresh-five-task\\validation\\ORACLE\\click-expand-envvars\\run_44397a39e2\\runner.log",
+      "failure_details": {
+        "feature_test_failures": [],
+        "regression_test_failures": [],
+        "failure_excerpt": "........................................................................ [  2%]\n........................................................................ [  5%]\n........................................................................ [  8%]\n.......................................x................................ [ 11%]\n........................................................................ [ 14%]\n........................................................................ [ 17%]\n........................................................................ [ 20%]\n........................................................................ [ 23%]\n........................................................................ [ 26%]\n........................................................................ [ 29%]\n........................................................................ [ 32%]\n........................................................................ [ 35%]\n........................................................................ [ 37%]\n........................................................................ [ 40%]\n........................................................................ [ 43%]\n........................................................................ [ 46%]\n........................................................................ [ 49%]\n........................................................................ [ 52%]\n........................................................................ [ 55%]\n........................................................................ [ 58%]\n........................................................................ [ 61%]\n...........................................sssssssssssssssssssss........ [ 64%]\n..........ss............................................................ [ 67%]\n........................................................................ [ 70%]\n........................................................................ [ 72%]\n..............s......................................................... [ 75%]\n........................................................................ [ 78%]\n........................................................................ [ 81%]\n........................................................................ [ 84%]\n........................................................................ [ 87%]\n........................................................................ [ 90%]\n........................................................................ [ 93%]\n........................................................................ [ 96%]\n........................................................................ [ 99%]\n..................                                                       [100%]\n2441 passed, 24 skipped, 31000 deselected, 1 xfailed in 7.46s\n\n/task-input/patch.diff:62: trailing whitespace.\n                \nwarning: 1 line adds whitespace errors.",
+        "junit_path": "C:\\Users\\Hitanshi Shah\\Desktop\\code-factory\\output\\fresh-five-task\\validation\\ORACLE\\click-expand-envvars\\run_44397a39e2\\results\\junit.xml"
+      }
+    },
+    {
+      "task_id": "click-format-table",
+      "mode": "NOP",
+      "status": "failed",
+      "exit_code": 2,
+      "passed": 0,
+      "failed": 1,
+      "skipped": 0,
+      "duration_seconds": 5.549,
+      "failing_tests": [
+        "::tests.task_factory_generated.test_format_table"
+      ],
+      "log_path": "C:\\Users\\Hitanshi Shah\\Desktop\\code-factory\\output\\fresh-five-task\\validation\\NOP\\click-format-table\\run_873762df66\\runner.log",
+      "failure_details": {
+        "feature_test_failures": [],
+        "regression_test_failures": [
+          "::tests.task_factory_generated.test_format_table"
+        ],
+        "failure_excerpt": "\n==================================== ERRORS ====================================\n______ ERROR collecting tests/task_factory_generated/test_format_table.py ______\nImportError while importing test module '/opt/click/tests/task_factory_generated/test_format_table.py'.\nHint: make sure your test modules/packages have valid Python names.\nTraceback:\n/usr/local/lib/python3.13/importlib/__init__.py:88: in import_module\n    return _bootstrap._gcd_import(name[level:], package, level)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\ntests/task_factory_generated/test_format_table.py:4: in <module>\n    from click.formatting import format_table\nE   ImportError: cannot import name 'format_table' from 'click.formatting' (/opt/click/src/click/formatting.py)\n=========================== short test summary info ============================\nERROR tests/task_factory_generated/test_format_table.py\n!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!\n31000 deselected, 1 error in 3.15s\n",
+        "junit_path": "C:\\Users\\Hitanshi Shah\\Desktop\\code-factory\\output\\fresh-five-task\\validation\\NOP\\click-format-table\\run_873762df66\\results\\junit.xml"
+      }
+    },
+    {
+      "task_id": "click-format-table",
+      "mode": "ORACLE",
+      "status": "failed",
+      "exit_code": 1,
+      "passed": 2438,
+      "failed": 1,
+      "skipped": 25,
+      "duration_seconds": 9.713,
+      "failing_tests": [
+        "tests.task_factory_generated.test_format_table::test_format_table_edge_cases_types_and_padding"
+      ],
+      "log_path": "C:\\Users\\Hitanshi Shah\\Desktop\\code-factory\\output\\fresh-five-task\\validation\\ORACLE\\click-format-table\\run_4a8d41e724\\runner.log",
+      "failure_details": {
+        "feature_test_failures": [
+          "tests.task_factory_generated.test_format_table::test_format_table_edge_cases_types_and_padding"
+        ],
+        "regression_test_failures": [],
+        "failure_excerpt": "........................................................................ [ 46%]\n........................................................................ [ 49%]\n........................................................................ [ 52%]\n........................................................................ [ 55%]\n........................................................................ [ 58%]\n........................................................................ [ 61%]\n.........................................sssssssssssssssssssss.......... [ 64%]\n........ss.............................................................. [ 67%]\n........................................................................ [ 70%]\n........................................................................ [ 73%]\n............s........................................................... [ 75%]\n........................................................................ [ 78%]\n........................................................................ [ 81%]\n........................................................................ [ 84%]\n........................................................................ [ 87%]\n........................................................................ [ 90%]\n........................................................................ [ 93%]\n........................................................................ [ 96%]\n........................................................................ [ 99%]\n................                                                         [100%]\n=================================== FAILURES ===================================\n________________ test_format_table_edge_cases_types_and_padding ________________\n\n    def test_format_table_edge_cases_types_and_padding():\n        \"\"\"COVERS: AC4\"\"\"\n        # Empty headers and rows\n        assert format_table([], []) == \"\"\n    \n        # Non-string cell conversion, short row padding, extra row cells ignored\n        headers = [\"A\", \"B\", \"C\"]\n        rows = [\n            [123, True],  # Missing C gets \"\"\n            [\"X\", 1.5, \"ExtraCell\", \"Ignored\"]\n        ]\n        result = format_table(headers, rows, border_style=\"simple\")\n        assert \"123\" in result\n        assert \"True\" in result\n        assert \"ExtraCell\" in result\n>       assert \"Ignored\" not in result\nE       AssertionError: assert 'Ignored' not in 'A    B     ...ell  Ignored'\nE         \nE         'Ignored' is contained here:\nE           ExtraCell  Ignored\nE         ?            +++++++\n\ntests/task_factory_generated/test_format_table.py:70: AssertionError\n=========================== short test summary info ============================\nFAILED tests/task_factory_generated/test_format_table.py::test_format_table_edge_cases_types_and_padding\n1 failed, 2438 passed, 24 skipped, 31000 deselected, 1 xfailed in 7.28s\n",
+        "junit_path": "C:\\Users\\Hitanshi Shah\\Desktop\\code-factory\\output\\fresh-five-task\\validation\\ORACLE\\click-format-table\\run_4a8d41e724\\results\\junit.xml"
+      }
+    },
+    {
+      "task_id": "click-ip-address",
+      "mode": "NOP",
+      "status": "failed",
+      "exit_code": 1,
+      "passed": 2434,
+      "failed": 7,
+      "skipped": 25,
+      "duration_seconds": 10.1,
+      "failing_tests": [
+        "tests.task_factory_generated.test_ip_address::test_ipaddress_ipv4_conversion",
+        "tests.task_factory_generated.test_ip_address::test_ipaddress_ipv6_conversion",
+        "tests.task_factory_generated.test_ip_address::test_ipaddress_invalid_string",
+        "tests.task_factory_generated.test_ip_address::test_ipaddress_restrictions",
+        "tests.task_factory_generated.test_ip_address::test_ipaddress_preconstructed_objects",
+        "tests.task_factory_generated.test_ip_address::test_ipaddress_init_validation",
+        "tests.task_factory_generated.test_ip_address::test_ipaddress_exports_and_cli"
+      ],
+      "log_path": "C:\\Users\\Hitanshi Shah\\Desktop\\code-factory\\output\\fresh-five-task\\validation\\NOP\\click-ip-address\\run_6b4e686ef4\\runner.log",
+      "failure_details": {
+        "feature_test_failures": [
+          "tests.task_factory_generated.test_ip_address::test_ipaddress_ipv4_conversion",
+          "tests.task_factory_generated.test_ip_address::test_ipaddress_ipv6_conversion",
+          "tests.task_factory_generated.test_ip_address::test_ipaddress_invalid_string",
+          "tests.task_factory_generated.test_ip_address::test_ipaddress_restrictions",
+          "tests.task_factory_generated.test_ip_address::test_ipaddress_preconstructed_objects",
+          "tests.task_factory_generated.test_ip_address::test_ipaddress_init_validation",
+          "tests.task_factory_generated.test_ip_address::test_ipaddress_exports_and_cli"
+        ],
+        "regression_test_failures": [],
+        "failure_excerpt": "                \" 'importlib.metadata.version(\\\"click\\\")' instead.\",\n                DeprecationWarning,\n                stacklevel=2,\n            )\n            return importlib.metadata.version(\"click\")\n    \n        if name == \"get_binary_stream\":\n            from .utils import _get_binary_stream\n    \n            warnings.warn(\n                \"'get_binary_stream' is deprecated and will be removed in Click 9.0.\",\n                DeprecationWarning,\n                stacklevel=2,\n            )\n            return _get_binary_stream\n    \n        if name == \"get_text_stream\":\n            from .utils import _get_text_stream\n    \n            warnings.warn(\n                \"'get_text_stream' is deprecated and will be removed in Click 9.0.\",\n                DeprecationWarning,\n                stacklevel=2,\n            )\n            return _get_text_stream\n    \n>       raise AttributeError(name)\nE       AttributeError: IPAddress\n\nsrc/click/__init__.py:144: AttributeError\n________________________ test_ipaddress_exports_and_cli ________________________\n\n    def test_ipaddress_exports_and_cli() -> None:\n        \"\"\"COVERS: AC7\"\"\"\n        # Check exports\n>       assert hasattr(click, 'IPAddress')\nE       AssertionError: assert False\nE        +  where False = hasattr(click, 'IPAddress')\n\ntests/task_factory_generated/test_ip_address.py:74: AssertionError\n=========================== short test summary info ============================\nFAILED tests/task_factory_generated/test_ip_address.py::test_ipaddress_ipv4_conversion\nFAILED tests/task_factory_generated/test_ip_address.py::test_ipaddress_ipv6_conversion\nFAILED tests/task_factory_generated/test_ip_address.py::test_ipaddress_invalid_string\nFAILED tests/task_factory_generated/test_ip_address.py::test_ipaddress_restrictions\nFAILED tests/task_factory_generated/test_ip_address.py::test_ipaddress_preconstructed_objects\nFAILED tests/task_factory_generated/test_ip_address.py::test_ipaddress_init_validation\nFAILED tests/task_factory_generated/test_ip_address.py::test_ipaddress_exports_and_cli\n7 failed, 2434 passed, 24 skipped, 31000 deselected, 1 xfailed in 7.67s\n",
+        "junit_path": "C:\\Users\\Hitanshi Shah\\Desktop\\code-factory\\output\\fresh-five-task\\validation\\NOP\\click-ip-address\\run_6b4e686ef4\\results\\junit.xml"
+      }
+    },
+    {
+      "task_id": "click-ip-address",
+      "mode": "ORACLE",
+      "status": "failed",
+      "exit_code": 1,
+      "passed": 2439,
+      "failed": 2,
+      "skipped": 25,
+      "duration_seconds": 10.268,
+      "failing_tests": [
+        "tests.task_factory_generated.test_ip_address::test_ipaddress_exports_and_cli",
+        "tests.test_imports::test_light_imports"
+      ],
+      "log_path": "C:\\Users\\Hitanshi Shah\\Desktop\\code-factory\\output\\fresh-five-task\\validation\\ORACLE\\click-ip-address\\run_6f7c7797b2\\runner.log",
+      "failure_details": {
+        "feature_test_failures": [
+          "tests.task_factory_generated.test_ip_address::test_ipaddress_exports_and_cli"
+        ],
+        "regression_test_failures": [
+          "tests.test_imports::test_light_imports"
+        ],
+        "failure_excerpt": "..............s......................................................... [ 75%]\n........................................................................ [ 78%]\n........................................................................ [ 81%]\n........................................................................ [ 84%]\n........................................................................ [ 87%]\n........................................................................ [ 90%]\n........................................................................ [ 93%]\n........................................................................ [ 96%]\n........................................................................ [ 99%]\n..................                                                       [100%]\n=================================== FAILURES ===================================\n________________________ test_ipaddress_exports_and_cli ________________________\n\n    def test_ipaddress_exports_and_cli() -> None:\n        \"\"\"COVERS: AC7\"\"\"\n        # Check exports\n        assert hasattr(click, 'IPAddress')\n        assert hasattr(click.types, 'IPAddress')\n        assert click.IPAddress is click.types.IPAddress\n        assert issubclass(click.IPAddress, click.ParamType)\n    \n        @click.command()\n        @click.option('--ip', type=click.IPAddress())\n>       def cli(ip: Any) -> None:\n                    ^^^\nE       NameError: name 'Any' is not defined\n\ntests/task_factory_generated/test_ip_address.py:81: NameError\n______________________________ test_light_imports ______________________________\n\n    def test_light_imports():\n        c = subprocess.Popen(\n            [sys.executable, \"-\"], stdin=subprocess.PIPE, stdout=subprocess.PIPE\n        )\n        rv = c.communicate(IMPORT_TEST)[0]\n        rv = rv.decode(\"utf-8\")\n        imported = json.loads(rv)\n    \n        for module in imported:\n            if module == \"click\" or module.startswith(\"click.\"):\n                continue\n>           assert module in ALLOWED_IMPORTS\nE           AssertionError: assert 'ipaddress' in {'__future__', 'abc', 'codecs', 'collections', 'collections.abc', 'configparser', ...}\n\ntests/test_imports.py:80: AssertionError\n=========================== short test summary info ============================\nFAILED tests/task_factory_generated/test_ip_address.py::test_ipaddress_exports_and_cli\nFAILED tests/test_imports.py::test_light_imports - AssertionError: assert 'ip...\n2 failed, 2439 passed, 24 skipped, 31000 deselected, 1 xfailed in 7.62s\n",
+        "junit_path": "C:\\Users\\Hitanshi Shah\\Desktop\\code-factory\\output\\fresh-five-task\\validation\\ORACLE\\click-ip-address\\run_6f7c7797b2\\results\\junit.xml"
+      }
+    },
+    {
+      "task_id": "click-key-value",
+      "mode": "NOP",
+      "status": "failed",
+      "exit_code": 1,
+      "passed": 2434,
+      "failed": 8,
+      "skipped": 25,
+      "duration_seconds": 9.69,
+      "failing_tests": [
+        "tests.task_factory_generated.test_key_value::test_ac1",
+        "tests.task_factory_generated.test_key_value::test_ac2",
+        "tests.task_factory_generated.test_key_value::test_ac3",
+        "tests.task_factory_generated.test_key_value::test_ac4",
+        "tests.task_factory_generated.test_key_value::test_ac5",
+        "tests.task_factory_generated.test_key_value::test_ac6",
+        "tests.task_factory_generated.test_key_value::test_ac7",
+        "tests.task_factory_generated.test_key_value::test_cli_integration"
+      ],
+      "log_path": "C:\\Users\\Hitanshi Shah\\Desktop\\code-factory\\output\\fresh-five-task\\validation\\NOP\\click-key-value\\run_fa6d135f60\\runner.log",
+      "failure_details": {
+        "feature_test_failures": [
+          "tests.task_factory_generated.test_key_value::test_ac1",
+          "tests.task_factory_generated.test_key_value::test_ac2",
+          "tests.task_factory_generated.test_key_value::test_ac3",
+          "tests.task_factory_generated.test_key_value::test_ac4",
+          "tests.task_factory_generated.test_key_value::test_ac5",
+          "tests.task_factory_generated.test_key_value::test_ac6",
+          "tests.task_factory_generated.test_key_value::test_ac7",
+          "tests.task_factory_generated.test_key_value::test_cli_integration"
+        ],
+        "regression_test_failures": [],
+        "failure_excerpt": "            )\n            return _OptionParser\n    \n        if name == \"__version__\":\n            import importlib.metadata\n    \n            warnings.warn(\n                \"The '__version__' attribute is deprecated and will be removed in\"\n                \" Click 9.1. Use feature detection or\"\n                \" 'importlib.metadata.version(\\\"click\\\")' instead.\",\n                DeprecationWarning,\n                stacklevel=2,\n            )\n            return importlib.metadata.version(\"click\")\n    \n        if name == \"get_binary_stream\":\n            from .utils import _get_binary_stream\n    \n            warnings.warn(\n                \"'get_binary_stream' is deprecated and will be removed in Click 9.0.\",\n                DeprecationWarning,\n                stacklevel=2,\n            )\n            return _get_binary_stream\n    \n        if name == \"get_text_stream\":\n            from .utils import _get_text_stream\n    \n            warnings.warn(\n                \"'get_text_stream' is deprecated and will be removed in Click 9.0.\",\n                DeprecationWarning,\n                stacklevel=2,\n            )\n            return _get_text_stream\n    \n>       raise AttributeError(name)\nE       AttributeError: KeyValue\n\nsrc/click/__init__.py:144: AttributeError\n=========================== short test summary info ============================\nFAILED tests/task_factory_generated/test_key_value.py::test_ac1 - AttributeEr...\nFAILED tests/task_factory_generated/test_key_value.py::test_ac2 - AttributeEr...\nFAILED tests/task_factory_generated/test_key_value.py::test_ac3 - AttributeEr...\nFAILED tests/task_factory_generated/test_key_value.py::test_ac4 - AttributeEr...\nFAILED tests/task_factory_generated/test_key_value.py::test_ac5 - AttributeEr...\nFAILED tests/task_factory_generated/test_key_value.py::test_ac6 - AttributeEr...\nFAILED tests/task_factory_generated/test_key_value.py::test_ac7 - AttributeEr...\nFAILED tests/task_factory_generated/test_key_value.py::test_cli_integration\n8 failed, 2434 passed, 24 skipped, 31000 deselected, 1 xfailed in 7.35s\n",
+        "junit_path": "C:\\Users\\Hitanshi Shah\\Desktop\\code-factory\\output\\fresh-five-task\\validation\\NOP\\click-key-value\\run_fa6d135f60\\results\\junit.xml"
+      }
+    },
+    {
+      "task_id": "click-key-value",
+      "mode": "ORACLE",
+      "status": "failed",
+      "exit_code": 1,
+      "passed": 2441,
+      "failed": 1,
+      "skipped": 25,
+      "duration_seconds": 9.638,
+      "failing_tests": [
+        "tests.task_factory_generated.test_key_value::test_ac7"
+      ],
+      "log_path": "C:\\Users\\Hitanshi Shah\\Desktop\\code-factory\\output\\fresh-five-task\\validation\\ORACLE\\click-key-value\\run_79a54741ed\\runner.log",
+      "failure_details": {
+        "feature_test_failures": [
+          "tests.task_factory_generated.test_key_value::test_ac7"
+        ],
+        "regression_test_failures": [],
+        "failure_excerpt": "                \" old parser is available in 'optparse'.\",\n                DeprecationWarning,\n                stacklevel=2,\n            )\n            return _OptionParser\n    \n        if name == \"__version__\":\n            import importlib.metadata\n    \n            warnings.warn(\n                \"The '__version__' attribute is deprecated and will be removed in\"\n                \" Click 9.1. Use feature detection or\"\n                \" 'importlib.metadata.version(\\\"click\\\")' instead.\",\n                DeprecationWarning,\n                stacklevel=2,\n            )\n            return importlib.metadata.version(\"click\")\n    \n        if name == \"get_binary_stream\":\n            from .utils import _get_binary_stream\n    \n            warnings.warn(\n                \"'get_binary_stream' is deprecated and will be removed in Click 9.0.\",\n                DeprecationWarning,\n                stacklevel=2,\n            )\n            return _get_binary_stream\n    \n        if name == \"get_text_stream\":\n            from .utils import _get_text_stream\n    \n            warnings.warn(\n                \"'get_text_stream' is deprecated and will be removed in Click 9.0.\",\n                DeprecationWarning,\n                stacklevel=2,\n            )\n            return _get_text_stream\n    \n        if name == \"KeyValue\":\n            from .types import KeyValue as _KeyValue\n            return _KeyValue\n    \n>       raise AttributeError(name)\nE       AttributeError: __all__. Did you mean: '__file__'?\n\nsrc/click/__init__.py:149: AttributeError\n=========================== short test summary info ============================\nFAILED tests/task_factory_generated/test_key_value.py::test_ac7 - AttributeEr...\n1 failed, 2441 passed, 24 skipped, 31000 deselected, 1 xfailed in 7.26s\n",
+        "junit_path": "C:\\Users\\Hitanshi Shah\\Desktop\\code-factory\\output\\fresh-five-task\\validation\\ORACLE\\click-key-value\\run_79a54741ed\\results\\junit.xml"
+      }
+    }
+  ]
+}

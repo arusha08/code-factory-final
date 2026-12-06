@@ -1,0 +1,17 @@
+
+==================================== ERRORS ====================================
+_____ ERROR collecting tests/task_factory_generated/test_expand_envvars.py _____
+ImportError while importing test module '/opt/click/tests/task_factory_generated/test_expand_envvars.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/local/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/task_factory_generated/test_expand_envvars.py:4: in <module>
+    from click.utils import expand_envvars
+E   ImportError: cannot import name 'expand_envvars' from 'click.utils' (/opt/click/src/click/utils.py)
+=========================== short test summary info ============================
+ERROR tests/task_factory_generated/test_expand_envvars.py
+!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!
+31000 deselected, 1 error in 3.19s
+

@@ -1,0 +1,37 @@
+{
+  "task_id": "click-ipaddress-type",
+  "spec_path": "data/fresh_run/tasks/click-ipaddress-type/task_spec.json",
+  "solution_patch_path": "data/fresh_run/tasks/click-ipaddress-type/reference.patch",
+  "feature_test_paths": [
+    "data/fresh_run/tasks/click-ipaddress-type/tests/test_ipaddress_type.py"
+  ],
+  "generated_by": "workstream-b:gemini",
+  "feedback": {
+    "ac_count": 6,
+    "test_count": 6,
+    "ac_coverage_complete": true,
+    "coverage_map": {
+      "test_imports_and_exports": [
+        "AC6"
+      ],
+      "test_convert_valid_ip_strings": [
+        "AC1"
+      ],
+      "test_convert_invalid_ip_strings": [
+        "AC2"
+      ],
+      "test_ipv4_ipv6_flags": [
+        "AC3"
+      ],
+      "test_init_both_false_raises": [
+        "AC4"
+      ],
+      "test_existing_ipaddress_objects": [
+        "AC5"
+      ]
+    },
+    "nop_status": "failed",
+    "oracle_status": "passed",
+    "repair_attempts": 0
+  }
+}

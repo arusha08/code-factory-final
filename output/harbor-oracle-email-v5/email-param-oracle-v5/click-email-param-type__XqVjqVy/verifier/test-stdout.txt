@@ -1,0 +1,2 @@
+/tests/test.sh: line 1: ﻿#!/bin/bash: No such file or directory
+ERROR: Collected Click source not found under /logs/artifacts

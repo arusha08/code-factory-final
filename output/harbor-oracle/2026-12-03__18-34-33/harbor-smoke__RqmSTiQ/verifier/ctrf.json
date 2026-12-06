@@ -1,0 +1,47 @@
+{
+    "results": {
+        "tool": {
+            "name": "pytest",
+            "version": "8.4.1"
+        },
+        "summary": {
+            "tests": 3,
+            "passed": 3,
+            "failed": 0,
+            "skipped": 0,
+            "pending": 0,
+            "other": 0,
+            "start": 1796303105.6121662,
+            "stop": 1796303105.6368654
+        },
+        "tests": [
+            {
+                "name": "test_outputs.py::test_add_positive_numbers",
+                "status": "passed",
+                "duration": 0.0006856579999983126,
+                "start": 1796303105.6340454,
+                "stop": 1796303105.6350183,
+                "retries": 0,
+                "file_path": "test_outputs.py"
+            },
+            {
+                "name": "test_outputs.py::test_add_negative_numbers",
+                "status": "passed",
+                "duration": 0.00036637399999861486,
+                "start": 1796303105.6352556,
+                "stop": 1796303105.635766,
+                "retries": 0,
+                "file_path": "test_outputs.py"
+            },
+            {
+                "name": "test_outputs.py::test_add_mixed_numbers",
+                "status": "passed",
+                "duration": 0.0005303750000003049,
+                "start": 1796303105.6359818,
+                "stop": 1796303105.6367106,
+                "retries": 0,
+                "file_path": "test_outputs.py"
+            }
+        ]
+    }
+}

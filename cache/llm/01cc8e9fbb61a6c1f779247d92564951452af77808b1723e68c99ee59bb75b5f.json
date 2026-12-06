@@ -1,0 +1,57 @@
+{
+  "stage": "spec",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash",
+  "input_tokens": 831,
+  "output_tokens": 1126,
+  "data": {
+    "title": "ValidationErrorCollection Exception for Multiple Errors",
+    "problem_statement": "When validating complex configuration objects or multiple interdependent options in Click commands, developers need a way to collect and report all validation failures simultaneously rather than failing fast on the first error. Existing Click exception classes (such as UsageError and BadParameter) represent single failure points. Adding a ValidationErrorCollection exception allows applications to aggregate multiple string messages or UsageError instances and render them formatted together in CLI output while maintaining Click's standard exit code behavior.",
+    "expected_behavior": "Implement `ValidationErrorCollection` in `click.exceptions` and export it in `click` (`click.__init__`).\n\nClass Signature & Structure:\n- `class ValidationErrorCollection(click.UsageError)`\n- Inherits `exit_code = 2` directly from `click.UsageError`.\n\nConstructor:\n`def __init__(self, errors: typing.Sequence[str | click.UsageError], message: str | None = None, ctx: click.Context | None = None) -> None`\n- `errors`: A sequence containing strings or `UsageError` instances (or subclasses like `BadParameter`). If `errors` is empty (length 0), raise `ValueError(\"ValidationErrorCollection requires at least one error.\")`.\n- `self.errors`: List of `click.UsageError`. String items in `errors` are converted to `click.UsageError(item, ctx=ctx)`. `click.UsageError` items are kept as-is (if an item's `ctx` is `None` and `ctx` is provided to `ValidationErrorCollection`, its `ctx` is updated to `ctx`).\n- `self.message`: A string representing the header line. If `message` is `None`, default to `f\"{len(self.errors)} validation error(s):\"`. If `message` is provided, set `self.message` to `message`.\n- `self.ctx`: Set to `ctx`.\n\nMessage Formatting:\n- Override `format_message(self) -> str` to return a multiline string:\n  - The first line is `self.message`.\n  - Each subsequent line corresponds to an error in `self.errors` formatted as `  - {err.format_message()}` (indented by 2 spaces, followed by hyphen, space, and the error's formatted message).\n\nExports:\n- `ValidationErrorCollection` must be exported in `click.exceptions.__all__` and `click.__all__` (via `click.__init__`).",
+    "acceptance_criteria": [
+      {
+        "id": "AC1",
+        "description": "ValidationErrorCollection is exported in click and click.exceptions, and inherits directly from click.UsageError with exit_code equal to 2."
+      },
+      {
+        "id": "AC2",
+        "description": "Initializing ValidationErrorCollection with an empty errors sequence raises a ValueError with the message 'ValidationErrorCollection requires at least one error.'."
+      },
+      {
+        "id": "AC3",
+        "description": "Initializing ValidationErrorCollection with a sequence of strings wraps each string into a click.UsageError in self.errors and sets self.message to f'{len(self.errors)} validation error(s):'."
+      },
+      {
+        "id": "AC4",
+        "description": "Initializing ValidationErrorCollection with existing UsageError/BadParameter instances preserves their instance types in self.errors, updating their ctx attribute if it was None and constructor ctx was provided."
+      },
+      {
+        "id": "AC5",
+        "description": "Initializing ValidationErrorCollection with a custom message string overrides self.message with that custom string."
+      },
+      {
+        "id": "AC6",
+        "description": "format_message() returns a string where the header self.message is followed on subsequent lines by bullet points indented with '  - ' for each error's formatted message."
+      },
+      {
+        "id": "AC7",
+        "description": "Raising ValidationErrorCollection inside a Click command invoked via CliRunner results in an exit code of 2 and outputs the header and bulleted error list to standard error/output."
+      }
+    ],
+    "constraints": [
+      "Must be implemented using Python standard library and existing Click internal utilities.",
+      "Must strictly maintain backward compatibility with existing Click exceptions.",
+      "ValidationErrorCollection must be importable from click and click.exceptions.",
+      "Must pass all typing checks and pytest suites without warnings."
+    ],
+    "affected_areas": [
+      "src/click/exceptions.py",
+      "src/click/__init__.py"
+    ],
+    "evidence": [
+      "src/click/exceptions.py defines single-error exceptions such as UsageError, BadParameter, and MissingParameter, but lacks a multi-error container.",
+      "src/click/__init__.py re-exports public exception classes from click.exceptions.",
+      "Adding ValidationErrorCollection extends Click's error handling for complex validation scenarios without breaking existing exception hierarchies."
+    ]
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "stage": "solution",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash",
+  "input_tokens": 4978,
+  "output_tokens": 594,
+  "data": {
+    "hunks": [
+      {
+        "file_path": "src/click/formatting.py",
+        "search_block": "    rv.sort(key=lambda x: x[0])\n    return \", \".join(x[1] for x in rv), any_prefix_is_slash",
+        "replace_block": "    rv.sort(key=lambda x: x[0])\n    return \", \".join(x[1] for x in rv), any_prefix_is_slash\n\n\ndef format_dl(\n    rows: cabc.Sequence[tuple[str, str]],\n    col_max: int = 30,\n    col_spacing: int = 2,\n    width: int | None = None,\n) -> str:\n    \"\"\"Format a definition list (key-value pairs) into a formatted string.\"\"\"\n    rows = list(rows)\n    if not rows:\n        return \"\"\n\n    formatter = HelpFormatter(width=width)\n    formatter.write_dl(rows, col_max=col_max, col_spacing=col_spacing)\n    return formatter.getvalue().rstrip(\"\\n\")"
+      },
+      {
+        "file_path": "src/click/__init__.py",
+        "search_block": "from .exceptions import NoSuchOption as NoSuchOption\nfrom .exceptions import UsageError as UsageError\nfrom .formatting import HelpFormatter as HelpFormatter\nfrom .formatting import wrap_text as wrap_text\nfrom .globals import get_current_context as get_current_context\nfrom .termui import clear as clear",
+        "replace_block": "from .exceptions import NoSuchOption as NoSuchOption\nfrom .exceptions import UsageError as UsageError\nfrom .formatting import HelpFormatter as HelpFormatter\nfrom .formatting import format_dl as format_dl\nfrom .formatting import wrap_text as wrap_text\nfrom .globals import get_current_context as get_current_context\nfrom .termui import clear as clear"
+      }
+    ],
+    "implementation_notes": "Added public utility function `format_dl` to `click.formatting` and exported it in `src/click/__init__.py`. `format_dl` instantiates `HelpFormatter(width=width)` and delegates formatting directly to `HelpFormatter.write_dl(rows, col_max=col_max, col_spacing=col_spacing)`. For empty row sequences, it returns an empty string `''`. Otherwise, it returns the buffer value with trailing newlines stripped."
+  }
+}

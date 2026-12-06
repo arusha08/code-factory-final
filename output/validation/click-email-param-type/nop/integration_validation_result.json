@@ -1,0 +1,32 @@
+{
+  "status": "failed",
+  "exit_code": 1,
+  "passed": 2434,
+  "failed": 7,
+  "skipped": 25,
+  "duration_seconds": 10.381,
+  "failing_tests": [
+    "tests.task_factory_generated.test_email_param_type::test_email_param_type_basic",
+    "tests.task_factory_generated.test_email_param_type::test_invalid_local_parts",
+    "tests.task_factory_generated.test_email_param_type::test_invalid_domains",
+    "tests.task_factory_generated.test_email_param_type::test_allow_display_name",
+    "tests.task_factory_generated.test_email_param_type::test_exports",
+    "tests.task_factory_generated.test_email_param_type::test_non_string_and_control_chars",
+    "tests.task_factory_generated.test_email_param_type::test_cli_runner_integration"
+  ],
+  "log_path": "C:\\Users\\Hitanshi Shah\\Desktop\\code-factory\\output\\validation\\click-email-param-type\\nop\\run_4d470e25c6\\runner.log",
+  "failure_details": {
+    "feature_test_failures": [
+      "tests.task_factory_generated.test_email_param_type::test_email_param_type_basic",
+      "tests.task_factory_generated.test_email_param_type::test_invalid_local_parts",
+      "tests.task_factory_generated.test_email_param_type::test_invalid_domains",
+      "tests.task_factory_generated.test_email_param_type::test_allow_display_name",
+      "tests.task_factory_generated.test_email_param_type::test_exports",
+      "tests.task_factory_generated.test_email_param_type::test_non_string_and_control_chars",
+      "tests.task_factory_generated.test_email_param_type::test_cli_runner_integration"
+    ],
+    "regression_test_failures": [],
+    "failure_excerpt": "                stacklevel=2,\n            )\n            return _OptionParser\n    \n        if name == \"__version__\":\n            import importlib.metadata\n    \n            warnings.warn(\n                \"The '__version__' attribute is deprecated and will be removed in\"\n                \" Click 9.1. Use feature detection or\"\n                \" 'importlib.metadata.version(\\\"click\\\")' instead.\",\n                DeprecationWarning,\n                stacklevel=2,\n            )\n            return importlib.metadata.version(\"click\")\n    \n        if name == \"get_binary_stream\":\n            from .utils import _get_binary_stream\n    \n            warnings.warn(\n                \"'get_binary_stream' is deprecated and will be removed in Click 9.0.\",\n                DeprecationWarning,\n                stacklevel=2,\n            )\n            return _get_binary_stream\n    \n        if name == \"get_text_stream\":\n            from .utils import _get_text_stream\n    \n            warnings.warn(\n                \"'get_text_stream' is deprecated and will be removed in Click 9.0.\",\n                DeprecationWarning,\n                stacklevel=2,\n            )\n            return _get_text_stream\n    \n>       raise AttributeError(name)\nE       AttributeError: EMAIL\n\nsrc/click/__init__.py:144: AttributeError\n=========================== short test summary info ============================\nFAILED tests/task_factory_generated/test_email_param_type.py::test_email_param_type_basic\nFAILED tests/task_factory_generated/test_email_param_type.py::test_invalid_local_parts\nFAILED tests/task_factory_generated/test_email_param_type.py::test_invalid_domains\nFAILED tests/task_factory_generated/test_email_param_type.py::test_allow_display_name\nFAILED tests/task_factory_generated/test_email_param_type.py::test_exports - ...\nFAILED tests/task_factory_generated/test_email_param_type.py::test_non_string_and_control_chars\nFAILED tests/task_factory_generated/test_email_param_type.py::test_cli_runner_integration\n7 failed, 2434 passed, 24 skipped, 31000 deselected, 1 xfailed in 7.27s\n",
+    "junit_path": "C:\\Users\\Hitanshi Shah\\Desktop\\code-factory\\output\\validation\\click-email-param-type\\nop\\run_4d470e25c6\\results\\junit.xml"
+  }
+}

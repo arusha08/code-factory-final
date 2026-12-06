@@ -1,0 +1,59 @@
+FFFFFFF                                                                  [100%]
+================================== FAILURES ===================================
+_________________________ test_email_param_type_basic _________________________
+tests\task_factory_generated\test_email_param_type.py:9: in test_email_param_type_basic
+    assert click.EMAIL.convert("user@example.com", None, None) == "user@example.com"
+           ^^^^^^^^^^^
+src\click\__init__.py:144: in __getattr__
+    raise AttributeError(name)
+E   AttributeError: EMAIL
+__________________________ test_invalid_local_parts ___________________________
+tests\task_factory_generated\test_email_param_type.py:15: in test_invalid_local_parts
+    email_type = click.EmailParamType()
+                 ^^^^^^^^^^^^^^^^^^^^
+src\click\__init__.py:144: in __getattr__
+    raise AttributeError(name)
+E   AttributeError: EmailParamType
+____________________________ test_invalid_domains _____________________________
+tests\task_factory_generated\test_email_param_type.py:30: in test_invalid_domains
+    email_type = click.EmailParamType()
+                 ^^^^^^^^^^^^^^^^^^^^
+src\click\__init__.py:144: in __getattr__
+    raise AttributeError(name)
+E   AttributeError: EmailParamType
+___________________________ test_allow_display_name ___________________________
+tests\task_factory_generated\test_email_param_type.py:45: in test_allow_display_name
+    strict_type = click.EmailParamType(allow_display_name=False)
+                  ^^^^^^^^^^^^^^^^^^^^
+src\click\__init__.py:144: in __getattr__
+    raise AttributeError(name)
+E   AttributeError: EmailParamType
+________________________________ test_exports _________________________________
+tests\task_factory_generated\test_email_param_type.py:57: in test_exports
+    assert hasattr(click.types, "EmailParamType")
+E   AssertionError: assert False
+E    +  where False = hasattr(<module 'click.types' from 'C:\\Dev\\code-factory\\data\\repository\\click\\src\\click\\types.py'>, 'EmailParamType')
+E    +    where <module 'click.types' from 'C:\\Dev\\code-factory\\data\\repository\\click\\src\\click\\types.py'> = click.types
+______________________ test_non_string_and_control_chars ______________________
+tests\task_factory_generated\test_email_param_type.py:74: in test_non_string_and_control_chars
+    email_type = click.EmailParamType()
+                 ^^^^^^^^^^^^^^^^^^^^
+src\click\__init__.py:144: in __getattr__
+    raise AttributeError(name)
+E   AttributeError: EmailParamType
+_________________________ test_cli_runner_integration _________________________
+tests\task_factory_generated\test_email_param_type.py:98: in test_cli_runner_integration
+    @click.option("--email", type=click.EMAIL)
+                                  ^^^^^^^^^^^
+src\click\__init__.py:144: in __getattr__
+    raise AttributeError(name)
+E   AttributeError: EMAIL
+=========================== short test summary info ===========================
+FAILED tests/task_factory_generated/test_email_param_type.py::test_email_param_type_basic
+FAILED tests/task_factory_generated/test_email_param_type.py::test_invalid_local_parts
+FAILED tests/task_factory_generated/test_email_param_type.py::test_invalid_domains
+FAILED tests/task_factory_generated/test_email_param_type.py::test_allow_display_name
+FAILED tests/task_factory_generated/test_email_param_type.py::test_exports - ...
+FAILED tests/task_factory_generated/test_email_param_type.py::test_non_string_and_control_chars
+FAILED tests/task_factory_generated/test_email_param_type.py::test_cli_runner_integration
+7 failed in 0.35s

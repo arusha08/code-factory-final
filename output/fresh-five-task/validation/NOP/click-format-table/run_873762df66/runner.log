@@ -1,0 +1,17 @@
+
+==================================== ERRORS ====================================
+______ ERROR collecting tests/task_factory_generated/test_format_table.py ______
+ImportError while importing test module '/opt/click/tests/task_factory_generated/test_format_table.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/local/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/task_factory_generated/test_format_table.py:4: in <module>
+    from click.formatting import format_table
+E   ImportError: cannot import name 'format_table' from 'click.formatting' (/opt/click/src/click/formatting.py)
+=========================== short test summary info ============================
+ERROR tests/task_factory_generated/test_format_table.py
+!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!
+31000 deselected, 1 error in 3.15s
+

@@ -1,0 +1,175 @@
+F...F.F................................................................. [  2%]
+........................................................................ [  5%]
+........................................................................ [  8%]
+.......................................x................................ [ 11%]
+........................................................................ [ 14%]
+........................................................................ [ 17%]
+........................................................................ [ 20%]
+........................................................................ [ 23%]
+........................................................................ [ 26%]
+........................................................................ [ 29%]
+........................................................................ [ 32%]
+........................................................................ [ 35%]
+........................................................................ [ 37%]
+........................................................................ [ 40%]
+........................................................................ [ 43%]
+........................................................................ [ 46%]
+........................................................................ [ 49%]
+........................................................................ [ 52%]
+........................................................................ [ 55%]
+........................................................................ [ 58%]
+........................................................................ [ 61%]
+...........................................sssssssssssssssssssss........ [ 64%]
+..........ss............................................................ [ 67%]
+........................................................................ [ 70%]
+........................................................................ [ 72%]
+..............s......................................................... [ 75%]
+........................................................................ [ 78%]
+........................................................................ [ 81%]
+........................................................................ [ 84%]
+........................................................................ [ 87%]
+........................................................................ [ 90%]
+........................................................................ [ 93%]
+........................................................................ [ 96%]
+........................................................................ [ 99%]
+..................                                                       [100%]
+=================================== FAILURES ===================================
+_________________ test_aggregate_error_inheritance_and_export __________________
+
+    def test_aggregate_error_inheritance_and_export():
+        """COVERS: AC1"""
+        assert hasattr(click, "AggregateError")
+        assert hasattr(click.exceptions, "AggregateError")
+        assert issubclass(click.AggregateError, click.exceptions.ClickException)
+>       assert "AggregateError" in click.__all__
+                                   ^^^^^^^^^^^^^
+
+tests/task_factory_generated/test_aggregate_error.py:10: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+name = '__all__'
+
+    def __getattr__(name: str) -> object:
+        import warnings
+    
+        if name == "BaseCommand":
+            from .core import _BaseCommand
+    
+            warnings.warn(
+                "'BaseCommand' is deprecated and will be removed in Click 9.0. Use"
+                " 'Command' instead.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return _BaseCommand
+    
+        if name == "MultiCommand":
+            from .core import _MultiCommand
+    
+            warnings.warn(
+                "'MultiCommand' is deprecated and will be removed in Click 9.0. Use"
+                " 'Group' instead.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return _MultiCommand
+    
+        if name == "OptionParser":
+            from .parser import _OptionParser
+    
+            warnings.warn(
+                "'OptionParser' is deprecated and will be removed in Click 9.0. The"
+                " old parser is available in 'optparse'.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return _OptionParser
+    
+        if name == "__version__":
+            import importlib.metadata
+    
+            warnings.warn(
+                "The '__version__' attribute is deprecated and will be removed in"
+                " Click 9.1. Use feature detection or"
+                " 'importlib.metadata.version(\"click\")' instead.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return importlib.metadata.version("click")
+    
+        if name == "get_binary_stream":
+            from .utils import _get_binary_stream
+    
+            warnings.warn(
+                "'get_binary_stream' is deprecated and will be removed in Click 9.0.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return _get_binary_stream
+    
+        if name == "get_text_stream":
+            from .utils import _get_text_stream
+    
+            warnings.warn(
+                "'get_text_stream' is deprecated and will be removed in Click 9.0.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+            return _get_text_stream
+    
+>       raise AttributeError(name)
+E       AttributeError: __all__. Did you mean: '__file__'?
+
+src/click/__init__.py:145: AttributeError
+______________ test_aggregate_error_format_message_with_children _______________
+
+    def test_aggregate_error_format_message_with_children():
+        """COVERS: AC5"""
+        err1 = click.exceptions.BadParameter("Missing parameter", param_hint="--foo")
+        err2 = click.exceptions.BadParameter("Must be an integer", param_hint="--bar")
+        exc = click.exceptions.AggregateError(errors=[err1, err2])
+        formatted = exc.format_message()
+        expected = (
+            "Multiple errors occurred:\n"
+            "  - Invalid value for '--foo': Missing parameter\n"
+            "  - Invalid value for '--bar': Must be an integer"
+        )
+>       assert formatted == expected
+E       AssertionError: assert 'Multiple err...be an integer' == 'Multiple err...be an integer'
+E         
+E         Skipping 38 identical leading characters in diff, use -v to show
+E         - value for '--foo': Missing parameter
+E         ?           -     -
+E         + value for --foo: Missing parameter
+E         -   - Invalid value for '--bar': Must be an integer
+E         ?                       -     -
+E         +   - Invalid value for --bar: Must be an integer
+
+tests/task_factory_generated/test_aggregate_error.py:43: AssertionError
+___________________ test_aggregate_error_exit_code_and_show ____________________
+
+    def test_aggregate_error_exit_code_and_show():
+        """COVERS: AC7"""
+        err1 = click.exceptions.BadParameter("Invalid foo", param_hint="--foo")
+        exc = click.exceptions.AggregateError(errors=[err1])
+        assert exc.exit_code == 1
+    
+        @click.command()
+        def cli():
+            raise exc
+    
+        runner = CliRunner()
+        result = runner.invoke(cli)
+        assert result.exit_code == 1
+        assert "Multiple errors occurred:" in result.output
+>       assert "  - Invalid value for '--foo': Invalid foo" in result.output
+E       assert "  - Invalid value for '--foo': Invalid foo" in 'Error: Multiple errors occurred:\n  - Invalid value for --foo: Invalid foo\n'
+E        +  where 'Error: Multiple errors occurred:\n  - Invalid value for --foo: Invalid foo\n' = <Result SystemExit(1)>.output
+
+tests/task_factory_generated/test_aggregate_error.py:68: AssertionError
+=========================== short test summary info ============================
+FAILED tests/task_factory_generated/test_aggregate_error.py::test_aggregate_error_inheritance_and_export
+FAILED tests/task_factory_generated/test_aggregate_error.py::test_aggregate_error_format_message_with_children
+FAILED tests/task_factory_generated/test_aggregate_error.py::test_aggregate_error_exit_code_and_show
+3 failed, 2438 passed, 24 skipped, 31000 deselected, 1 xfailed in 9.57s
+

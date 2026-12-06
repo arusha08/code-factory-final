@@ -1,0 +1,22 @@
+{
+  "stage": "solution",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "input_tokens": 5223,
+  "output_tokens": 797,
+  "data": {
+    "hunks": [
+      {
+        "file_path": "src/click/types.py",
+        "search_block": "UUID: t.Final[UUIDParameterType] = UUIDParameterType()\n\n\nclass OptionHelpExtra(t.TypedDict, total=False):",
+        "replace_block": "UUID: t.Final[UUIDParameterType] = UUIDParameterType()\n\n\nclass SecretValue:\n    __slots__ = (\"value\", \"mask\")\n\n    def __init__(self, value: t.Any, mask: str = \"*****\") -> None:\n        self.value = value\n        self.mask = mask\n\n    def get_value(self) -> t.Any:\n        return self.value\n\n    def __str__(self) -> str:\n        return self.mask\n\n    def __repr__(self) -> str:\n        return f\"SecretValue({self.mask!r})\"\n\n    def __eq__(self, other: object) -> bool:\n        if isinstance(other, SecretValue):\n            return self.value == other.value and self.mask == other.mask\n        return False\n\n\nclass SecretType(ParamType[SecretValue, t.Any]):\n    name = \"secret\"\n\n    def __init__(\n        self, inner_type: ParamType[t.Any, t.Any] | type[t.Any] | None = None, mask: str = \"*****\"\n    ) -> None:\n        self.inner_type: ParamType[t.Any, t.Any] = (\n            convert_type(inner_type) if inner_type is not None else STRING\n        )\n        self.mask = mask\n\n    def convert(\n        self,\n        value: t.Any,\n        param: Parameter | None,\n        ctx: Context | None,\n    ) -> SecretValue | None:\n        if value is None:\n            return None\n\n        if isinstance(value, SecretValue):\n            return value\n\n        converted = self.inner_type.convert(value, param, ctx)\n        return SecretValue(converted, mask=self.mask)\n\n    def get_metavar(self, param: Parameter, ctx: Context) -> str | None:\n        metavar = self.inner_type.get_metavar(param, ctx)\n        if metavar is None:\n            return \"SECRET\"\n        return metavar\n\n\nSECRET: t.Final[SecretType] = SecretType()\n\n\nclass OptionHelpExtra(t.TypedDict, total=False):"
+      },
+      {
+        "file_path": "src/click/__init__.py",
+        "search_block": "from .types import UUID as UUID\nfrom .utils import echo as echo",
+        "replace_block": "from .types import SECRET as SECRET\nfrom .types import SecretType as SecretType\nfrom .types import SecretValue as SecretValue\nfrom .types import UUID as UUID\nfrom .utils import echo as echo"
+      }
+    ],
+    "implementation_notes": "Implemented SecretValue and SecretType in src/click/types.py with supporting attributes, methods (__str__, __repr__, __eq__, get_value), and default SECRET singleton. Exported them in click/__init__.py following existing re-export patterns without violating light import rules."
+  }
+}

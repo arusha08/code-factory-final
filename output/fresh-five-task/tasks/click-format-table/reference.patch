@@ -1,0 +1,175 @@
+diff --git a/src/click/__init__.py b/src/click/__init__.py
+index a34ab02..0602fd5 100644
+--- a/src/click/__init__.py
++++ b/src/click/__init__.py
+@@ -37,6 +37,7 @@ from .exceptions import MissingParameter as MissingParameter
+ from .exceptions import NoSuchCommand as NoSuchCommand
+ from .exceptions import NoSuchOption as NoSuchOption
+ from .exceptions import UsageError as UsageError
++from .formatting import format_table as format_table
+ from .formatting import HelpFormatter as HelpFormatter
+ from .formatting import wrap_text as wrap_text
+ from .globals import get_current_context as get_current_context
+diff --git a/src/click/formatting.py b/src/click/formatting.py
+index c4aa2de..9ad6e28 100644
+--- a/src/click/formatting.py
++++ b/src/click/formatting.py
+@@ -4,6 +4,7 @@ import collections.abc as cabc
+ from contextlib import contextmanager
+ from gettext import gettext as _
+ 
++from typing import Any
+ from ._compat import term_len
+ from .parser import _split_opt
+ 
+@@ -318,3 +319,150 @@ def join_options(options: cabc.Iterable[str]) -> tuple[str, bool]:
+ 
+     rv.sort(key=lambda x: x[0])
+     return ", ".join(x[1] for x in rv), any_prefix_is_slash
++
++
++def format_table(
++    headers: list[str],
++    rows: list[list[Any]],
++    max_width: int | None = None,
++    border_style: str = "ascii",
++) -> str:
++    """Formats structured tabular data into an ASCII or Unicode table."""
++    if not headers and not rows:
++        return ""
++
++    if border_style not in ("ascii", "unicode", "simple"):
++        raise ValueError(f"Invalid border_style: {border_style!r}")
++
++    # Normalize headers and rows
++    headers_str = [str(h) for h in headers]
++    num_cols = max(len(headers_str), max((len(r) for r in rows), default=0))
++    if not headers_str:
++        headers_str = ["" for _ in range(num_cols)]
++    elif len(headers_str) < num_cols:
++        headers_str.extend(["" for _ in range(num_cols - len(headers_str))])
++    else:
++        headers_str = headers_str[:num_cols]
++
++    normalized_rows: list[list[str]] = []
++    for row in rows:
++        r_str = [str(val) for val in row]
++        if len(r_str) < num_cols:
++            r_str.extend(["" for _ in range(num_cols - len(r_str))])
++        else:
++            r_str = r_str[:num_cols]
++        normalized_rows.append(r_str)
++
++    # Calculate initial column widths
++    col_widths = [term_len(h) for h in headers_str]
++    for row in normalized_rows:
++        for idx, cell in enumerate(row):
++            col_widths[idx] = max(col_widths[idx], term_len(cell))
++
++    # Overhead widths and formatting strings per border style
++    if border_style == "ascii":
++        # Each cell: 1 space left, 1 space right -> 2 padding per cell
++        # Verticals: num_cols + 1
++        overhead = num_cols * 2 + (num_cols + 1)
++        if max_width is not None and max_width < overhead:
++            raise ValueError("max_width is less than required border overhead")
++    elif border_style == "unicode":
++        overhead = num_cols * 2 + (num_cols + 1)
++        if max_width is not None and max_width < overhead:
++            raise ValueError("max_width is less than required border overhead")
++    else:  # simple
++        # 2 spaces between columns
++        overhead = max(0, (num_cols - 1) * 2)
++        if max_width is not None and max_width < overhead:
++            raise ValueError("max_width is less than required border overhead")
++
++    total_content_width = sum(col_widths)
++    total_required = total_content_width + overhead
++
++    if max_width is not None and total_required > max_width:
++        available_content = max_width - overhead
++        if available_content < num_cols:
++            available_content = num_cols
++        # Proportionally shrink column widths
++        total_current = sum(col_widths)
++        if total_current == 0:
++            col_widths = [available_content // num_cols] * num_cols
++        else:
++            shrunk = [max(1, int(w * available_content / total_current)) for w in col_widths]
++            # Adjust rounding differences
++            diff = available_content - sum(shrunk)
++            idx = 0
++            while diff != 0 and num_cols > 0:
++                if diff > 0:
++                    shrunk[idx % num_cols] += 1
++                    diff -= 1
++                else:
++                    if shrunk[idx % num_cols] > 1:
++                        shrunk[idx % num_cols] -= 1
++                        diff += 1
++                    else:
++                        diff -= 0 # prevent infinite loop if all 1
++                idx += 1
++            col_widths = shrunk
++
++    # Truncate content according to col_widths
++    def truncate_cell(val: str, width: int) -> str:
++        if term_len(val) <= width:
++            return val + " " * (width - term_len(val))
++        if width <= 3:
++            return val[:width]
++        # Truncate with ellipsis
++        res = ""
++        current_len = 0
++        for char in val:
++            if current_len + term_len(char) + 3 > width:
++                break
++            res += char
++            current_len += term_len(char)
++        return res + "..."
++
++    # Build table lines
++    lines: list[str] = []
++
++    if border_style == "ascii":
++        top_bottom = "+" + "+".join("-" * (w + 2) for w in col_widths) + "+"
++        sep = "+" + "+".join("=" * (w + 2) for w in col_widths) + "+"
++
++        lines.append(top_bottom)
++        h_cells = [f" {truncate_cell(h, col_widths[i])} " for i, h in enumerate(headers_str)]
++        lines.append("|" + "|".join(h_cells) + "|")
++        lines.append(sep)
++
++        for row in normalized_rows:
++            r_cells = [f" {truncate_cell(cell, col_widths[i])} " for i, cell in enumerate(row)]
++            lines.append("|" + "|".join(r_cells) + "|")
++
++        lines.append(top_bottom)
++
++    elif border_style == "unicode":
++        top = "┌" + "┬".join("─" * (w + 2) for w in col_widths) + "┐"
++        mid = "╞" + "╪".join("═" * (w + 2) for w in col_widths) + "╡"
++        bottom = "└" + "┴".join("─" * (w + 2) for w in col_widths) + "┘"
++
++        lines.append(top)
++        h_cells = [f" {truncate_cell(h, col_widths[i])} " for i, h in enumerate(headers_str)]
++        lines.append("│" + "│".join(h_cells) + "│")
++        lines.append(mid)
++
++        for row in normalized_rows:
++            r_cells = [f" {truncate_cell(cell, col_widths[i])} " for i, cell in enumerate(row)]
++            lines.append("│" + "│".join(r_cells) + "│")
++
++        lines.append(bottom)
++
++    else:  # simple
++        h_cells = [truncate_cell(h, col_widths[i]) for i, h in enumerate(headers_str)]
++        lines.append("  ".join(h_cells))
++        sep_cells = ["-" * col_widths[i] for i in range(num_cols)]
++        lines.append("  ".join(sep_cells))
++
++        for row in normalized_rows:
++            r_cells = [truncate_cell(cell, col_widths[i]) for i, cell in enumerate(row)]
++            lines.append("  ".join(r_cells))
++
++    return "\n".join(lines)

@@ -1,0 +1,169 @@
+{
+  "validation_mode": "NOP",
+  "baseline_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+  "results": [
+    {
+      "task_id": "click-aggregate-error",
+      "status": "failed",
+      "exit_code": 1,
+      "passed": 2434,
+      "failed": 7,
+      "skipped": 25,
+      "duration_seconds": 22.75,
+      "failing_tests": [
+        "tests.task_factory_generated.test_aggregate_error::test_aggregate_error_inheritance_and_export",
+        "tests.task_factory_generated.test_aggregate_error::test_aggregate_error_default_initialization",
+        "tests.task_factory_generated.test_aggregate_error::test_aggregate_error_with_valid_child_exceptions",
+        "tests.task_factory_generated.test_aggregate_error::test_aggregate_error_format_message_empty",
+        "tests.task_factory_generated.test_aggregate_error::test_aggregate_error_format_message_with_children",
+        "tests.task_factory_generated.test_aggregate_error::test_aggregate_error_type_validation_error",
+        "tests.task_factory_generated.test_aggregate_error::test_aggregate_error_exit_code_and_show"
+      ],
+      "log_path": "C:\\Users\\Hitanshi Shah\\Desktop\\code-factory\\output\\fresh-five-task\\nop-recheck\\click-aggregate-error\\run_22a0a7c689\\runner.log",
+      "failure_details": {
+        "feature_test_failures": [
+          "tests.task_factory_generated.test_aggregate_error::test_aggregate_error_inheritance_and_export",
+          "tests.task_factory_generated.test_aggregate_error::test_aggregate_error_default_initialization",
+          "tests.task_factory_generated.test_aggregate_error::test_aggregate_error_with_valid_child_exceptions",
+          "tests.task_factory_generated.test_aggregate_error::test_aggregate_error_format_message_empty",
+          "tests.task_factory_generated.test_aggregate_error::test_aggregate_error_format_message_with_children",
+          "tests.task_factory_generated.test_aggregate_error::test_aggregate_error_type_validation_error",
+          "tests.task_factory_generated.test_aggregate_error::test_aggregate_error_exit_code_and_show"
+        ],
+        "regression_test_failures": [],
+        "failure_excerpt": "__________________ test_aggregate_error_format_message_empty ___________________\n\n    def test_aggregate_error_format_message_empty():\n        \"\"\"COVERS: AC4\"\"\"\n>       exc = click.exceptions.AggregateError(errors=[], message=\"No errors here\")\n              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE       AttributeError: module 'click.exceptions' has no attribute 'AggregateError'\n\ntests/task_factory_generated/test_aggregate_error.py:29: AttributeError\n______________ test_aggregate_error_format_message_with_children _______________\n\n    def test_aggregate_error_format_message_with_children():\n        \"\"\"COVERS: AC5\"\"\"\n        err1 = click.exceptions.BadParameter(\"Missing parameter\", param_hint=\"--foo\")\n        err2 = click.exceptions.BadParameter(\"Must be an integer\", param_hint=\"--bar\")\n>       exc = click.exceptions.AggregateError(errors=[err1, err2])\n              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE       AttributeError: module 'click.exceptions' has no attribute 'AggregateError'\n\ntests/task_factory_generated/test_aggregate_error.py:36: AttributeError\n__________________ test_aggregate_error_type_validation_error __________________\n\n    def test_aggregate_error_type_validation_error():\n        \"\"\"COVERS: AC6\"\"\"\n        try:\n>           click.exceptions.AggregateError(errors=[\"not a ClickException\"])\n            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE           AttributeError: module 'click.exceptions' has no attribute 'AggregateError'\n\ntests/task_factory_generated/test_aggregate_error.py:48: AttributeError\n___________________ test_aggregate_error_exit_code_and_show ____________________\n\n    def test_aggregate_error_exit_code_and_show():\n        \"\"\"COVERS: AC7\"\"\"\n        err1 = click.exceptions.BadParameter(\"Invalid foo\", param_hint=\"--foo\")\n>       exc = click.exceptions.AggregateError(errors=[err1])\n              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE       AttributeError: module 'click.exceptions' has no attribute 'AggregateError'\n\ntests/task_factory_generated/test_aggregate_error.py:57: AttributeError\n=========================== short test summary info ============================\nFAILED tests/task_factory_generated/test_aggregate_error.py::test_aggregate_error_inheritance_and_export\nFAILED tests/task_factory_generated/test_aggregate_error.py::test_aggregate_error_default_initialization\nFAILED tests/task_factory_generated/test_aggregate_error.py::test_aggregate_error_with_valid_child_exceptions\nFAILED tests/task_factory_generated/test_aggregate_error.py::test_aggregate_error_format_message_empty\nFAILED tests/task_factory_generated/test_aggregate_error.py::test_aggregate_error_format_message_with_children\nFAILED tests/task_factory_generated/test_aggregate_error.py::test_aggregate_error_type_validation_error\nFAILED tests/task_factory_generated/test_aggregate_error.py::test_aggregate_error_exit_code_and_show\n7 failed, 2434 passed, 24 skipped, 31000 deselected, 1 xfailed in 9.61s\n",
+        "junit_path": "C:\\Users\\Hitanshi Shah\\Desktop\\code-factory\\output\\fresh-five-task\\nop-recheck\\click-aggregate-error\\run_22a0a7c689\\results\\junit.xml"
+      }
+    },
+    {
+      "task_id": "click-expand-envvars",
+      "status": "failed",
+      "exit_code": 1,
+      "passed": 2434,
+      "failed": 7,
+      "skipped": 25,
+      "duration_seconds": 12.439,
+      "failing_tests": [
+        "tests.task_factory_generated.test_expand_envvars::test_expand_envvars_exports",
+        "tests.task_factory_generated.test_expand_envvars::test_expand_envvars_basic",
+        "tests.task_factory_generated.test_expand_envvars::test_expand_envvars_default_fallback",
+        "tests.task_factory_generated.test_expand_envvars::test_expand_envvars_non_empty_ignores_default",
+        "tests.task_factory_generated.test_expand_envvars::test_expand_envvars_escaped_dollar",
+        "tests.task_factory_generated.test_expand_envvars::test_allow_defaults_false",
+        "tests.task_factory_generated.test_expand_envvars::test_expand_envvars_type_error"
+      ],
+      "log_path": "C:\\Users\\Hitanshi Shah\\Desktop\\code-factory\\output\\fresh-five-task\\nop-recheck\\click-expand-envvars\\run_178f882ebd\\runner.log",
+      "failure_details": {
+        "feature_test_failures": [
+          "tests.task_factory_generated.test_expand_envvars::test_expand_envvars_exports",
+          "tests.task_factory_generated.test_expand_envvars::test_expand_envvars_basic",
+          "tests.task_factory_generated.test_expand_envvars::test_expand_envvars_default_fallback",
+          "tests.task_factory_generated.test_expand_envvars::test_expand_envvars_non_empty_ignores_default",
+          "tests.task_factory_generated.test_expand_envvars::test_expand_envvars_escaped_dollar",
+          "tests.task_factory_generated.test_expand_envvars::test_allow_defaults_false",
+          "tests.task_factory_generated.test_expand_envvars::test_expand_envvars_type_error"
+        ],
+        "regression_test_failures": [],
+        "failure_excerpt": "                stacklevel=2,\n            )\n            return _OptionParser\n    \n        if name == \"__version__\":\n            import importlib.metadata\n    \n            warnings.warn(\n                \"The '__version__' attribute is deprecated and will be removed in\"\n                \" Click 9.1. Use feature detection or\"\n                \" 'importlib.metadata.version(\\\"click\\\")' instead.\",\n                DeprecationWarning,\n                stacklevel=2,\n            )\n            return importlib.metadata.version(\"click\")\n    \n        if name == \"get_binary_stream\":\n            from .utils import _get_binary_stream\n    \n            warnings.warn(\n                \"'get_binary_stream' is deprecated and will be removed in Click 9.0.\",\n                DeprecationWarning,\n                stacklevel=2,\n            )\n            return _get_binary_stream\n    \n        if name == \"get_text_stream\":\n            from .utils import _get_text_stream\n    \n            warnings.warn(\n                \"'get_text_stream' is deprecated and will be removed in Click 9.0.\",\n                DeprecationWarning,\n                stacklevel=2,\n            )\n            return _get_text_stream\n    \n>       raise AttributeError(name)\nE       AttributeError: expand_envvars\n\nsrc/click/__init__.py:144: AttributeError\n=========================== short test summary info ============================\nFAILED tests/task_factory_generated/test_expand_envvars.py::test_expand_envvars_exports\nFAILED tests/task_factory_generated/test_expand_envvars.py::test_expand_envvars_basic\nFAILED tests/task_factory_generated/test_expand_envvars.py::test_expand_envvars_default_fallback\nFAILED tests/task_factory_generated/test_expand_envvars.py::test_expand_envvars_non_empty_ignores_default\nFAILED tests/task_factory_generated/test_expand_envvars.py::test_expand_envvars_escaped_dollar\nFAILED tests/task_factory_generated/test_expand_envvars.py::test_allow_defaults_false\nFAILED tests/task_factory_generated/test_expand_envvars.py::test_expand_envvars_type_error\n7 failed, 2434 passed, 24 skipped, 31000 deselected, 1 xfailed in 9.23s\n",
+        "junit_path": "C:\\Users\\Hitanshi Shah\\Desktop\\code-factory\\output\\fresh-five-task\\nop-recheck\\click-expand-envvars\\run_178f882ebd\\results\\junit.xml"
+      }
+    },
+    {
+      "task_id": "click-format-table",
+      "status": "failed",
+      "exit_code": 1,
+      "passed": 2434,
+      "failed": 6,
+      "skipped": 25,
+      "duration_seconds": 12.094,
+      "failing_tests": [
+        "tests.task_factory_generated.test_format_table::test_format_table_ascii",
+        "tests.task_factory_generated.test_format_table::test_format_table_unicode_and_simple",
+        "tests.task_factory_generated.test_format_table::test_format_table_max_width_truncation",
+        "tests.task_factory_generated.test_format_table::test_format_table_edge_cases_and_conversions",
+        "tests.task_factory_generated.test_format_table::test_format_table_exceptions",
+        "tests.task_factory_generated.test_format_table::test_format_table_exports"
+      ],
+      "log_path": "C:\\Users\\Hitanshi Shah\\Desktop\\code-factory\\output\\fresh-five-task\\nop-recheck\\click-format-table\\run_681f6a6954\\runner.log",
+      "failure_details": {
+        "feature_test_failures": [
+          "tests.task_factory_generated.test_format_table::test_format_table_ascii",
+          "tests.task_factory_generated.test_format_table::test_format_table_unicode_and_simple",
+          "tests.task_factory_generated.test_format_table::test_format_table_max_width_truncation",
+          "tests.task_factory_generated.test_format_table::test_format_table_edge_cases_and_conversions",
+          "tests.task_factory_generated.test_format_table::test_format_table_exceptions",
+          "tests.task_factory_generated.test_format_table::test_format_table_exports"
+        ],
+        "regression_test_failures": [],
+        "failure_excerpt": "                \" 'importlib.metadata.version(\\\"click\\\")' instead.\",\n                DeprecationWarning,\n                stacklevel=2,\n            )\n            return importlib.metadata.version(\"click\")\n    \n        if name == \"get_binary_stream\":\n            from .utils import _get_binary_stream\n    \n            warnings.warn(\n                \"'get_binary_stream' is deprecated and will be removed in Click 9.0.\",\n                DeprecationWarning,\n                stacklevel=2,\n            )\n            return _get_binary_stream\n    \n        if name == \"get_text_stream\":\n            from .utils import _get_text_stream\n    \n            warnings.warn(\n                \"'get_text_stream' is deprecated and will be removed in Click 9.0.\",\n                DeprecationWarning,\n                stacklevel=2,\n            )\n            return _get_text_stream\n    \n>       raise AttributeError(name)\nE       AttributeError: format_table\n\nsrc/click/__init__.py:144: AttributeError\n__________________________ test_format_table_exports ___________________________\n\n    def test_format_table_exports():\n        \"\"\"COVERS: AC6\"\"\"\n        import click\n        import click.formatting\n>       assert hasattr(click, \"format_table\")\nE       AssertionError: assert False\nE        +  where False = hasattr(<module 'click' from '/opt/click/src/click/__init__.py'>, 'format_table')\n\ntests/task_factory_generated/test_format_table.py:70: AssertionError\n=========================== short test summary info ============================\nFAILED tests/task_factory_generated/test_format_table.py::test_format_table_ascii\nFAILED tests/task_factory_generated/test_format_table.py::test_format_table_unicode_and_simple\nFAILED tests/task_factory_generated/test_format_table.py::test_format_table_max_width_truncation\nFAILED tests/task_factory_generated/test_format_table.py::test_format_table_edge_cases_and_conversions\nFAILED tests/task_factory_generated/test_format_table.py::test_format_table_exceptions\nFAILED tests/task_factory_generated/test_format_table.py::test_format_table_exports\n6 failed, 2434 passed, 24 skipped, 31000 deselected, 1 xfailed in 9.12s\n",
+        "junit_path": "C:\\Users\\Hitanshi Shah\\Desktop\\code-factory\\output\\fresh-five-task\\nop-recheck\\click-format-table\\run_681f6a6954\\results\\junit.xml"
+      }
+    },
+    {
+      "task_id": "click-ip-address",
+      "status": "failed",
+      "exit_code": 1,
+      "passed": 2434,
+      "failed": 7,
+      "skipped": 25,
+      "duration_seconds": 12.369,
+      "failing_tests": [
+        "tests.task_factory_generated.test_ip_address::test_ipaddress_ipv4_conversion",
+        "tests.task_factory_generated.test_ip_address::test_ipaddress_ipv6_conversion",
+        "tests.task_factory_generated.test_ip_address::test_ipaddress_invalid_string_raises_bad_parameter",
+        "tests.task_factory_generated.test_ip_address::test_ipaddress_disallowed_version_raises_bad_parameter",
+        "tests.task_factory_generated.test_ip_address::test_ipaddress_preconstructed_objects",
+        "tests.task_factory_generated.test_ip_address::test_ipaddress_both_disabled_raises_value_error",
+        "tests.task_factory_generated.test_ip_address::test_ipaddress_exports_and_cli_integration"
+      ],
+      "log_path": "C:\\Users\\Hitanshi Shah\\Desktop\\code-factory\\output\\fresh-five-task\\nop-recheck\\click-ip-address\\run_b59e519da5\\runner.log",
+      "failure_details": {
+        "feature_test_failures": [
+          "tests.task_factory_generated.test_ip_address::test_ipaddress_ipv4_conversion",
+          "tests.task_factory_generated.test_ip_address::test_ipaddress_ipv6_conversion",
+          "tests.task_factory_generated.test_ip_address::test_ipaddress_invalid_string_raises_bad_parameter",
+          "tests.task_factory_generated.test_ip_address::test_ipaddress_disallowed_version_raises_bad_parameter",
+          "tests.task_factory_generated.test_ip_address::test_ipaddress_preconstructed_objects",
+          "tests.task_factory_generated.test_ip_address::test_ipaddress_both_disabled_raises_value_error",
+          "tests.task_factory_generated.test_ip_address::test_ipaddress_exports_and_cli_integration"
+        ],
+        "regression_test_failures": [],
+        "failure_excerpt": "                \" Click 9.1. Use feature detection or\"\n                \" 'importlib.metadata.version(\\\"click\\\")' instead.\",\n                DeprecationWarning,\n                stacklevel=2,\n            )\n            return importlib.metadata.version(\"click\")\n    \n        if name == \"get_binary_stream\":\n            from .utils import _get_binary_stream\n    \n            warnings.warn(\n                \"'get_binary_stream' is deprecated and will be removed in Click 9.0.\",\n                DeprecationWarning,\n                stacklevel=2,\n            )\n            return _get_binary_stream\n    \n        if name == \"get_text_stream\":\n            from .utils import _get_text_stream\n    \n            warnings.warn(\n                \"'get_text_stream' is deprecated and will be removed in Click 9.0.\",\n                DeprecationWarning,\n                stacklevel=2,\n            )\n            return _get_text_stream\n    \n>       raise AttributeError(name)\nE       AttributeError: IPAddress\n\nsrc/click/__init__.py:144: AttributeError\n__________________ test_ipaddress_exports_and_cli_integration __________________\n\n    def test_ipaddress_exports_and_cli_integration():\n        \"\"\"COVERS: AC7\"\"\"\n>       assert hasattr(click, 'IPAddress')\nE       AssertionError: assert False\nE        +  where False = hasattr(click, 'IPAddress')\n\ntests/task_factory_generated/test_ip_address.py:67: AssertionError\n=========================== short test summary info ============================\nFAILED tests/task_factory_generated/test_ip_address.py::test_ipaddress_ipv4_conversion\nFAILED tests/task_factory_generated/test_ip_address.py::test_ipaddress_ipv6_conversion\nFAILED tests/task_factory_generated/test_ip_address.py::test_ipaddress_invalid_string_raises_bad_parameter\nFAILED tests/task_factory_generated/test_ip_address.py::test_ipaddress_disallowed_version_raises_bad_parameter\nFAILED tests/task_factory_generated/test_ip_address.py::test_ipaddress_preconstructed_objects\nFAILED tests/task_factory_generated/test_ip_address.py::test_ipaddress_both_disabled_raises_value_error\nFAILED tests/task_factory_generated/test_ip_address.py::test_ipaddress_exports_and_cli_integration\n7 failed, 2434 passed, 24 skipped, 31000 deselected, 1 xfailed in 9.35s\n",
+        "junit_path": "C:\\Users\\Hitanshi Shah\\Desktop\\code-factory\\output\\fresh-five-task\\nop-recheck\\click-ip-address\\run_b59e519da5\\results\\junit.xml"
+      }
+    },
+    {
+      "task_id": "click-key-value",
+      "status": "failed",
+      "exit_code": 1,
+      "passed": 2434,
+      "failed": 7,
+      "skipped": 25,
+      "duration_seconds": 12.094,
+      "failing_tests": [
+        "tests.task_factory_generated.test_key_value::test_key_value_existence_and_name",
+        "tests.task_factory_generated.test_key_value::test_key_value_default_delimiter",
+        "tests.task_factory_generated.test_key_value::test_key_value_custom_delimiter_and_validation",
+        "tests.task_factory_generated.test_key_value::test_key_value_with_value_type",
+        "tests.task_factory_generated.test_key_value::test_key_value_missing_delimiter_error",
+        "tests.task_factory_generated.test_key_value::test_key_value_tuple_input",
+        "tests.task_factory_generated.test_key_value::test_key_value_cli_integration"
+      ],
+      "log_path": "C:\\Users\\Hitanshi Shah\\Desktop\\code-factory\\output\\fresh-five-task\\nop-recheck\\click-key-value\\run_724e3705a1\\runner.log",
+      "failure_details": {
+        "feature_test_failures": [
+          "tests.task_factory_generated.test_key_value::test_key_value_existence_and_name",
+          "tests.task_factory_generated.test_key_value::test_key_value_default_delimiter",
+          "tests.task_factory_generated.test_key_value::test_key_value_custom_delimiter_and_validation",
+          "tests.task_factory_generated.test_key_value::test_key_value_with_value_type",
+          "tests.task_factory_generated.test_key_value::test_key_value_missing_delimiter_error",
+          "tests.task_factory_generated.test_key_value::test_key_value_tuple_input",
+          "tests.task_factory_generated.test_key_value::test_key_value_cli_integration"
+        ],
+        "regression_test_failures": [],
+        "failure_excerpt": "                stacklevel=2,\n            )\n            return _OptionParser\n    \n        if name == \"__version__\":\n            import importlib.metadata\n    \n            warnings.warn(\n                \"The '__version__' attribute is deprecated and will be removed in\"\n                \" Click 9.1. Use feature detection or\"\n                \" 'importlib.metadata.version(\\\"click\\\")' instead.\",\n                DeprecationWarning,\n                stacklevel=2,\n            )\n            return importlib.metadata.version(\"click\")\n    \n        if name == \"get_binary_stream\":\n            from .utils import _get_binary_stream\n    \n            warnings.warn(\n                \"'get_binary_stream' is deprecated and will be removed in Click 9.0.\",\n                DeprecationWarning,\n                stacklevel=2,\n            )\n            return _get_binary_stream\n    \n        if name == \"get_text_stream\":\n            from .utils import _get_text_stream\n    \n            warnings.warn(\n                \"'get_text_stream' is deprecated and will be removed in Click 9.0.\",\n                DeprecationWarning,\n                stacklevel=2,\n            )\n            return _get_text_stream\n    \n>       raise AttributeError(name)\nE       AttributeError: KeyValue\n\nsrc/click/__init__.py:144: AttributeError\n=========================== short test summary info ============================\nFAILED tests/task_factory_generated/test_key_value.py::test_key_value_existence_and_name\nFAILED tests/task_factory_generated/test_key_value.py::test_key_value_default_delimiter\nFAILED tests/task_factory_generated/test_key_value.py::test_key_value_custom_delimiter_and_validation\nFAILED tests/task_factory_generated/test_key_value.py::test_key_value_with_value_type\nFAILED tests/task_factory_generated/test_key_value.py::test_key_value_missing_delimiter_error\nFAILED tests/task_factory_generated/test_key_value.py::test_key_value_tuple_input\nFAILED tests/task_factory_generated/test_key_value.py::test_key_value_cli_integration\n7 failed, 2434 passed, 24 skipped, 31000 deselected, 1 xfailed in 9.12s\n",
+        "junit_path": "C:\\Users\\Hitanshi Shah\\Desktop\\code-factory\\output\\fresh-five-task\\nop-recheck\\click-key-value\\run_724e3705a1\\results\\junit.xml"
+      }
+    }
+  ]
+}

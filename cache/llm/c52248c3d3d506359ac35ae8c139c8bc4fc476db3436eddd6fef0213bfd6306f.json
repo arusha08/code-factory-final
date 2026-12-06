@@ -1,0 +1,22 @@
+{
+  "stage": "solution",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "input_tokens": 4588,
+  "output_tokens": 919,
+  "data": {
+    "hunks": [
+      {
+        "file_path": "src/click/utils.py",
+        "search_block": "def _expand_args(\n    args: cabc.Iterable[str],\n    *,\n    user: bool = True,\n    env: bool = True,\n    glob_recursive: bool = True,\n) -> list[str]:",
+        "replace_block": "def expand_envvars(\n    value: str,\n    env: cabc.Mapping[str, str] | None = None,\n    allow_defaults: bool = True,\n) -> str:\n    \"\"\"Expand environment variables in a string.\n\n    Supports ``$VAR``, ``${VAR}``, and default fallback syntax\n    ``${VAR:-default}`` or ``${VAR:default}`` when ``allow_defaults`` is True.\n    Escaped dollar signs ``$$`` are converted to a literal ``$``.\n\n    :param value: Input string containing variable placeholders.\n    :param env: Optional mapping of environment variables.\n    :param allow_defaults: Whether to parse default fallback syntax.\n\n    .. versionadded:: 8.5.1\n    \"\"\"\n    if not isinstance(value, str):\n        raise TypeError(f\"Expected string, got {type(value).__name__}\")\n\n    if env is None:\n        env = os.environ\n\n    # Pattern matches escaped dollar signs, simple variables, and braced variables\n    pattern = re.compile(r\"(\\$\\$)|\\$([a-zA-Z_][a-zA-Z0-9_]*)|\\$\\{([^}]+)\\}\")\n\n    def _repl(match: re.Match[str]) -> str:\n        if match.group(1):\n            return \"$\"\n        if match.group(2):\n            var_name = match.group(2)\n            return env.get(var_name, \"\")\n        if match.group(3):\n            content = match.group(3)\n            if allow_defaults:\n                if \":-\" in content:\n                    var_name, _, default = content.partition(\":-\")\n                elif \":\" in content:\n                    var_name, _, default = content.partition(\":\")\n                else:\n                    var_name, default = content, None\n                \n                val = env.get(var_name, \"\")\n                if not val and default is not None:\n                    return default\n                return val\n            else:\n                return env.get(content, \"\")\n        return match.group(0)\n\n    return pattern.sub(_repl, value)\n\n\ndef _expand_args(\n    args: cabc.Iterable[str],\n    *,\n    user: bool = True,\n    env: bool = True,\n    glob_recursive: bool = True,\n) -> list[str]:"
+      },
+      {
+        "file_path": "src/click/__init__.py",
+        "search_block": "from .utils import echo as echo\nfrom .utils import format_filename as format_filename\nfrom .utils import get_app_dir as get_app_dir\nfrom .utils import open_file as open_file",
+        "replace_block": "from .utils import echo as echo\nfrom .utils import expand_envvars as expand_envvars\nfrom .utils import format_filename as format_filename\nfrom .utils import get_app_dir as get_app_dir\nfrom .utils import open_file as open_file"
+      }
+    ],
+    "implementation_notes": "Implemented expand_envvars in src/click/utils.py with proper type validation, mapping lookup, default fallback handling, and escaped $$ support. Exported it in click.utils and lazily/directly in click.__init__ following click 8.5.1 standards."
+  }
+}

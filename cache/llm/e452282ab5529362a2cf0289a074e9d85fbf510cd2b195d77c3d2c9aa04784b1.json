@@ -1,0 +1,32 @@
+{
+  "stage": "solution",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "input_tokens": 9404,
+  "output_tokens": 995,
+  "data": {
+    "hunks": [
+      {
+        "file_path": "src/click/types.py",
+        "search_block": "from datetime import datetime\nfrom gettext import gettext as _\nfrom gettext import ngettext",
+        "replace_block": "import ipaddress\nfrom datetime import datetime\nfrom gettext import gettext as _\nfrom gettext import ngettext"
+      },
+      {
+        "file_path": "src/click/types.py",
+        "search_block": "UUID: t.Final[UUIDParameterType] = UUIDParameterType()",
+        "replace_block": "UUID: t.Final[UUIDParameterType] = UUIDParameterType()\n\n#: An IP address parameter.\nIP_ADDRESS: t.Final[IPAddressType] = IPAddressType()"
+      },
+      {
+        "file_path": "src/click/types.py",
+        "search_block": "class UUIDParameterType(ParamType[uuid.UUID, str | uuid.UUID]):",
+        "replace_block": "class IPAddressType(ParamType[ipaddress.IPv4Address | ipaddress.IPv6Address, str | bytes | ipaddress.IPv4Address | ipaddress.IPv6Address]):\n    \"\"\"An IP address parameter, supporting IPv4 and IPv6 addresses.\"\"\"\n\n    def __init__(self, v4_only: bool = False, v6_only: bool = False) -> None:\n        if v4_only and v6_only:\n            raise ValueError(\"v4_only and v6_only cannot both be True.\")\n        self.v4_only = v4_only\n        self.v6_only = v6_only\n\n    @property\n    \"\"\"The descriptive name of this type.\"\"\"\n    def name(self) -> str:\n        if self.v4_only:\n            return \"IPv4 address\"\n        if self.v6_only:\n            return \"IPv6 address\"\n        return \"IP address\"\n\n    def convert(\n        self,\n        value: t.Any,\n        param: t.Optional[Parameter],\n        ctx: t.Optional[Context],\n    ) -> ipaddress.IPv4Address | ipaddress.IPv6Address:\n        if isinstance(value, (ipaddress.IPv4Address, ipaddress.IPv6Address)):\n            if self.v4_only and isinstance(value, ipaddress.IPv6Address):\n                self.fail(f\"{value!r} is not a valid {self.name}.\", param, ctx)\n            if self.v6_only and isinstance(value, ipaddress.IPv4Address):\n                self.fail(f\"{value!r} is not a valid {self.name}.\", param, ctx)\n            return value\n\n        try:\n            res = ipaddress.ip_address(value)\n        except (ValueError, TypeError):\n            self.fail(f\"{value!r} is not a valid {self.name}.\", param, ctx)\n\n        if self.v4_only and isinstance(res, ipaddress.IPv6Address):\n            self.fail(f\"{value!r} is not a valid {self.name}.\", param, ctx)\n        if self.v6_only and isinstance(res, ipaddress.IPv4Address):\n            self.fail(f\"{value!r} is not a valid {self.name}.\", param, ctx)\n\n        return res\n\n\nclass UUIDParameterType(ParamType[uuid.UUID, str | uuid.UUID]):"
+      },
+      {
+        "file_path": "src/click/__init__.py",
+        "search_block": "from .types import UUID as UUID",
+        "replace_block": "from .types import IPAddressType as IPAddressType\nfrom .types import UUID as UUID"
+      }
+    ],
+    "implementation_notes": "Implemented IPAddressType parameter type in src/click/types.py using the standard library ipaddress module, handling v4_only and v6_only options, validation, and self.fail error reporting. Exported IPAddressType in src/click/types.py and lazily/directly in src/click/__init__.py adhering to all guidelines."
+  }
+}

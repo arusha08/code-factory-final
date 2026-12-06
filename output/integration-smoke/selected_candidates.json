@@ -1,0 +1,698 @@
+{
+  "schema_version": "1.0",
+  "repository": {
+    "name": "click",
+    "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+    "tag": "8.5.1"
+  },
+  "total_evaluated": 12,
+  "total_passing": 9,
+  "selected_count": 5,
+  "selected_candidates": [
+    {
+      "candidate_id": "CAND_002",
+      "title": "EmailParamType for RFC-compliant Email Validation",
+      "category": "param_type",
+      "difficulty": "medium",
+      "problem_statement": "CLI tools often take email addresses as options or arguments. Without a built-in parameter type, validation logic is duplicated across many scripts.",
+      "proposed_api_summary": "Export `Email` in `click` and `click.types`, validating email format according to standard basic structure rules and raising `BadParameter` on failure.",
+      "new_symbols": [
+        {
+          "name": "Email",
+          "kind": "class",
+          "module": "click.types",
+          "signature": "Email(allow_display_name: 'bool' = False) -> None",
+          "summary": "Parameter type that validates and normalizes email address strings."
+        }
+      ],
+      "target_files": [
+        "src/click/types.py",
+        "src/click/__init__.py"
+      ],
+      "acceptance_criteria": [
+        "AC1: `Email()` successfully parses standard emails like 'user@example.com'.",
+        "AC2: Inputs lacking '@' or domain components raise `BadParameter`.",
+        "AC3: With `allow_display_name=True`, inputs like 'Name <user@example.com>' are successfully parsed."
+      ],
+      "novelty_rationale": "Click does not provide an email parameter type in its existing type library.",
+      "evaluation": {
+        "score": 90,
+        "novelty_status": "novel_with_warnings",
+        "checked_against_live_exports": 87,
+        "checked_against_ast_symbols": 233,
+        "changelog_recent_identifiers_checked": 29,
+        "passed": true,
+        "reasons": [
+          "Additive low-churn category (param_type)"
+        ],
+        "warnings": [
+          "References high-churn APIs: ['Option', 'Parameter']"
+        ]
+      }
+    },
+    {
+      "candidate_id": "CAND_004",
+      "title": "format_table Formatting Helper",
+      "category": "formatting_ui",
+      "difficulty": "hard",
+      "problem_statement": "CLI tools frequently need to output tabular data nicely aligned. Currently, Click provides HelpFormatter for help pages, but no general-purpose utility for formatting custom tabular data with columns and headers.",
+      "proposed_api_summary": "Export `format_table` in `click` and `click.formatting`, taking headers and rows and returning a neatly aligned string representation.",
+      "new_symbols": [
+        {
+          "name": "format_table",
+          "kind": "function",
+          "module": "click.formatting",
+          "signature": "format_table(headers: 'cabc.Sequence[str]', rows: 'cabc.Iterable[cabc.Sequence[str]]', col_spacing: 'int' = 2) -> str",
+          "summary": "Format a sequence of headers and rows into an aligned text table."
+        }
+      ],
+      "target_files": [
+        "src/click/formatting.py",
+        "src/click/__init__.py"
+      ],
+      "acceptance_criteria": [
+        "AC1: `format_table` computes column widths dynamically based on content length.",
+        "AC2: Rows with missing or extra columns are handled gracefully without exceptions.",
+        "AC3: Output contains correctly spaced header and data rows."
+      ],
+      "novelty_rationale": "Click has no table formatting helper function in `click.formatting` or `click.utils`.",
+      "evaluation": {
+        "score": 110,
+        "novelty_status": "novel",
+        "checked_against_live_exports": 87,
+        "checked_against_ast_symbols": 233,
+        "changelog_recent_identifiers_checked": 29,
+        "passed": true,
+        "reasons": [
+          "Additive low-churn category (formatting_ui)"
+        ],
+        "warnings": []
+      }
+    },
+    {
+      "candidate_id": "CAND_006",
+      "title": "format_dl Key-Value Definition List Formatter",
+      "category": "formatting_ui",
+      "difficulty": "medium",
+      "problem_statement": "CLI commands often need to print formatted definition lists (key-value pairs) outside of command help pages. Currently, HelpFormatter has internal methods for this, but no public standalone utility function.",
+      "proposed_api_summary": "Export `format_dl` in `click` and `click.formatting`, formatting a sequence of (key, value) pairs with configurable indentation and column width.",
+      "new_symbols": [
+        {
+          "name": "format_dl",
+          "kind": "function",
+          "module": "click.formatting",
+          "signature": "format_dl(rows: 'cabc.Iterable[tuple[str, str]]', col_max: 'int' = 30, col_spacing: 'int' = 2, width: 'int | None' = None) -> str",
+          "summary": "Format a collection of key-value pairs into an aligned definition list string."
+        }
+      ],
+      "target_files": [
+        "src/click/formatting.py",
+        "src/click/__init__.py"
+      ],
+      "acceptance_criteria": [
+        "AC1: Formats tuples of key-value pairs with alignment matching HelpFormatter standards.",
+        "AC2: Handles long descriptions by wrapping text cleanly according to specified width.",
+        "AC3: Respects `col_max` and `col_spacing` constraints."
+      ],
+      "novelty_rationale": "HelpFormatter encapsulates definition list formatting internally, but no standalone public function exists.",
+      "evaluation": {
+        "score": 100,
+        "novelty_status": "novel_with_warnings",
+        "checked_against_live_exports": 87,
+        "checked_against_ast_symbols": 233,
+        "changelog_recent_identifiers_checked": 29,
+        "passed": true,
+        "reasons": [
+          "Additive low-churn category (formatting_ui)"
+        ],
+        "warnings": [
+          "References high-churn APIs: ['Command']"
+        ]
+      }
+    },
+    {
+      "candidate_id": "CAND_008",
+      "title": "find_file_upwards Utility for Config Discovery",
+      "category": "utility",
+      "difficulty": "medium",
+      "problem_statement": "CLI tools often need to search for configuration files (like pyproject.toml or .git) in the current directory or walk up parent directories until found.",
+      "proposed_api_summary": "Export `find_file_upwards` in `click` and `click.utils`, searching parent directories for a matching filename or pattern.",
+      "new_symbols": [
+        {
+          "name": "find_file_upwards",
+          "kind": "function",
+          "module": "click.utils",
+          "signature": "find_file_upwards(filename: 'str', start: 'str | os.PathLike[str] | None' = None) -> str | None",
+          "summary": "Search for a file by walking upwards from the start directory to the root."
+        }
+      ],
+      "target_files": [
+        "src/click/utils.py",
+        "src/click/__init__.py"
+      ],
+      "acceptance_criteria": [
+        "AC1: Returns the absolute path of the file if found in the starting directory.",
+        "AC2: Walks up parent directories recursively until found or root is reached.",
+        "AC3: Returns `None` if the file cannot be located anywhere in the hierarchy."
+      ],
+      "novelty_rationale": "Click has `get_app_dir` for application directories, but no hierarchical file discovery helper.",
+      "evaluation": {
+        "score": 110,
+        "novelty_status": "novel",
+        "checked_against_live_exports": 87,
+        "checked_against_ast_symbols": 233,
+        "changelog_recent_identifiers_checked": 29,
+        "passed": true,
+        "reasons": [
+          "Additive low-churn category (utility)"
+        ],
+        "warnings": []
+      }
+    },
+    {
+      "candidate_id": "CAND_010",
+      "title": "ValidationErrorCollection Exception for Multiple Errors",
+      "category": "exception_handling",
+      "difficulty": "hard",
+      "problem_statement": "When validating complex configuration objects or multiple interdependent options, developers want to collect and report all validation failures at once rather than failing fast on the first error.",
+      "proposed_api_summary": "Export `ValidationErrorCollection` in `click` and `click.exceptions`, holding multiple errors and rendering them together in CLI output.",
+      "new_symbols": [
+        {
+          "name": "ValidationErrorCollection",
+          "kind": "class",
+          "module": "click.exceptions",
+          "signature": "ValidationErrorCollection(errors: 'cabc.Iterable[str]', ctx: 'Context | None' = None) -> None",
+          "summary": "Exception container that aggregates and displays multiple validation error messages."
+        }
+      ],
+      "target_files": [
+        "src/click/exceptions.py",
+        "src/click/__init__.py"
+      ],
+      "acceptance_criteria": [
+        "AC1: Accepts an iterable of error messages during initialization.",
+        "AC2: Formats output when printed to display all collected errors clearly.",
+        "AC3: Inherits from `ClickException` / `UsageError` to ensure proper exit code handling."
+      ],
+      "novelty_rationale": "Click exceptions represent single failure points (e.g. BadParameter, MissingParameter); none aggregates multiple errors.",
+      "evaluation": {
+        "score": 90,
+        "novelty_status": "novel_with_warnings",
+        "checked_against_live_exports": 87,
+        "checked_against_ast_symbols": 233,
+        "changelog_recent_identifiers_checked": 29,
+        "passed": true,
+        "reasons": [],
+        "warnings": [
+          "References high-churn APIs: ['Option']"
+        ]
+      }
+    }
+  ],
+  "all_evaluated": [
+    {
+      "candidate_id": "CAND_004",
+      "title": "format_table Formatting Helper",
+      "category": "formatting_ui",
+      "difficulty": "hard",
+      "problem_statement": "CLI tools frequently need to output tabular data nicely aligned. Currently, Click provides HelpFormatter for help pages, but no general-purpose utility for formatting custom tabular data with columns and headers.",
+      "proposed_api_summary": "Export `format_table` in `click` and `click.formatting`, taking headers and rows and returning a neatly aligned string representation.",
+      "new_symbols": [
+        {
+          "name": "format_table",
+          "kind": "function",
+          "module": "click.formatting",
+          "signature": "format_table(headers: 'cabc.Sequence[str]', rows: 'cabc.Iterable[cabc.Sequence[str]]', col_spacing: 'int' = 2) -> str",
+          "summary": "Format a sequence of headers and rows into an aligned text table."
+        }
+      ],
+      "target_files": [
+        "src/click/formatting.py",
+        "src/click/__init__.py"
+      ],
+      "acceptance_criteria": [
+        "AC1: `format_table` computes column widths dynamically based on content length.",
+        "AC2: Rows with missing or extra columns are handled gracefully without exceptions.",
+        "AC3: Output contains correctly spaced header and data rows."
+      ],
+      "novelty_rationale": "Click has no table formatting helper function in `click.formatting` or `click.utils`.",
+      "evaluation": {
+        "score": 110,
+        "novelty_status": "novel",
+        "checked_against_live_exports": 87,
+        "checked_against_ast_symbols": 233,
+        "changelog_recent_identifiers_checked": 29,
+        "passed": true,
+        "reasons": [
+          "Additive low-churn category (formatting_ui)"
+        ],
+        "warnings": []
+      }
+    },
+    {
+      "candidate_id": "CAND_008",
+      "title": "find_file_upwards Utility for Config Discovery",
+      "category": "utility",
+      "difficulty": "medium",
+      "problem_statement": "CLI tools often need to search for configuration files (like pyproject.toml or .git) in the current directory or walk up parent directories until found.",
+      "proposed_api_summary": "Export `find_file_upwards` in `click` and `click.utils`, searching parent directories for a matching filename or pattern.",
+      "new_symbols": [
+        {
+          "name": "find_file_upwards",
+          "kind": "function",
+          "module": "click.utils",
+          "signature": "find_file_upwards(filename: 'str', start: 'str | os.PathLike[str] | None' = None) -> str | None",
+          "summary": "Search for a file by walking upwards from the start directory to the root."
+        }
+      ],
+      "target_files": [
+        "src/click/utils.py",
+        "src/click/__init__.py"
+      ],
+      "acceptance_criteria": [
+        "AC1: Returns the absolute path of the file if found in the starting directory.",
+        "AC2: Walks up parent directories recursively until found or root is reached.",
+        "AC3: Returns `None` if the file cannot be located anywhere in the hierarchy."
+      ],
+      "novelty_rationale": "Click has `get_app_dir` for application directories, but no hierarchical file discovery helper.",
+      "evaluation": {
+        "score": 110,
+        "novelty_status": "novel",
+        "checked_against_live_exports": 87,
+        "checked_against_ast_symbols": 233,
+        "changelog_recent_identifiers_checked": 29,
+        "passed": true,
+        "reasons": [
+          "Additive low-churn category (utility)"
+        ],
+        "warnings": []
+      }
+    },
+    {
+      "candidate_id": "CAND_006",
+      "title": "format_dl Key-Value Definition List Formatter",
+      "category": "formatting_ui",
+      "difficulty": "medium",
+      "problem_statement": "CLI commands often need to print formatted definition lists (key-value pairs) outside of command help pages. Currently, HelpFormatter has internal methods for this, but no public standalone utility function.",
+      "proposed_api_summary": "Export `format_dl` in `click` and `click.formatting`, formatting a sequence of (key, value) pairs with configurable indentation and column width.",
+      "new_symbols": [
+        {
+          "name": "format_dl",
+          "kind": "function",
+          "module": "click.formatting",
+          "signature": "format_dl(rows: 'cabc.Iterable[tuple[str, str]]', col_max: 'int' = 30, col_spacing: 'int' = 2, width: 'int | None' = None) -> str",
+          "summary": "Format a collection of key-value pairs into an aligned definition list string."
+        }
+      ],
+      "target_files": [
+        "src/click/formatting.py",
+        "src/click/__init__.py"
+      ],
+      "acceptance_criteria": [
+        "AC1: Formats tuples of key-value pairs with alignment matching HelpFormatter standards.",
+        "AC2: Handles long descriptions by wrapping text cleanly according to specified width.",
+        "AC3: Respects `col_max` and `col_spacing` constraints."
+      ],
+      "novelty_rationale": "HelpFormatter encapsulates definition list formatting internally, but no standalone public function exists.",
+      "evaluation": {
+        "score": 100,
+        "novelty_status": "novel_with_warnings",
+        "checked_against_live_exports": 87,
+        "checked_against_ast_symbols": 233,
+        "changelog_recent_identifiers_checked": 29,
+        "passed": true,
+        "reasons": [
+          "Additive low-churn category (formatting_ui)"
+        ],
+        "warnings": [
+          "References high-churn APIs: ['Command']"
+        ]
+      }
+    },
+    {
+      "candidate_id": "CAND_002",
+      "title": "EmailParamType for RFC-compliant Email Validation",
+      "category": "param_type",
+      "difficulty": "medium",
+      "problem_statement": "CLI tools often take email addresses as options or arguments. Without a built-in parameter type, validation logic is duplicated across many scripts.",
+      "proposed_api_summary": "Export `Email` in `click` and `click.types`, validating email format according to standard basic structure rules and raising `BadParameter` on failure.",
+      "new_symbols": [
+        {
+          "name": "Email",
+          "kind": "class",
+          "module": "click.types",
+          "signature": "Email(allow_display_name: 'bool' = False) -> None",
+          "summary": "Parameter type that validates and normalizes email address strings."
+        }
+      ],
+      "target_files": [
+        "src/click/types.py",
+        "src/click/__init__.py"
+      ],
+      "acceptance_criteria": [
+        "AC1: `Email()` successfully parses standard emails like 'user@example.com'.",
+        "AC2: Inputs lacking '@' or domain components raise `BadParameter`.",
+        "AC3: With `allow_display_name=True`, inputs like 'Name <user@example.com>' are successfully parsed."
+      ],
+      "novelty_rationale": "Click does not provide an email parameter type in its existing type library.",
+      "evaluation": {
+        "score": 90,
+        "novelty_status": "novel_with_warnings",
+        "checked_against_live_exports": 87,
+        "checked_against_ast_symbols": 233,
+        "changelog_recent_identifiers_checked": 29,
+        "passed": true,
+        "reasons": [
+          "Additive low-churn category (param_type)"
+        ],
+        "warnings": [
+          "References high-churn APIs: ['Option', 'Parameter']"
+        ]
+      }
+    },
+    {
+      "candidate_id": "CAND_003",
+      "title": "JSONParamType for Structured JSON Argument Parsing",
+      "category": "param_type",
+      "difficulty": "medium",
+      "problem_statement": "Developers frequently pass JSON strings via CLI options or arguments for configuration. A dedicated parameter type that decodes JSON strings into Python dicts or lists during conversion avoids boilerplate parsing code.",
+      "proposed_api_summary": "Export `JSON` in `click` and `click.types`, which parses incoming JSON strings using `json.loads` and reports syntax errors via `BadParameter`.",
+      "new_symbols": [
+        {
+          "name": "JSON",
+          "kind": "class",
+          "module": "click.types",
+          "signature": "JSON(cls: 'type | None' = None, object_hook: 't.Callable | None' = None) -> None",
+          "summary": "Parameter type that parses JSON strings into Python objects."
+        }
+      ],
+      "target_files": [
+        "src/click/types.py",
+        "src/click/__init__.py"
+      ],
+      "acceptance_criteria": [
+        "AC1: Valid JSON strings are correctly converted to dictionaries or lists.",
+        "AC2: Malformed JSON syntax raises `BadParameter` with details about the parsing error.",
+        "AC3: Custom `cls` or `object_hook` arguments are correctly passed to `json.loads`."
+      ],
+      "novelty_rationale": "Click 8.5.1 does not provide a native `JSON` parameter type.",
+      "evaluation": {
+        "score": 90,
+        "novelty_status": "novel_with_warnings",
+        "checked_against_live_exports": 87,
+        "checked_against_ast_symbols": 233,
+        "changelog_recent_identifiers_checked": 29,
+        "passed": true,
+        "reasons": [
+          "Additive low-churn category (param_type)"
+        ],
+        "warnings": [
+          "References high-churn APIs: ['Option', 'Parameter']"
+        ]
+      }
+    },
+    {
+      "candidate_id": "CAND_010",
+      "title": "ValidationErrorCollection Exception for Multiple Errors",
+      "category": "exception_handling",
+      "difficulty": "hard",
+      "problem_statement": "When validating complex configuration objects or multiple interdependent options, developers want to collect and report all validation failures at once rather than failing fast on the first error.",
+      "proposed_api_summary": "Export `ValidationErrorCollection` in `click` and `click.exceptions`, holding multiple errors and rendering them together in CLI output.",
+      "new_symbols": [
+        {
+          "name": "ValidationErrorCollection",
+          "kind": "class",
+          "module": "click.exceptions",
+          "signature": "ValidationErrorCollection(errors: 'cabc.Iterable[str]', ctx: 'Context | None' = None) -> None",
+          "summary": "Exception container that aggregates and displays multiple validation error messages."
+        }
+      ],
+      "target_files": [
+        "src/click/exceptions.py",
+        "src/click/__init__.py"
+      ],
+      "acceptance_criteria": [
+        "AC1: Accepts an iterable of error messages during initialization.",
+        "AC2: Formats output when printed to display all collected errors clearly.",
+        "AC3: Inherits from `ClickException` / `UsageError` to ensure proper exit code handling."
+      ],
+      "novelty_rationale": "Click exceptions represent single failure points (e.g. BadParameter, MissingParameter); none aggregates multiple errors.",
+      "evaluation": {
+        "score": 90,
+        "novelty_status": "novel_with_warnings",
+        "checked_against_live_exports": 87,
+        "checked_against_ast_symbols": 233,
+        "changelog_recent_identifiers_checked": 29,
+        "passed": true,
+        "reasons": [],
+        "warnings": [
+          "References high-churn APIs: ['Option']"
+        ]
+      }
+    },
+    {
+      "candidate_id": "CAND_001",
+      "title": "IPAddressParamType for IPv4 and IPv6 Validation",
+      "category": "param_type",
+      "difficulty": "medium",
+      "problem_statement": "Developers frequently need to accept and validate IPv4 and IPv6 addresses as command-line arguments or options. Currently, Click has no built-in parameter type for IP addresses, requiring custom ParamType subclasses or post-validation.",
+      "proposed_api_summary": "Export `IPAddress` in `click` and `click.types`, which converts string input into `ipaddress.IPv4Address`, `ipaddress.IPv6Address`, or either, with clear `BadParameter` exceptions on invalid format.",
+      "new_symbols": [
+        {
+          "name": "IPAddress",
+          "kind": "class",
+          "module": "click.types",
+          "signature": "IPAddress(version: 'int | None' = None) -> None",
+          "summary": "Parameter type that converts input into an ipaddress.IPv4Address or IPv6Address."
+        }
+      ],
+      "target_files": [
+        "src/click/types.py",
+        "src/click/__init__.py"
+      ],
+      "acceptance_criteria": [
+        "AC1: Instantiating `IPAddress()` accepts valid IPv4 and IPv6 strings and returns ipaddress objects.",
+        "AC2: Instantiating `IPAddress(version=4)` accepts only IPv4 and rejects IPv6 with `BadParameter`.",
+        "AC3: Instantiating `IPAddress(version=6)` accepts only IPv6 and rejects IPv4 with `BadParameter`.",
+        "AC4: Completely invalid IP strings raise `BadParameter` with a helpful error message."
+      ],
+      "novelty_rationale": "Click 8.5.1 has basic types like INT, FLOAT, STRING, UUID, and DateTime, but lacks a built-in `ipaddress` parsing parameter type.",
+      "evaluation": {
+        "score": 85,
+        "novelty_status": "novel_with_warnings",
+        "checked_against_live_exports": 87,
+        "checked_against_ast_symbols": 233,
+        "changelog_recent_identifiers_checked": 29,
+        "passed": true,
+        "reasons": [
+          "Additive low-churn category (param_type)",
+          "Well-specified (4 acceptance criteria)"
+        ],
+        "warnings": [
+          "References high-churn APIs: ['Option', 'Parameter', 'Command']"
+        ]
+      }
+    },
+    {
+      "candidate_id": "CAND_005",
+      "title": "Spinner Terminal Context Manager",
+      "category": "formatting_ui",
+      "difficulty": "medium",
+      "problem_statement": "Long-running CLI operations benefit from visual feedback such as a progress spinner. Click has `progressbar`, but lacks a lightweight indeterminate activity spinner.",
+      "proposed_api_summary": "Export `spinner` context manager in `click` and `click.termui`, rendering a simple animated or static status indicator during long tasks.",
+      "new_symbols": [
+        {
+          "name": "spinner",
+          "kind": "function",
+          "module": "click.termui",
+          "signature": "spinner(text: 'str' = 'Working...', file: 't.TextIO | None' = None, color: 'bool | None' = None) -> t.ContextManager[None]",
+          "summary": "Context manager showing an activity indicator message during block execution."
+        }
+      ],
+      "target_files": [
+        "src/click/termui.py",
+        "src/click/__init__.py"
+      ],
+      "acceptance_criteria": [
+        "AC1: `with spinner('Loading...'):` writes the initial message to the stream.",
+        "AC2: Works correctly when output streams are not TTYs by falling back to static non-animated output.",
+        "AC3: Clears or finalizes cleanly upon exiting the context block."
+      ],
+      "novelty_rationale": "Click provides `progressbar` and `pause`, but no indeterminate `spinner` utility.",
+      "evaluation": {
+        "score": 80,
+        "novelty_status": "novel_with_warnings",
+        "checked_against_live_exports": 87,
+        "checked_against_ast_symbols": 233,
+        "changelog_recent_identifiers_checked": 29,
+        "passed": true,
+        "reasons": [
+          "Additive low-churn category (formatting_ui)"
+        ],
+        "warnings": [
+          "Flakiness / timing risk keyword 'spinner' detected"
+        ]
+      }
+    },
+    {
+      "candidate_id": "CAND_007",
+      "title": "atomic_output Utility for Safe File Writing",
+      "category": "utility",
+      "difficulty": "medium",
+      "problem_statement": "CLI tools writing configuration or output files can corrupt data if interrupted halfway through. Writing to a temporary file and atomically replacing the target avoids partial writes.",
+      "proposed_api_summary": "Export `atomic_output` context manager in `click` and `click.utils`, yielding a temporary file stream that replaces the destination upon successful block exit.",
+      "new_symbols": [
+        {
+          "name": "atomic_output",
+          "kind": "function",
+          "module": "click.utils",
+          "signature": "atomic_output(filename: 'str | os.PathLike[str]', mode: 'str' = 'w', encoding: 'str | None' = None, errors: 'str | None' = 'strict') -> t.ContextManager[t.IO[t.Any]]",
+          "summary": "Context manager for atomically writing a file via a temporary staging file."
+        }
+      ],
+      "target_files": [
+        "src/click/utils.py",
+        "src/click/__init__.py"
+      ],
+      "acceptance_criteria": [
+        "AC1: Yields a writable file stream pointing to a temporary file in the same directory.",
+        "AC2: Replaces the target filename atomically only if the block completes without exception.",
+        "AC3: Cleans up the temporary file if an exception occurs inside the context block."
+      ],
+      "novelty_rationale": "Click provides `open_file` with an atomic parameter for `File`, but no standalone `atomic_output` utility context manager.",
+      "evaluation": {
+        "score": 75,
+        "novelty_status": "novel_with_warnings",
+        "checked_against_live_exports": 87,
+        "checked_against_ast_symbols": 233,
+        "changelog_recent_identifiers_checked": 29,
+        "passed": true,
+        "reasons": [
+          "Additive low-churn category (utility)"
+        ],
+        "warnings": [
+          "Existing capability / design overlap (atomic): click.open_file(..., atomic=True) already implements atomic file writes in src/click/utils.py"
+        ]
+      }
+    },
+    {
+      "candidate_id": "CAND_012",
+      "title": "envvar_prefix Group/Command Decorator",
+      "category": "decorator_extension",
+      "difficulty": "medium",
+      "problem_statement": "Setting `auto_envvar_prefix` on Context requires setting it on every subcommand or command group manually. A decorator to set or override the environment variable prefix declaratively improves ergonomics.",
+      "proposed_api_summary": "Export `envvar_prefix` decorator in `click` and `click.decorators`, attaching an automatic environment variable prefix to command context settings.",
+      "new_symbols": [
+        {
+          "name": "envvar_prefix",
+          "kind": "function",
+          "module": "click.decorators",
+          "signature": "envvar_prefix(prefix: 'str') -> t.Callable[[FC], FC]",
+          "summary": "Decorator that sets the auto_envvar_prefix context setting on a command."
+        }
+      ],
+      "target_files": [
+        "src/click/decorators.py",
+        "src/click/__init__.py"
+      ],
+      "acceptance_criteria": [
+        "AC1: Sets `auto_envvar_prefix` on the decorated command's context settings.",
+        "AC2: Works seamlessly on both `@command` and `@group` decorated functions.",
+        "AC3: Options inherit environment variables correctly using the specified prefix."
+      ],
+      "novelty_rationale": "Click supports `auto_envvar_prefix` as a Context parameter, but provides no declarative decorator shortcut for it.",
+      "evaluation": {
+        "score": 70,
+        "novelty_status": "novel_with_warnings",
+        "checked_against_live_exports": 87,
+        "checked_against_ast_symbols": 233,
+        "changelog_recent_identifiers_checked": 29,
+        "passed": false,
+        "reasons": [],
+        "warnings": [
+          "Touches decorators.py which couples closely to high-churn Command/Option",
+          "References high-churn APIs: ['Command']"
+        ]
+      }
+    },
+    {
+      "candidate_id": "CAND_009",
+      "title": "ArgparseCompatError and Exception Translation",
+      "category": "exception_handling",
+      "difficulty": "medium",
+      "problem_statement": "Developers migrating scripts from `argparse` to `click` sometimes wrap existing validation functions that raise argparse-style errors, which don't map cleanly to Click's exception hierarchy.",
+      "proposed_api_summary": "Export `ArgparseCompatError` in `click` and `click.exceptions`, subclassing `ClickException` to format exit messages uniformly.",
+      "new_symbols": [
+        {
+          "name": "ArgparseCompatError",
+          "kind": "class",
+          "module": "click.exceptions",
+          "signature": "ArgparseCompatError(message: 'str', status_code: 'int' = 2) -> None",
+          "summary": "Exception for compatibility reporting with custom exit status codes."
+        }
+      ],
+      "target_files": [
+        "src/click/exceptions.py",
+        "src/click/__init__.py"
+      ],
+      "acceptance_criteria": [
+        "AC1: Subclasses `ClickException` and formats the error message correctly.",
+        "AC2: Accepts a custom `status_code` attribute influencing the exit code upon invocation.",
+        "AC3: Integrates smoothly with Click's command error handling workflow."
+      ],
+      "novelty_rationale": "Click's existing exceptions include UsageError, BadParameter, and ClickException, but none specifically tailored for parser compatibility reporting with configurable exit codes.",
+      "evaluation": {
+        "score": 65,
+        "novelty_status": "novel_with_warnings",
+        "checked_against_live_exports": 87,
+        "checked_against_ast_symbols": 233,
+        "changelog_recent_identifiers_checked": 29,
+        "passed": false,
+        "reasons": [],
+        "warnings": [
+          "Existing capability / design overlap (argparse): Click intentionally diverges from argparse; compatibility wrappers risk coupling to internals"
+        ]
+      }
+    },
+    {
+      "candidate_id": "CAND_011",
+      "title": "require_option Decorator Dependency Enforcement",
+      "category": "decorator_extension",
+      "difficulty": "medium",
+      "problem_statement": "CLI commands often have conditional dependencies between options (e.g., if option A is provided, option B must also be provided). Enforcing this requires manual checking inside command callbacks.",
+      "proposed_api_summary": "Export `require_option` decorator in `click` and `click.decorators`, asserting that if a source option is present/truthy, a target option must also be present.",
+      "new_symbols": [
+        {
+          "name": "require_option",
+          "kind": "function",
+          "module": "click.decorators",
+          "signature": "require_option(source_name: 'str', target_name: 'str', message: 'str | None' = None) -> t.Callable[[FC], FC]",
+          "summary": "Decorator enforcing that when source_name is provided, target_name must also be present."
+        }
+      ],
+      "target_files": [
+        "src/click/decorators.py",
+        "src/click/__init__.py"
+      ],
+      "acceptance_criteria": [
+        "AC1: Passes validation when both options are provided or neither is provided.",
+        "AC2: Raises `UsageError` or `BadParameter` when `source_name` is present but `target_name` is missing.",
+        "AC3: Supports custom error messages."
+      ],
+      "novelty_rationale": "Click provides standard option decorators like `option` and `password_option`, but no inter-option dependency requirement decorator.",
+      "evaluation": {
+        "score": 60,
+        "novelty_status": "novel_with_warnings",
+        "checked_against_live_exports": 87,
+        "checked_against_ast_symbols": 233,
+        "changelog_recent_identifiers_checked": 29,
+        "passed": false,
+        "reasons": [],
+        "warnings": [
+          "Touches decorators.py which couples closely to high-churn Command/Option",
+          "References high-churn APIs: ['Option', 'Command']"
+        ]
+      }
+    }
+  ]
+}

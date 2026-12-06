@@ -1,0 +1,31 @@
+schema_version = "1.4"
+artifacts = ["/app/answer.py"]
+
+[task]
+name = "innodata/harbor-smoke"
+version = "1.0.0"
+description = "Temporary Harbor NOP and Oracle validation"
+authors = []
+keywords = []
+
+[metadata]
+
+[verifier]
+timeout_sec = 600.0
+environment_mode = "separate"
+collect = []
+
+[verifier.env]
+
+[agent]
+timeout_sec = 600.0
+
+[environment]
+network_mode = "public"
+build_timeout_sec = 600.0
+os = "linux"
+mcp_servers = []
+
+[environment.env]
+
+[solution.env]

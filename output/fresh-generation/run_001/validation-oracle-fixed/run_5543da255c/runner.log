@@ -1,0 +1,6 @@
+RUNNER_SETUP_ERROR: Reference patch cannot be applied.
+
+error: patch failed: src/click/__init__.py:141
+error: src/click/__init__.py: patch does not apply
+error: patch failed: src/click/types.py:1430
+error: src/click/types.py: patch does not apply

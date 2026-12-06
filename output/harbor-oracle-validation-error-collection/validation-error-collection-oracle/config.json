@@ -1,0 +1,10 @@
+{
+    "job_name": "validation-error-collection-oracle",
+    "jobs_dir": "output\\harbor-oracle-validation-error-collection",
+    "n_concurrent_trials": 1,
+    "tasks": [
+        {
+            "path": "output\\harbor-tasks\\click-validation-error-collection"
+        }
+    ]
+}

@@ -1,0 +1,34 @@
+{
+  "status": "failed",
+  "exit_code": 1,
+  "passed": 2434,
+  "failed": 8,
+  "skipped": 25,
+  "duration_seconds": 9.785,
+  "failing_tests": [
+    "tests.task_factory_generated.test_find_file_upwards::test_find_file_upwards_export_and_signature",
+    "tests.task_factory_generated.test_find_file_upwards::test_find_file_upwards_in_start_dir",
+    "tests.task_factory_generated.test_find_file_upwards::test_find_file_upwards_parent_traversal",
+    "tests.task_factory_generated.test_find_file_upwards::test_find_file_upwards_start_dir_is_file",
+    "tests.task_factory_generated.test_find_file_upwards::test_find_file_upwards_stop_dir",
+    "tests.task_factory_generated.test_find_file_upwards::test_find_file_upwards_not_found",
+    "tests.task_factory_generated.test_find_file_upwards::test_find_file_upwards_invalid_filename",
+    "tests.task_factory_generated.test_find_file_upwards::test_find_file_upwards_cli_runner"
+  ],
+  "log_path": "C:\\Users\\Hitanshi Shah\\Desktop\\code-factory\\output\\validation\\click-find-file-upwards\\nop\\run_fda42d8831\\runner.log",
+  "failure_details": {
+    "feature_test_failures": [
+      "tests.task_factory_generated.test_find_file_upwards::test_find_file_upwards_export_and_signature",
+      "tests.task_factory_generated.test_find_file_upwards::test_find_file_upwards_in_start_dir",
+      "tests.task_factory_generated.test_find_file_upwards::test_find_file_upwards_parent_traversal",
+      "tests.task_factory_generated.test_find_file_upwards::test_find_file_upwards_start_dir_is_file",
+      "tests.task_factory_generated.test_find_file_upwards::test_find_file_upwards_stop_dir",
+      "tests.task_factory_generated.test_find_file_upwards::test_find_file_upwards_not_found",
+      "tests.task_factory_generated.test_find_file_upwards::test_find_file_upwards_invalid_filename",
+      "tests.task_factory_generated.test_find_file_upwards::test_find_file_upwards_cli_runner"
+    ],
+    "regression_test_failures": [],
+    "failure_excerpt": "        if name == \"get_text_stream\":\n            from .utils import _get_text_stream\n    \n            warnings.warn(\n                \"'get_text_stream' is deprecated and will be removed in Click 9.0.\",\n                DeprecationWarning,\n                stacklevel=2,\n            )\n            return _get_text_stream\n    \n>       raise AttributeError(name)\nE       AttributeError: find_file_upwards\n\nsrc/click/__init__.py:144: AttributeError\n______________________ test_find_file_upwards_cli_runner _______________________\n\ntmp_path = PosixPath('/tmp/pytest-of-root/pytest-0/test_find_file_upwards_cli_run0')\n\n    def test_find_file_upwards_cli_runner(tmp_path):\n        \"\"\"COVERS: AC1, AC2, AC3\"\"\"\n        parent = tmp_path / \"project\"\n        child = parent / \"src\"\n        child.mkdir(parents=True)\n        target = parent / \"config.ini\"\n        target.write_text(\"[section]\\n\", encoding=\"utf-8\")\n    \n        @click.command()\n        @click.option(\"--name\", default=\"config.ini\")\n        def cli(name):\n            found = click.find_file_upwards(name, start_dir=child)\n            click.echo(f\"FOUND:{found}\")\n    \n        runner = CliRunner()\n        result = runner.invoke(cli)\n>       assert result.exit_code == 0\nE       AssertionError: assert 1 == 0\nE        +  where 1 = <Result AttributeError('find_file_upwards')>.exit_code\n\ntests/task_factory_generated/test_find_file_upwards.py:133: AssertionError\n=========================== short test summary info ============================\nFAILED tests/task_factory_generated/test_find_file_upwards.py::test_find_file_upwards_export_and_signature\nFAILED tests/task_factory_generated/test_find_file_upwards.py::test_find_file_upwards_in_start_dir\nFAILED tests/task_factory_generated/test_find_file_upwards.py::test_find_file_upwards_parent_traversal\nFAILED tests/task_factory_generated/test_find_file_upwards.py::test_find_file_upwards_start_dir_is_file\nFAILED tests/task_factory_generated/test_find_file_upwards.py::test_find_file_upwards_stop_dir\nFAILED tests/task_factory_generated/test_find_file_upwards.py::test_find_file_upwards_not_found\nFAILED tests/task_factory_generated/test_find_file_upwards.py::test_find_file_upwards_invalid_filename\nFAILED tests/task_factory_generated/test_find_file_upwards.py::test_find_file_upwards_cli_runner\n8 failed, 2434 passed, 24 skipped, 31000 deselected, 1 xfailed in 7.27s\n",
+    "junit_path": "C:\\Users\\Hitanshi Shah\\Desktop\\code-factory\\output\\validation\\click-find-file-upwards\\nop\\run_fda42d8831\\results\\junit.xml"
+  }
+}

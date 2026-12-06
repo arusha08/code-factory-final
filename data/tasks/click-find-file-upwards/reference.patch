@@ -1,0 +1,152 @@
+diff --git a/src/click/__init__.py b/src/click/__init__.py
+index a34ab02..a598b3a 100644
+--- a/src/click/__init__.py
++++ b/src/click/__init__.py
+@@ -7,6 +7,79 @@ composable.
+ 
+ from __future__ import annotations
+ 
++import typing as t
++
++__all__ = [
++    "Argument",
++    "Command",
++    "CommandCollection",
++    "Context",
++    "Group",
++    "Option",
++    "Parameter",
++    "ParameterSource",
++    "argument",
++    "command",
++    "confirmation_option",
++    "custom_version_option",
++    "group",
++    "help_option",
++    "make_pass_decorator",
++    "option",
++    "pass_context",
++    "pass_obj",
++    "password_option",
++    "version_option",
++    "Abort",
++    "BadArgumentUsage",
++    "BadOptionUsage",
++    "BadParameter",
++    "ClickException",
++    "FileError",
++    "MissingParameter",
++    "NoSuchCommand",
++    "NoSuchOption",
++    "UsageError",
++    "HelpFormatter",
++    "wrap_text",
++    "get_current_context",
++    "clear",
++    "confirm",
++    "echo_via_pager",
++    "edit",
++    "get_pager_file",
++    "getchar",
++    "launch",
++    "pause",
++    "progressbar",
++    "prompt",
++    "secho",
++    "style",
++    "unstyle",
++    "BOOL",
++    "Choice",
++    "DateTime",
++    "File",
++    "FLOAT",
++    "FloatRange",
++    "INT",
++    "IntRange",
++    "ParamType",
++    "Path",
++    "STRING",
++    "Tuple",
++    "UNPROCESSED",
++    "UUID",
++    "echo",
++    "find_file_upwards",
++    "format_filename",
++    "get_app_dir",
++    "open_file",
++]
++
++if t.TYPE_CHECKING:
++    from .utils import find_file_upwards as find_file_upwards
++
+ from .core import Argument as Argument
+ from .core import Command as Command
+ from .core import CommandCollection as CommandCollection
+@@ -141,4 +214,9 @@ def __getattr__(name: str) -> object:
+         )
+         return _get_text_stream
+ 
++    if name == "find_file_upwards":
++        from .utils import find_file_upwards
++
++        return find_file_upwards
++
+     raise AttributeError(name)
+diff --git a/src/click/utils.py b/src/click/utils.py
+index 617ff5e..87dc165 100644
+--- a/src/click/utils.py
++++ b/src/click/utils.py
+@@ -654,6 +654,53 @@ def _expand_args(
+     return out
+ 
+ 
++def find_file_upwards(
++    filename: str,
++    start_dir: str | os.PathLike[str] | None = None,
++    stop_dir: str | os.PathLike[str] | None = None,
++) -> str | None:
++    """Search parent directories starting from ``start_dir`` for a file.
++
++    :param filename: Exact target filename (no path separators allowed).
++    :param start_dir: Directory to start searching from. Defaults to cwd.
++        If a regular file is given, its parent directory is used.
++    :param stop_dir: Optional boundary directory for traversal (inclusive).
++        If a regular file is given, its parent directory is used.
++    """
++    if not filename or "/" in filename or "\\" in filename:
++        raise ValueError(
++            "filename must be non-empty and cannot contain path separators ('/' or '\\')."
++        )
++
++    if start_dir is None:
++        current = os.path.abspath(os.getcwd())
++    else:
++        current = os.path.abspath(os.fspath(start_dir))
++        if os.path.isfile(current):
++            current = os.path.dirname(current)
++
++    if stop_dir is not None:
++        stop = os.path.abspath(os.fspath(stop_dir))
++        if os.path.isfile(stop):
++            stop = os.path.dirname(stop)
++    else:
++        stop = None
++
++    while True:
++        target = os.path.join(current, filename)
++        if os.path.isfile(target):
++            return target
++
++        if stop is not None and current == stop:
++            return None
++
++        parent = os.path.dirname(current)
++        if parent == current:
++            return None
++
++        current = parent
++
++
+ def __getattr__(name: str) -> object:
+     import warnings
+ 

@@ -1,0 +1,22 @@
+{
+  "stage": "solution",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "input_tokens": 5431,
+  "output_tokens": 741,
+  "data": {
+    "hunks": [
+      {
+        "file_path": "src/click/types.py",
+        "search_block": "UUID: t.Final[UUIDParameterType] = UUIDParameterType()\n\n\nclass OptionHelpExtra(t.TypedDict, total=False):",
+        "replace_block": "UUID: t.Final[UUIDParameterType] = UUIDParameterType()\n\n\nclass IPAddress(ParamType):\n    \"\"\"A parameter type that parses IP addresses (v4 or v6).\"\"\"\n\n    name: str = \"ipaddress\"\n\n    def __init__(self, ipv4: bool = True, ipv6: bool = True) -> None:\n        if not ipv4 and not ipv6:\n            raise ValueError(\"At least one of ipv4 or ipv6 must be True.\")\n\n        self.ipv4 = ipv4\n        self.ipv6 = ipv6\n\n    def convert(\n        self,\n        value: t.Any,\n        param: Parameter | None,\n        ctx: Context | None,\n    ) -> t.Any:\n        import ipaddress\n\n        if isinstance(value, ipaddress.IPv4Address):\n            if not self.ipv4:\n                self.fail(f\"{value!r} is an IPv4 address, which is not allowed.\", param, ctx)\n            return value\n\n        if isinstance(value, ipaddress.IPv6Address):\n            if not self.ipv6:\n                self.fail(f\"{value!r} is an IPv6 address, which is not allowed.\", param, ctx)\n            return value\n\n        try:\n            addr = ipaddress.ip_address(value)\n        except ValueError:\n            self.fail(f\"{value!r} is not a valid IP address.\", param, ctx)\n\n        if isinstance(addr, ipaddress.IPv4Address) and not self.ipv4:\n            self.fail(f\"{value!r} is an IPv4 address, which is not allowed.\", param, ctx)\n\n        if isinstance(addr, ipaddress.IPv6Address) and not self.ipv6:\n            self.fail(f\"{value!r} is an IPv6 address, which is not allowed.\", param, ctx)\n\n        return addr\n\n\nclass OptionHelpExtra(t.TypedDict, total=False):"
+      },
+      {
+        "file_path": "src/click/__init__.py",
+        "search_block": "from .types import INT as INT\nfrom .types import IntRange as IntRange\nfrom .types import ParamType as ParamType",
+        "replace_block": "from .types import INT as INT\nfrom .types import IPAddress as IPAddress\nfrom .types import IntRange as IntRange\nfrom .types import ParamType as ParamType"
+      }
+    ],
+    "implementation_notes": "Added the IPAddress parameter type class to src/click/types.py subclassing ParamType, enforcing ipv4/ipv6 validation logic using the stdlib ipaddress module lazily imported inside convert(), and exported IPAddress in src/click/__init__.py."
+  }
+}

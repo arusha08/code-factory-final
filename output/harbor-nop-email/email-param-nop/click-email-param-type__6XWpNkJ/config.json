@@ -1,0 +1,11 @@
+{
+    "task": {
+        "path": "output\\harbor-tasks\\click-email-param-type"
+    },
+    "trial_name": "click-email-param-type__6XWpNkJ",
+    "trials_dir": "output\\harbor-nop-email\\email-param-nop",
+    "agent": {
+        "name": "nop"
+    },
+    "job_id": "e450fa30-fe8b-420f-80be-63ca1b518b35"
+}

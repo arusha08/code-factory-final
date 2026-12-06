@@ -1,0 +1,37 @@
+{
+  "task_id": "click-format-dl",
+  "spec_path": "data/tasks/click-format-dl/task_spec.json",
+  "solution_patch_path": "data/tasks/click-format-dl/reference.patch",
+  "feature_test_paths": [
+    "data/tasks/click-format-dl/tests/test_format_dl.py"
+  ],
+  "generated_by": "workstream-b:gemini",
+  "feedback": {
+    "ac_count": 6,
+    "test_count": 6,
+    "ac_coverage_complete": true,
+    "coverage_map": {
+      "test_access_and_exports": [
+        "AC1"
+      ],
+      "test_format_dl_basic_aligned": [
+        "AC2"
+      ],
+      "test_format_dl_empty_sequence": [
+        "AC3"
+      ],
+      "test_format_dl_custom_col_max_spacing": [
+        "AC4"
+      ],
+      "test_format_dl_custom_width": [
+        "AC5"
+      ],
+      "test_format_dl_type_annotations": [
+        "AC6"
+      ]
+    },
+    "nop_status": "failed",
+    "oracle_status": "passed",
+    "repair_attempts": 0
+  }
+}

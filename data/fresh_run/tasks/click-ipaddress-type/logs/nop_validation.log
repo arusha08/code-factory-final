@@ -1,0 +1,34 @@
+FFFFFF                                                                   [100%]
+================================== FAILURES ===================================
+__________________________ test_imports_and_exports ___________________________
+tests\task_factory_generated\test_ipaddress_type.py:9: in test_imports_and_exports
+    from click.types import IPAddressType, IP_ADDRESS
+E   ImportError: cannot import name 'IPAddressType' from 'click.types' (C:\Dev\code-factory\data\repository\click\src\click\types.py)
+________________________ test_convert_valid_ip_strings ________________________
+tests\task_factory_generated\test_ipaddress_type.py:20: in test_convert_valid_ip_strings
+    from click.types import IPAddressType, IP_ADDRESS
+E   ImportError: cannot import name 'IPAddressType' from 'click.types' (C:\Dev\code-factory\data\repository\click\src\click\types.py)
+_______________________ test_convert_invalid_ip_strings _______________________
+tests\task_factory_generated\test_ipaddress_type.py:55: in test_convert_invalid_ip_strings
+    from click.types import IPAddressType, IP_ADDRESS
+E   ImportError: cannot import name 'IPAddressType' from 'click.types' (C:\Dev\code-factory\data\repository\click\src\click\types.py)
+____________________________ test_ipv4_ipv6_flags _____________________________
+tests\task_factory_generated\test_ipaddress_type.py:80: in test_ipv4_ipv6_flags
+    from click.types import IPAddressType
+E   ImportError: cannot import name 'IPAddressType' from 'click.types' (C:\Dev\code-factory\data\repository\click\src\click\types.py)
+_________________________ test_init_both_false_raises _________________________
+tests\task_factory_generated\test_ipaddress_type.py:113: in test_init_both_false_raises
+    from click.types import IPAddressType
+E   ImportError: cannot import name 'IPAddressType' from 'click.types' (C:\Dev\code-factory\data\repository\click\src\click\types.py)
+_______________________ test_existing_ipaddress_objects _______________________
+tests\task_factory_generated\test_ipaddress_type.py:121: in test_existing_ipaddress_objects
+    from click.types import IPAddressType
+E   ImportError: cannot import name 'IPAddressType' from 'click.types' (C:\Dev\code-factory\data\repository\click\src\click\types.py)
+=========================== short test summary info ===========================
+FAILED tests/task_factory_generated/test_ipaddress_type.py::test_imports_and_exports
+FAILED tests/task_factory_generated/test_ipaddress_type.py::test_convert_valid_ip_strings
+FAILED tests/task_factory_generated/test_ipaddress_type.py::test_convert_invalid_ip_strings
+FAILED tests/task_factory_generated/test_ipaddress_type.py::test_ipv4_ipv6_flags
+FAILED tests/task_factory_generated/test_ipaddress_type.py::test_init_both_false_raises
+FAILED tests/task_factory_generated/test_ipaddress_type.py::test_existing_ipaddress_objects
+6 failed in 0.26s

@@ -1,0 +1,32 @@
+{
+  "status": "failed",
+  "exit_code": 1,
+  "passed": 2434,
+  "failed": 7,
+  "skipped": 25,
+  "duration_seconds": 9.617,
+  "failing_tests": [
+    "tests.task_factory_generated.test_validation_error_collection::test_export_and_inheritance",
+    "tests.task_factory_generated.test_validation_error_collection::test_empty_errors_raises_value_error",
+    "tests.task_factory_generated.test_validation_error_collection::test_string_errors_wrapping",
+    "tests.task_factory_generated.test_validation_error_collection::test_existing_usage_errors_and_ctx_propagation",
+    "tests.task_factory_generated.test_validation_error_collection::test_custom_message_override",
+    "tests.task_factory_generated.test_validation_error_collection::test_format_message",
+    "tests.task_factory_generated.test_validation_error_collection::test_clirunner_integration"
+  ],
+  "log_path": "C:\\Users\\Hitanshi Shah\\Desktop\\code-factory\\output\\validation\\click-validation-error-collection\\rerun_nop\\run_69d43c3554\\runner.log",
+  "failure_details": {
+    "feature_test_failures": [
+      "tests.task_factory_generated.test_validation_error_collection::test_export_and_inheritance",
+      "tests.task_factory_generated.test_validation_error_collection::test_empty_errors_raises_value_error",
+      "tests.task_factory_generated.test_validation_error_collection::test_string_errors_wrapping",
+      "tests.task_factory_generated.test_validation_error_collection::test_existing_usage_errors_and_ctx_propagation",
+      "tests.task_factory_generated.test_validation_error_collection::test_custom_message_override",
+      "tests.task_factory_generated.test_validation_error_collection::test_format_message",
+      "tests.task_factory_generated.test_validation_error_collection::test_clirunner_integration"
+    ],
+    "regression_test_failures": [],
+    "failure_excerpt": "                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE       AttributeError: module 'click.exceptions' has no attribute 'ValidationErrorCollection'\n\ntests/task_factory_generated/test_validation_error_collection.py:32: AttributeError\n________________ test_existing_usage_errors_and_ctx_propagation ________________\n\n    def test_existing_usage_errors_and_ctx_propagation():\n        \"\"\"COVERS: AC4\"\"\"\n>       ValidationErrorCollection = getattr(click.exceptions, \"ValidationErrorCollection\")\n                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE       AttributeError: module 'click.exceptions' has no attribute 'ValidationErrorCollection'\n\ntests/task_factory_generated/test_validation_error_collection.py:44: AttributeError\n_________________________ test_custom_message_override _________________________\n\n    def test_custom_message_override():\n        \"\"\"COVERS: AC5\"\"\"\n>       ValidationErrorCollection = getattr(click.exceptions, \"ValidationErrorCollection\")\n                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE       AttributeError: module 'click.exceptions' has no attribute 'ValidationErrorCollection'\n\ntests/task_factory_generated/test_validation_error_collection.py:63: AttributeError\n_____________________________ test_format_message ______________________________\n\n    def test_format_message():\n        \"\"\"COVERS: AC6\"\"\"\n>       ValidationErrorCollection = getattr(click.exceptions, \"ValidationErrorCollection\")\n                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE       AttributeError: module 'click.exceptions' has no attribute 'ValidationErrorCollection'\n\ntests/task_factory_generated/test_validation_error_collection.py:70: AttributeError\n__________________________ test_clirunner_integration __________________________\n\n    def test_clirunner_integration():\n        \"\"\"COVERS: AC7\"\"\"\n>       ValidationErrorCollection = getattr(click.exceptions, \"ValidationErrorCollection\")\n                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE       AttributeError: module 'click.exceptions' has no attribute 'ValidationErrorCollection'\n\ntests/task_factory_generated/test_validation_error_collection.py:82: AttributeError\n=========================== short test summary info ============================\nFAILED tests/task_factory_generated/test_validation_error_collection.py::test_export_and_inheritance\nFAILED tests/task_factory_generated/test_validation_error_collection.py::test_empty_errors_raises_value_error\nFAILED tests/task_factory_generated/test_validation_error_collection.py::test_string_errors_wrapping\nFAILED tests/task_factory_generated/test_validation_error_collection.py::test_existing_usage_errors_and_ctx_propagation\nFAILED tests/task_factory_generated/test_validation_error_collection.py::test_custom_message_override\nFAILED tests/task_factory_generated/test_validation_error_collection.py::test_format_message\nFAILED tests/task_factory_generated/test_validation_error_collection.py::test_clirunner_integration\n7 failed, 2434 passed, 24 skipped, 31000 deselected, 1 xfailed in 6.98s\n",
+    "junit_path": "C:\\Users\\Hitanshi Shah\\Desktop\\code-factory\\output\\validation\\click-validation-error-collection\\rerun_nop\\run_69d43c3554\\results\\junit.xml"
+  }
+}

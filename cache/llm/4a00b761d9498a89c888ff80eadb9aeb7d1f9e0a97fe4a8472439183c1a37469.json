@@ -1,0 +1,42 @@
+{
+  "stage": "solution",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "input_tokens": 5354,
+  "output_tokens": 1668,
+  "data": {
+    "hunks": [
+      {
+        "file_path": "src/click/types.py",
+        "search_block": "import abc\nimport collections.abc as cabc\nimport enum\nimport os\nimport stat\nimport sys\nimport typing as t\nimport uuid",
+        "replace_block": "import abc\nimport collections.abc as cabc\nimport enum\nimport ipaddress\nimport os\nimport stat\nimport sys\nimport typing as t\nimport uuid"
+      },
+      {
+        "file_path": "src/click/types.py",
+        "search_block": "class UUIDParameterType(ParamType[uuid.UUID, str | uuid.UUID]):\n    \"\"\"A UUID parameter.\"\"\"\n\n    name = \"uuid\"\n\n    def convert(\n        self,\n        value: t.Any,\n        param: t.Optional[Parameter],\n        ctx: t.Optional[Context],\n    ) -> uuid.UUID:\n        if isinstance(value, uuid.UUID):\n            return value\n\n        try:\n            return uuid.UUID(value)\n        except (ValueError, AttributeError, TypeError):\n            self.fail(f\"{value!r} is not a valid UUID.\", param, ctx)",
+        "replace_block": "class UUIDParameterType(ParamType[uuid.UUID, str | uuid.UUID]):\n    \"\"\"A UUID parameter.\"\"\"\n\n    name = \"uuid\"\n\n    def convert(\n        self,\n        value: t.Any,\n        param: t.Optional[Parameter],\n        ctx: t.Optional[Context],\n    ) -> uuid.UUID:\n        if isinstance(value, uuid.UUID):\n            return value\n\n        try:\n            return uuid.UUID(value)\n        except (ValueError, AttributeError, TypeError):\n            self.fail(f\"{value!r} is not a valid UUID.\", param, ctx)\n\n\nclass IPAddressType(ParamType[ipaddress.IPv4Address | ipaddress.IPv6Address, str | bytes | ipaddress.IPv4Address | ipaddress.IPv6Address]):\n    \"\"\"An IP address parameter (IPv4 or IPv6).\"\"\"\n\n    def __init__(\n        self,\n        v4_only: bool = False,\n        v6_only: bool = False,\n    ) -> None:\n        if v4_only and v6_only:\n            raise ValueError(\"v4_only and v6_only cannot both be True.\")\n        self.v4_only = v4_only\n        self.v6_only = v6_only\n\n    @property\n    def name(self) -> str:\n        if self.v4_only:\n            return \"IPv4 address\"\n        if self.v6_only:\n            return \"IPv6 address\"\n        return \"IP address\"\n\n    def convert(\n        self,\n        value: t.Any,\n        param: t.Optional[Parameter],\n        ctx: t.Optional[Context],\n    ) -> ipaddress.IPv4Address | ipaddress.IPv6Address:\n        if isinstance(value, (ipaddress.IPv4Address, ipaddress.IPv6Address)):\n            if self.v4_only and isinstance(value, ipaddress.IPv6Address):\n                self.fail(f\"{value!r} is not a valid {self.name}.\", param, ctx)\n            if self.v6_only and isinstance(value, ipaddress.IPv4Address):\n                self.fail(f\"{value!r} is not a valid {self.name}.\", param, ctx)\n            return value\n\n        try:\n            addr = ipaddress.ip_address(value)\n        except (ValueError, TypeError):\n            self.fail(f\"{value!r} is not a valid {self.name}.\", param, ctx)\n\n        if self.v4_only and isinstance(addr, ipaddress.IPv6Address):\n            self.fail(f\"{value!r} is not a valid {self.name}.\", param, ctx)\n        if self.v6_only and isinstance(addr, ipaddress.IPv4Address):\n            self.fail(f\"{value!r} is not a valid {self.name}.\", param, ctx)\n\n        return addr"
+      },
+      {
+        "file_path": "src/click/types.py",
+        "search_block": "__all__ = [\n    \"ParamType\",\n    \"StringParamType\",",
+        "replace_block": "__all__ = [\n    \"ParamType\",\n    \"StringParamType\",\n    \"IPAddressType\","
+      },
+      {
+        "file_path": "src/click/types.py",
+        "search_block": "#: A UUID parameter.\nUUID: t.Final[UUIDParameterType] = UUIDParameterType()",
+        "replace_block": "#: A UUID parameter.\nUUID: t.Final[UUIDParameterType] = UUIDParameterType()\n\n#: An IP address parameter.\nIP_ADDRESS: t.Final[IPAddressType] = IPAddressType()"
+      },
+      {
+        "file_path": "src/click/__init__.py",
+        "search_block": "from .types import INT as INT\nfrom .types import IntRange as IntRange\nfrom .types import ParamType as ParamType",
+        "replace_block": "from .types import INT as INT\nfrom .types import IntRange as IntRange\nfrom .types import IPAddressType as IPAddressType\nfrom .types import ParamType as ParamType"
+      },
+      {
+        "file_path": "src/click/__init__.py",
+        "search_block": "    if name == \"get_text_stream\":\n        from .utils import _get_text_stream\n\n        warnings.warn(\n            \"'get_text_stream' is deprecated and will be removed in Click 9.0.\",\n            DeprecationWarning,\n            stacklevel=2,\n        )\n        return _get_text_stream\n\n    raise AttributeError(name)",
+        "replace_block": "    if name == \"get_text_stream\":\n        from .utils import _get_text_stream\n\n        warnings.warn(\n            \"'get_text_stream' is deprecated and will be removed in Click 9.0.\",\n            DeprecationWarning,\n            stacklevel=2,\n        )\n        return _get_text_stream\n\n    if name == \"IP_ADDRESS\":\n        from .types import IP_ADDRESS\n        return IP_ADDRESS\n\n    raise AttributeError(name)"
+      }
+    ],
+    "implementation_notes": "Implemented IPAddressType class in src/click/types.py using the standard library ipaddress module with v4_only/v6_only validation, name resolution, and self.fail handling. Exported IPAddressType in click and click.types, adhering to light-import constraints and ensuring full compliance with acceptance criteria."
+  }
+}

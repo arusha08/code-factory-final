@@ -1,0 +1,10 @@
+{
+    "job_name": "format-dl-oracle",
+    "jobs_dir": "output\\harbor-oracle-format-dl",
+    "n_concurrent_trials": 1,
+    "tasks": [
+        {
+            "path": "output\\harbor-tasks\\click-format-dl"
+        }
+    ]
+}

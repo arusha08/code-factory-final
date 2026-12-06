@@ -1,0 +1,45 @@
+{
+  "task_id": "click-find-file-upwards",
+  "spec_path": "data/tasks/click-find-file-upwards/task_spec.json",
+  "solution_patch_path": "data/tasks/click-find-file-upwards/reference.patch",
+  "feature_test_paths": [
+    "data/tasks/click-find-file-upwards/tests/test_find_file_upwards.py"
+  ],
+  "generated_by": "workstream-b:gemini",
+  "feedback": {
+    "ac_count": 7,
+    "test_count": 8,
+    "ac_coverage_complete": true,
+    "coverage_map": {
+      "test_find_file_upwards_export_and_signature": [
+        "AC1"
+      ],
+      "test_find_file_upwards_in_start_dir": [
+        "AC2"
+      ],
+      "test_find_file_upwards_parent_traversal": [
+        "AC3"
+      ],
+      "test_find_file_upwards_start_dir_is_file": [
+        "AC4"
+      ],
+      "test_find_file_upwards_stop_dir": [
+        "AC5"
+      ],
+      "test_find_file_upwards_not_found": [
+        "AC6"
+      ],
+      "test_find_file_upwards_invalid_filename": [
+        "AC7"
+      ],
+      "test_find_file_upwards_cli_runner": [
+        "AC1",
+        "AC2",
+        "AC3"
+      ]
+    },
+    "nop_status": "failed",
+    "oracle_status": "passed",
+    "repair_attempts": 0
+  }
+}

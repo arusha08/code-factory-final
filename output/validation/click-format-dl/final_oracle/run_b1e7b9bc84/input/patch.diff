@@ -1,0 +1,36 @@
+diff --git a/src/click/__init__.py b/src/click/__init__.py
+index a34ab02..ce16e48 100644
+--- a/src/click/__init__.py
++++ b/src/click/__init__.py
+@@ -38,6 +38,7 @@ from .exceptions import NoSuchCommand as NoSuchCommand
+ from .exceptions import NoSuchOption as NoSuchOption
+ from .exceptions import UsageError as UsageError
+ from .formatting import HelpFormatter as HelpFormatter
++from .formatting import format_dl as format_dl
+ from .formatting import wrap_text as wrap_text
+ from .globals import get_current_context as get_current_context
+ from .termui import clear as clear
+diff --git a/src/click/formatting.py b/src/click/formatting.py
+index c4aa2de..5d61168 100644
+--- a/src/click/formatting.py
++++ b/src/click/formatting.py
+@@ -318,3 +318,19 @@ def join_options(options: cabc.Iterable[str]) -> tuple[str, bool]:
+ 
+     rv.sort(key=lambda x: x[0])
+     return ", ".join(x[1] for x in rv), any_prefix_is_slash
++
++
++def format_dl(
++    rows: cabc.Sequence[tuple[str, str]],
++    col_max: int = 30,
++    col_spacing: int = 2,
++    width: int | None = None,
++) -> str:
++    """Format a definition list (key-value pairs) into a formatted string."""
++    rows = list(rows)
++    if not rows:
++        return ""
++
++    formatter = HelpFormatter(width=width)
++    formatter.write_dl(rows, col_max=col_max, col_spacing=col_spacing)
++    return formatter.getvalue().rstrip("\n")

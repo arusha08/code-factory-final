@@ -1,0 +1,15 @@
+{
+    "job_name": "email-param-nop",
+    "jobs_dir": "output\\harbor-nop-email",
+    "n_concurrent_trials": 1,
+    "agents": [
+        {
+            "name": "nop"
+        }
+    ],
+    "tasks": [
+        {
+            "path": "output\\harbor-tasks\\click-email-param-type"
+        }
+    ]
+}

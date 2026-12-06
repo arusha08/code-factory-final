@@ -1,0 +1,11 @@
+{
+    "task": {
+        "path": "output\\harbor-tasks\\click-validation-error-collection"
+    },
+    "trial_name": "click-validation-error-collectio__4fwB3gk",
+    "trials_dir": "output\\harbor-nop-validation-error-collection\\validation-error-collection-nop",
+    "agent": {
+        "name": "nop"
+    },
+    "job_id": "e661d2f8-4744-421b-bbb1-8ad929b64567"
+}

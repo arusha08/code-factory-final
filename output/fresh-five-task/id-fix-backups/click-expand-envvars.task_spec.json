@@ -1,0 +1,52 @@
+{
+  "task_id": "click-expand-envvars",
+  "task_type": "feature_development",
+  "repository_url": "https://github.com/pallets/click",
+  "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+  "title": "Environment Variable String Expansion Helper",
+  "problem_statement": "CLI tools accepting string configuration inputs often need to expand environment variables with default fallback syntax (e.g., `${VAR:-default}`), requiring custom parsing logic. Click 8.5.1 provides `os.path.expandvars` integration in some param contexts but lacks a dedicated utility function to expand variable patterns with default fallback support across custom environment mappings.",
+  "expected_behavior": "Implement `expand_envvars(value: str, env: dict[str, str] | None = None, allow_defaults: bool = True) -> str` in `click.utils` and export it in `click.__init__` (`click.expand_envvars`).\n\nBehavior details:\n- `value`: Input string containing variable placeholders. Must be a `str`; raises `TypeError` if `value` is not a string.\n- `env`: Optional dictionary mapping variable names to string values. If `None`, defaults to `os.environ`.\n- `allow_defaults`: Boolean flag (default `True`). Controls whether default fallback syntax is parsed.\n- Expansion syntax rules:\n  1. `$$` is escaped to a literal `$`, preventing variable expansion.\n  2. Simple variables: `$VAR` or `${VAR}`. Variable names match `[a-zA-Z_][a-zA-Z0-9_]*`. Unset variables expand to `\"\"`.\n  3. Default fallback syntax (when `allow_defaults=True`): `${VAR:-default}` or `${VAR:default}`. If `VAR` is unset or empty (`\"\"`) in `env`, the expression expands to `default`. If `VAR` is set to a non-empty string in `env`, it expands to `env[VAR]`. If `allow_defaults=False`, default expressions are not split; the literal variable name (e.g. `VAR:-default`) is looked up directly in `env`.",
+  "acceptance_criteria": [
+    {
+      "id": "AC1",
+      "description": "expand_envvars correctly expands basic $VAR and ${VAR} placeholders using the supplied env dictionary or os.environ when env is None."
+    },
+    {
+      "id": "AC2",
+      "description": "expand_envvars expands default fallback syntax ${VAR:-default} and ${VAR:default} to default when VAR is unset or empty in env and allow_defaults is True."
+    },
+    {
+      "id": "AC3",
+      "description": "expand_envvars uses env[VAR] value when VAR is set to a non-empty value, ignoring default fallback in ${VAR:-default} when allow_defaults is True."
+    },
+    {
+      "id": "AC4",
+      "description": "expand_envvars converts double dollar signs '$$' into a single literal '$' without performing variable expansion on it."
+    },
+    {
+      "id": "AC5",
+      "description": "When allow_defaults=False, expand_envvars disables default fallback parsing and treats variable names strictly without splitting on ':' or ':-'."
+    },
+    {
+      "id": "AC6",
+      "description": "expand_envvars raises TypeError when value argument is not of type str."
+    },
+    {
+      "id": "AC7",
+      "description": "expand_envvars is exported and accessible from both click.expand_envvars and click.utils.expand_envvars."
+    }
+  ],
+  "constraints": [
+    "Must use Python standard library components only (e.g. re, os).",
+    "Must export expand_envvars in click/__init__.py and click/utils.py.",
+    "Type annotations must be compatible with Python 3.8+."
+  ],
+  "affected_areas": [
+    "src/click/utils.py",
+    "src/click/__init__.py"
+  ],
+  "evidence": [
+    "Click 8.5.1 relies on stdlib os.path.expandvars for auto-envvar expansion, which does not support ${VAR:-default} syntax or custom env dictionary overrides.",
+    "Adding expand_envvars in click.utils is purely additive and low risk."
+  ]
+}

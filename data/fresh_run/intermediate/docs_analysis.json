@@ -1,0 +1,6203 @@
+{
+  "schema_version": "1.0",
+  "changelog_file": "CHANGES.md",
+  "recent_window_releases": 8,
+  "releases": [
+    {
+      "title": "Version 8.5.1",
+      "version": "8.5.1",
+      "unreleased": false,
+      "released": "2026-11-09",
+      "entries": [
+        {
+          "text": "Fix `copy.deepcopy()` and `pickle` on a `Parameter`, `Option` or `Command`. {pr}`3805`",
+          "issue_refs": [
+            "3805"
+          ],
+          "identifiers": [
+            "Command",
+            "Option",
+            "Parameter",
+            "copy",
+            "deepcopy",
+            "pickle"
+          ]
+        },
+        {
+          "text": "A `KeyboardInterrupt` arriving while `Command.main()` reports an abort or an error, or while it exits, no longer escapes as an unhandled traceback. The command still exits with the intended code; only the message may be lost. {issue}`3802`",
+          "issue_refs": [
+            "3802"
+          ],
+          "identifiers": [
+            "Command",
+            "KeyboardInterrupt",
+            "main"
+          ]
+        },
+        {
+          "text": "Add {meth}`Option.get_help_spec`, which returns the option's left help column even when the option is hidden. {meth}`Option.get_help_record` still returns `None` for hidden options, so help screens are unchanged. {pr}`3821`",
+          "issue_refs": [
+            "3821"
+          ],
+          "identifiers": [
+            "None",
+            "Option",
+            "get_help_record",
+            "get_help_spec"
+          ]
+        },
+        {
+          "text": "The `Positional arguments` help section lists every argument of the command, not only the documented ones. An argument with no `help` gets an empty description, the same way an option with no `help` does. {pr}`3860`",
+          "issue_refs": [
+            "3860"
+          ],
+          "identifiers": [
+            "Positional",
+            "arguments",
+            "help"
+          ]
+        },
+        {
+          "text": "{meth}`Argument.get_help_record` always returns a tuple. It used to return `None` for an argument with no `help`. {pr}`3860`",
+          "issue_refs": [
+            "3860"
+          ],
+          "identifiers": [
+            "Argument",
+            "None",
+            "get_help_record",
+            "help"
+          ]
+        },
+        {
+          "text": "Document which types are inferred from `default`, and what an unrecognized `type` callable does to a command-line value. {issue}`3036` {pr}`3808`",
+          "issue_refs": [
+            "3036",
+            "3808"
+          ],
+          "identifiers": [
+            "default",
+            "type"
+          ]
+        },
+        {
+          "text": "`path_type` narrows the converted value's type for `convert` and `prompt`. {issue}`3822` {pr}`3858`",
+          "issue_refs": [
+            "3822",
+            "3858"
+          ],
+          "identifiers": [
+            "convert",
+            "path_type",
+            "prompt"
+          ]
+        },
+        {
+          "text": "{class}`Parameter` accepts a new `help` argument and {class}`Option` and {class}`Argument` inherits it. {meth}`Parameter.to_info_dict` now reports `help` for every kind of parameter. {pr}`3861`",
+          "issue_refs": [
+            "3861"
+          ],
+          "identifiers": [
+            "Argument",
+            "Option",
+            "Parameter",
+            "help",
+            "to_info_dict"
+          ]
+        },
+        {
+          "text": "A command's short help no longer stops at an abbreviation such as `vs.` or `e.g.` inside the first sentence. A period ends the sentence only when it closes the text or the next word does not start in lowercase. {pr}`3865`",
+          "issue_refs": [
+            "3865"
+          ],
+          "identifiers": [
+            "e",
+            "g",
+            "vs"
+          ]
+        },
+        {
+          "text": "With `show_envvar=True`, an option's error message now prints all variables of an `envvar` sequence instead of the `repr` of the sequence. {pr}`3884`",
+          "issue_refs": [
+            "3884"
+          ],
+          "identifiers": [
+            "True",
+            "envvar",
+            "repr",
+            "show_envvar"
+          ]
+        },
+        {
+          "text": "An empty `envvar`, such as `[]` or `\"\"`, shows the same help and error message as no `envvar` when `show_envvar=True`. The help screen used to show `[env var: ]`. {pr}`3884`",
+          "issue_refs": [
+            "3884"
+          ],
+          "identifiers": [
+            "True",
+            "env",
+            "envvar",
+            "show_envvar",
+            "var"
+          ]
+        },
+        {
+          "text": "Align command's deprecated help text to options and arguments: do not translate the command's own help text, only the `(DEPRECATED)` label. {pr}`3901`",
+          "issue_refs": [
+            "3901"
+          ],
+          "identifiers": [
+            "DEPRECATED"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Version 8.5.0",
+      "version": "8.5.0",
+      "unreleased": false,
+      "released": "2026-08-24",
+      "entries": [
+        {
+          "text": "Add built-in shell completion support for PowerShell (Windows PowerShell 5.1+ and pwsh 7+) alongside the existing `bash`, `zsh`, and `fish` completers. Use `_FOO_BAR_COMPLETE=powershell_source foo-bar` to generate the completion script. {issue}`2672` {pr}`3637`",
+          "issue_refs": [
+            "2672",
+            "3637"
+          ],
+          "identifiers": [
+            "_FOO_BAR_COMPLETE",
+            "bar",
+            "bash",
+            "fish",
+            "foo",
+            "powershell_source",
+            "zsh"
+          ]
+        },
+        {
+          "text": "Supported versions of Windows enable ANSI terminal styles by default. Colorama is no longer a dependency and is not used. {issue}`2986` {pr}`3505`",
+          "issue_refs": [
+            "2986",
+            "3505"
+          ],
+          "identifiers": []
+        },
+        {
+          "text": "{class}`Argument` accepts a `help` parameter, and help output includes a `Positional arguments` section when argument help is available. {issue}`2983` {pr}`3473`",
+          "issue_refs": [
+            "2983",
+            "3473"
+          ],
+          "identifiers": [
+            "Argument",
+            "Positional",
+            "arguments",
+            "help"
+          ]
+        },
+        {
+          "text": "`confirm()` and `prompt()` strip ANSI color and style codes from the prompt when the output stream does not support them, matching `echo()`. This stripping was lost in `8.4.0` when {pr}`2969` began writing the prompt with `input()` directly. {issue}`3572` {pr}`3653`",
+          "issue_refs": [
+            "2969",
+            "3572",
+            "3653"
+          ],
+          "identifiers": [
+            "confirm",
+            "echo",
+            "input",
+            "prompt"
+          ]
+        },
+        {
+          "text": "Fix test failures when using pytest >= 9.1. {pr}`3656`",
+          "issue_refs": [
+            "3656"
+          ],
+          "identifiers": []
+        },
+        {
+          "text": "{class}`Path` with `allow_dash=True` no longer triggers a `BytesWarning`, an error under `python -bb`, when checking a value against the `-` convention. {issue}`2877` {pr}`3642`",
+          "issue_refs": [
+            "2877",
+            "3642"
+          ],
+          "identifiers": [
+            "BytesWarning",
+            "Path",
+            "True",
+            "allow_dash",
+            "bb",
+            "python"
+          ]
+        },
+        {
+          "text": "Add {func}`custom_version_option`, a `--version` option whose output is produced by a callback, covering cases {func}`version_option` intentionally does not. The feature set of {func}`version_option` is now frozen. {pr}`3581`",
+          "issue_refs": [
+            "3581"
+          ],
+          "identifiers": [
+            "custom_version_option",
+            "version",
+            "version_option"
+          ]
+        },
+        {
+          "text": "`style()` and `secho()` no longer silently drop the 256-color index `0` (black) passed as `fg` or `bg`, and now validate color arguments. Invalid colors raise a `ValueError` instead of a `TypeError`. {pr}`3677`",
+          "issue_refs": [
+            "3677"
+          ],
+          "identifiers": [
+            "TypeError",
+            "ValueError",
+            "bg",
+            "fg",
+            "secho",
+            "style"
+          ]
+        },
+        {
+          "text": "The automatic help option stores its value under the reserved name `_click_default_help` instead of `help`, so a parameter named `help` no longer breaks parsing. The new name is visible in {meth}`Command.to_info_dict` output. Parameters that overwrite each other's value trigger a warning: an argument sharing its name with another parameter, or any parameter claiming the reserved name. Options may still share a name to compete for the same value (feature switches). {issue}`2819` {pr}`3678`",
+          "issue_refs": [
+            "2819",
+            "3678"
+          ],
+          "identifiers": [
+            "Command",
+            "_click_default_help",
+            "help",
+            "to_info_dict"
+          ]
+        },
+        {
+          "text": "`unstyle` and the ANSI handling behind help-text wrapping now strip the full CSI escape-sequence grammar. {pr}`3681`",
+          "issue_refs": [
+            "3681"
+          ],
+          "identifiers": [
+            "unstyle"
+          ]
+        },
+        {
+          "text": "Streamline `Option` flag handling: the flag-kind, type, lazy-default and validation steps in `Option.__init__` move into focused helpers, and `flag_value` and `default` keep their unset sentinel at construction (resolved lazily on read) so `is UNSET` reliably tells a user-supplied value from an auto-derived one. Runtime behavior is unchanged, but {meth}`Parameter.to_info_dict` now resolves `default=True` on a feature switch to its `flag_value`, matching what the function receives at call time. {pr}`3641`",
+          "issue_refs": [
+            "3641"
+          ],
+          "identifiers": [
+            "Option",
+            "Parameter",
+            "True",
+            "UNSET",
+            "__init__",
+            "default",
+            "flag_value",
+            "is",
+            "to_info_dict"
+          ]
+        },
+        {
+          "text": "{func}`get_binary_stream` and {func}`get_text_stream` are deprecated and will be removed in Click 9.0. {issue}`3481` {pr}`3695`",
+          "issue_refs": [
+            "3481",
+            "3695"
+          ],
+          "identifiers": [
+            "get_binary_stream",
+            "get_text_stream"
+          ]
+        },
+        {
+          "text": "The following `click.utils` names were never intentionally public and are now private (`_`-prefixed). The old names remain available with a `DeprecationWarning` until Click 9.0: `LazyFile`, `KeepOpenFile`, `make_default_short_help`, `PacifyFlushWrapper`, and `safecall`. {issue}`3099` {pr}`3695`",
+          "issue_refs": [
+            "3099",
+            "3695"
+          ],
+          "identifiers": [
+            "DeprecationWarning",
+            "KeepOpenFile",
+            "LazyFile",
+            "PacifyFlushWrapper",
+            "_",
+            "click",
+            "make_default_short_help",
+            "safecall",
+            "utils"
+          ]
+        },
+        {
+          "text": "Deprecate {meth}`CliRunner.isolated_filesystem`. It relies on {func}`os.chdir`, which mutates process-global state and is not thread-safe. The helper predates Python 3 and modern pytest: use a temporary directory ({class}`tempfile.TemporaryDirectory` or pytest's `tmp_path` fixture) with absolute paths instead. For running tests in parallel, use process-based isolation (such as `pytest-xdist`) rather than threads, since {meth}`CliRunner.invoke` also redirects the process-global standard streams. {issue}`3501` {issue}`3700` {pr}`3704`",
+          "issue_refs": [
+            "3501",
+            "3700",
+            "3704"
+          ],
+          "identifiers": [
+            "CliRunner",
+            "TemporaryDirectory",
+            "chdir",
+            "invoke",
+            "isolated_filesystem",
+            "os",
+            "pytest",
+            "tempfile",
+            "tmp_path",
+            "xdist"
+          ]
+        },
+        {
+          "text": "`prompt()` is now generically typed and returns the type produced by `type`, `value_proc`, or a matching `default` instead of `Any`. {class}`ParamType` takes a second optional type parameter describing the input value it accepts (`ParamType[int, str]` for a type converting strings to integers), defaulting to `Any`. {pr}`3407`",
+          "issue_refs": [
+            "3407"
+          ],
+          "identifiers": [
+            "Any",
+            "ParamType",
+            "default",
+            "int",
+            "prompt",
+            "str",
+            "type",
+            "value_proc"
+          ]
+        },
+        {
+          "text": "{meth}`Command.get_help_option_names` returns the help option names in the order they were declared. {pr}`3728`",
+          "issue_refs": [
+            "3728"
+          ],
+          "identifiers": [
+            "Command",
+            "get_help_option_names"
+          ]
+        },
+        {
+          "text": "{func}`get_pager_file` yields a text stream on Windows again. The temporary file backend opened its file in binary mode, so writing a `str` to the pager raised `TypeError: a bytes-like object is required, not 'str'`, and the `color` argument was ignored on that path. Regression introduced in `8.4.0` by {pr}`1572`. {issue}`3731` {issue}`3732` {issue}`3740` {pr}`3739`",
+          "issue_refs": [
+            "1572",
+            "3731",
+            "3732",
+            "3739",
+            "3740"
+          ],
+          "identifiers": [
+            "TypeError",
+            "a",
+            "bytes",
+            "color",
+            "get_pager_file",
+            "is",
+            "like",
+            "not",
+            "object",
+            "required",
+            "str"
+          ]
+        },
+        {
+          "text": "{func}`progressbar` settles on its final position when `update_min_steps` does not divide the total. Steps below that threshold are applied when the bar finishes, so `show_pos` renders `20/20` rather than the last multiple it reached. {issue}`3571` {pr}`3769`",
+          "issue_refs": [
+            "3571",
+            "3769"
+          ],
+          "identifiers": [
+            "progressbar",
+            "show_pos",
+            "update_min_steps"
+          ]
+        },
+        {
+          "text": "An error raised while writing to the pager no longer gets replaced by `PermissionError: [WinError 32]` on Windows. The temporary file backend unlinked its file without closing it first, and Windows refuses to remove a file the process still holds open, so the cleanup failure masked the real exception. {issue}`3731` {pr}`3764`",
+          "issue_refs": [
+            "3731",
+            "3764"
+          ],
+          "identifiers": [
+            "PermissionError",
+            "WinError"
+          ]
+        },
+        {
+          "text": "The temporary file the pager writes to on Windows is opened with the encoding {func}`get_pager_file` picked for the output stream, and with `errors=\"replace\"` to match the pipe backend. Any text stdout can encode reaches the pager.",
+          "issue_refs": [],
+          "identifiers": [
+            "errors",
+            "get_pager_file",
+            "replace"
+          ]
+        },
+        {
+          "text": "The temporary file pager backend forwards any parameters the user set in `PAGER` to the pager command instead of silently dropping them. On Windows, `PAGER=\"less -R\"` now invokes `less -R` on the temporary file rather than bare `less`. {pr}`3777`",
+          "issue_refs": [
+            "3777"
+          ],
+          "identifiers": [
+            "PAGER",
+            "R",
+            "less"
+          ]
+        },
+        {
+          "text": "Improve raw mode detection by parsing the option tokens. {issue}`3416` {pr}`3777`",
+          "issue_refs": [
+            "3416",
+            "3777"
+          ],
+          "identifiers": []
+        },
+        {
+          "text": "{func}`edit` accepts `os.PathLike` values for `filename`, in addition to strings. {issue}`2869` {pr}`3781`",
+          "issue_refs": [
+            "2869",
+            "3781"
+          ],
+          "identifiers": [
+            "PathLike",
+            "edit",
+            "filename",
+            "os"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Version 8.4.2",
+      "version": "8.4.2",
+      "unreleased": false,
+      "released": "2026-06-24",
+      "entries": [
+        {
+          "text": "Fix Fish shell completion broken in `8.4.0` by {pr}`3126`. Newlines and tabs in option help text are now escaped, keeping the original completion format while still supporting multi-line help. {issue}`3502` {issue}`3043` {pr}`3504` {pr}`3508`",
+          "issue_refs": [
+            "3043",
+            "3126",
+            "3502",
+            "3504",
+            "3508"
+          ],
+          "identifiers": []
+        },
+        {
+          "text": "Deprecated commands and options with empty or missing help text no longer render a stray leading space before the `(DEPRECATED)` label. {pr}`3509`",
+          "issue_refs": [
+            "3509"
+          ],
+          "identifiers": [
+            "DEPRECATED"
+          ]
+        },
+        {
+          "text": "A {class}`Group` with `invoke_without_command=True` marks its subcommand as optional in the usage help, showing `[COMMAND]` instead of `COMMAND`. {issue}`3059` {pr}`3507`",
+          "issue_refs": [
+            "3059",
+            "3507"
+          ],
+          "identifiers": [
+            "COMMAND",
+            "Group",
+            "True",
+            "invoke_without_command"
+          ]
+        },
+        {
+          "text": "`echo_via_pager` flushes after each write, so passing a generator streams output to the pager incrementally instead of staying hidden until the pipe buffer fills. {issue}`3242` {issue}`2542` {pr}`3534`",
+          "issue_refs": [
+            "2542",
+            "3242",
+            "3534"
+          ],
+          "identifiers": [
+            "echo_via_pager"
+          ]
+        },
+        {
+          "text": "`echo_via_pager` and `get_pager_file` no longer close a borrowed stdout stream when no external pager runs, completing the partial `I/O operation on closed file` fix from {pr}`3482`. {issue}`3449` {pr}`3533`",
+          "issue_refs": [
+            "3449",
+            "3482",
+            "3533"
+          ],
+          "identifiers": [
+            "I",
+            "O",
+            "closed",
+            "echo_via_pager",
+            "file",
+            "get_pager_file",
+            "on",
+            "operation"
+          ]
+        },
+        {
+          "text": "Fix CLI usage symopsis for optional arguments producing double square brackets `[[a|b|c]]...` whose type already brackets their metavar. {pr}`3578`",
+          "issue_refs": [
+            "3578"
+          ],
+          "identifiers": [
+            "a",
+            "b",
+            "c"
+          ]
+        },
+        {
+          "text": "{func}`version_option` resolves a `package_name` that does not match an installed distribution as an import (top-level module) name via {func}`importlib.metadata.packages_distributions`. Packages whose top-level module name differs from their distribution name (`PIL` vs `Pillow`, `jwt` vs `PyJWT`) no longer raise `RuntimeError` out of the box. {issue}`2331` {issue}`1884` {issue}`3125` {pr}`3582`",
+          "issue_refs": [
+            "1884",
+            "2331",
+            "3125",
+            "3582"
+          ],
+          "identifiers": [
+            "PIL",
+            "Pillow",
+            "PyJWT",
+            "RuntimeError",
+            "importlib",
+            "jwt",
+            "metadata",
+            "package_name",
+            "packages_distributions",
+            "version_option"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Version 8.4.1",
+      "version": "8.4.1",
+      "unreleased": false,
+      "released": "2026-05-21",
+      "entries": [
+        {
+          "text": "`get_parameter_source()` is available during eager callbacks and type conversion again. {issue}`3458` {pr}`3484`",
+          "issue_refs": [
+            "3458",
+            "3484"
+          ],
+          "identifiers": [
+            "get_parameter_source"
+          ]
+        },
+        {
+          "text": "Zsh completion scripts parse correctly on Windows. {issue}`3277` {pr}`3466`",
+          "issue_refs": [
+            "3277",
+            "3466"
+          ],
+          "identifiers": []
+        },
+        {
+          "text": "Shell completion of `Enum` values used as `Choice` options produces a valid completion result. {issue}`3015` {pr}`3471`",
+          "issue_refs": [
+            "3015",
+            "3471"
+          ],
+          "identifiers": [
+            "Choice",
+            "Enum"
+          ]
+        },
+        {
+          "text": "Fix empty byte-string handling in echo. {issue}`3487` {pr}`3493`",
+          "issue_refs": [
+            "3487",
+            "3493"
+          ],
+          "identifiers": []
+        },
+        {
+          "text": "Fix closed file error with `echo_via_pager`. {issue}`3449` {pr}`3482`",
+          "issue_refs": [
+            "3449",
+            "3482"
+          ],
+          "identifiers": [
+            "echo_via_pager"
+          ]
+        },
+        {
+          "text": "Fix `open_url` on Windows when the file path contains spaces. {issue}`2994` {pr}`3478`",
+          "issue_refs": [
+            "2994",
+            "3478"
+          ],
+          "identifiers": [
+            "open_url"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Version 8.4.0",
+      "version": "8.4.0",
+      "unreleased": false,
+      "released": "2026-05-17",
+      "entries": [
+        {
+          "text": "{class}`ParamType` typing improvements. {pr}`3371` - {class}`ParamType` is now a generic abstract base class, parameterized by its converted value type. - {meth}`~ParamType.convert` return types are narrowed on all concrete types (`str` for {class}`STRING`, `int` for {class}`INT`, etc.). - {meth}`~ParamType.to_info_dict` returns specific {class}`~typing.TypedDict` subclasses instead of `dict[str, Any]`. - {class}`CompositeParamType` and the number-range base are now generic with abstract methods.",
+          "issue_refs": [
+            "3371"
+          ],
+          "identifiers": [
+            "Any",
+            "CompositeParamType",
+            "INT",
+            "ParamType",
+            "STRING",
+            "TypedDict",
+            "convert",
+            "dict",
+            "int",
+            "str",
+            "to_info_dict",
+            "typing"
+          ]
+        },
+        {
+          "text": "Refactor `convert_type` to extract type inference into a private `_guess_type` helper, and add {func}`typing.overload` signatures. {pr}`3372`",
+          "issue_refs": [
+            "3372"
+          ],
+          "identifiers": [
+            "_guess_type",
+            "convert_type",
+            "overload",
+            "typing"
+          ]
+        },
+        {
+          "text": "{class}`Parameter` typing improvements. {pr}`2805` - {class}`Parameter` is now an abstract base class, making explicit that it cannot be instantiated directly. - {attr}`Parameter.name` is now `str` instead of `str | None`. When `expose_value=False`, the name is set to `\"\"` instead of `None`. - The `ctx` parameter of {meth}`Parameter.get_error_hint` is now typed as `Context | None`, matching the runtime behavior.",
+          "issue_refs": [
+            "2805"
+          ],
+          "identifiers": [
+            "Context",
+            "False",
+            "None",
+            "Parameter",
+            "ctx",
+            "expose_value",
+            "get_error_hint",
+            "name",
+            "str"
+          ]
+        },
+        {
+          "text": "Split string values from `default_map` for parameters with `nargs > 1` or {class}`Tuple` type, matching environment variable behavior. {issue}`2745` {pr}`3364`",
+          "issue_refs": [
+            "2745",
+            "3364"
+          ],
+          "identifiers": [
+            "Tuple",
+            "default_map",
+            "nargs"
+          ]
+        },
+        {
+          "text": "Auto-detect `type=UNPROCESSED` for `flag_value` of non-basic types (not `str`, `int`, `float`, or `bool`), so programmer-provided Python objects like classes and enum members are passed through unchanged instead of being stringified. Previously `type=click.UNPROCESSED` had to be set explicitly. {issue}`2012` {pr}`3363`",
+          "issue_refs": [
+            "2012",
+            "3363"
+          ],
+          "identifiers": [
+            "UNPROCESSED",
+            "bool",
+            "click",
+            "flag_value",
+            "float",
+            "int",
+            "str",
+            "type"
+          ]
+        },
+        {
+          "text": "The error hint now uses {meth}`Command.get_help_option_names` to pick non-shadowed help option names, so `Try '... -h'` no longer points to a subcommand option that shadows `-h`. The longest surviving name is shown (`--help` over `-h`) for readability. {issue}`2790` {pr}`3208`",
+          "issue_refs": [
+            "2790",
+            "3208"
+          ],
+          "identifiers": [
+            "Command",
+            "Try",
+            "get_help_option_names",
+            "h",
+            "help"
+          ]
+        },
+        {
+          "text": "Fix readline functionality on non-Windows platforms. Prompt text is now passed directly to readline instead of being printed separately, allowing proper backspace, line editing, and line wrapping behavior. {issue}`2968` {pr}`2969`",
+          "issue_refs": [
+            "2968",
+            "2969"
+          ],
+          "identifiers": []
+        },
+        {
+          "text": "Use {func}`os.startfile` on Windows to open URLs in {func}`open_url`, replacing the `start` built-in which cannot be invoked without `shell=True`. {issue}`2868` {issue}`3164` {pr}`3186`",
+          "issue_refs": [
+            "2868",
+            "3164",
+            "3186"
+          ],
+          "identifiers": [
+            "True",
+            "open_url",
+            "os",
+            "shell",
+            "start",
+            "startfile"
+          ]
+        },
+        {
+          "text": "Fix Fish shell completion errors when option help text contains newlines. {issue}`3043` {pr}`3126`",
+          "issue_refs": [
+            "3043",
+            "3126"
+          ],
+          "identifiers": []
+        },
+        {
+          "text": "Add {class}`NoSuchCommand` exception with suggestions for misspelled commands. {issue}`3107` {pr}`3228`",
+          "issue_refs": [
+            "3107",
+            "3228"
+          ],
+          "identifiers": [
+            "NoSuchCommand"
+          ]
+        },
+        {
+          "text": "Use {class}`ValueError` message when conversion in {class}`FuncParamType` would fail. {issue}`3105` {pr}`3211`",
+          "issue_refs": [
+            "3105",
+            "3211"
+          ],
+          "identifiers": [
+            "FuncParamType",
+            "ValueError"
+          ]
+        },
+        {
+          "text": "Add `click.get_pager_file` for file-like access to an output pager. {pr}`1572` {pr}`3405`",
+          "issue_refs": [
+            "1572",
+            "3405"
+          ],
+          "identifiers": [
+            "click",
+            "get_pager_file"
+          ]
+        },
+        {
+          "text": "{func}`~click.formatting.wrap_text` now measures line width in visible characters, ignoring ANSI escape sequences. {pr}`3420`",
+          "issue_refs": [
+            "3420"
+          ],
+          "identifiers": [
+            "click",
+            "formatting",
+            "wrap_text"
+          ]
+        },
+        {
+          "text": "Fix {meth}`HelpFormatter.write_usage` emitting only a blank line when called without `args`. The usage prefix and program name are now written even when no arguments follow, and the trailing separator space is stripped so the line ends at the program name. {issue}`3360` {pr}`3434`",
+          "issue_refs": [
+            "3360",
+            "3434"
+          ],
+          "identifiers": [
+            "HelpFormatter",
+            "args",
+            "write_usage"
+          ]
+        },
+        {
+          "text": "Show custom error messages from types when {func}`prompt` with `hide_input=True` fails validation, instead of always showing a generic message. Built-in type messages mask the input value. {issue}`2809` {pr}`3256`",
+          "issue_refs": [
+            "2809",
+            "3256"
+          ],
+          "identifiers": [
+            "True",
+            "hide_input",
+            "prompt"
+          ]
+        },
+        {
+          "text": "Add `capture` parameter to {class}`CliRunner` with two modes: `sys` (default) and `fd`. `fd` redirects file descriptors `1` and `2` via {func}`os.dup2` so output that bypasses `sys.stdout` (stale stream references, C extensions, subprocesses, `faulthandler`) is captured with proper isolation. {issue}`854` {issue}`2412` {issue}`2468` {issue}`2497` {issue}`2761` {issue}`2827` {issue}`2865` {pr}`3391`",
+          "issue_refs": [
+            "854",
+            "2412",
+            "2468",
+            "2497",
+            "2761",
+            "2827",
+            "2865",
+            "3391"
+          ],
+          "identifiers": [
+            "CliRunner",
+            "capture",
+            "dup2",
+            "faulthandler",
+            "fd",
+            "os",
+            "stdout",
+            "sys"
+          ]
+        },
+        {
+          "text": "Revert the `8.3.3` change that exposed the original file descriptor via `fileno()` on the redirected `CliRunner` streams in the default capture mode. `os.dup2(w, sys.stdout.fileno())` calls inside a CLI no longer mutate the host runner's stdout, which broke Pytest's `fd`-level capture teardown. C-level consumers that need a real `fd` should use `capture=\"fd\"`. {issue}`3384` {pr}`3391`",
+          "issue_refs": [
+            "3384",
+            "3391"
+          ],
+          "identifiers": [
+            "CliRunner",
+            "capture",
+            "dup2",
+            "fd",
+            "fileno",
+            "os",
+            "stdout",
+            "sys",
+            "w"
+          ]
+        },
+        {
+          "text": "Mark additional built-in strings with `gettext()` to extend translation coverage. {pr}`2902`",
+          "issue_refs": [
+            "2902"
+          ],
+          "identifiers": [
+            "gettext"
+          ]
+        },
+        {
+          "text": "Fix feature switch groups (several `flag_value` options sharing one parameter name) silently dropping an explicit `default` when a sibling option without an explicit default was declared first. Arbitration is now source-aware: a more explicit {class}`ParameterSource` always wins, and within `ParameterSource.DEFAULT`, an option that received an explicit `default=` keyword wins over a sibling whose default was auto-derived. The 8.3.x first-wins fallback for remaining ties was reverted to the pre-8.3.x last-wins fallback. {issue}`3403` {pr}`3404`",
+          "issue_refs": [
+            "3403",
+            "3404"
+          ],
+          "identifiers": [
+            "DEFAULT",
+            "ParameterSource",
+            "default",
+            "flag_value"
+          ]
+        },
+        {
+          "text": "Fix missing space between option help text and the `(DEPRECATED)` label, and localize the option label so it matches the command label. The label and the `DeprecationWarning` reason suffix are now produced by shared helpers. {pr}`3423`",
+          "issue_refs": [
+            "3423"
+          ],
+          "identifiers": [
+            "DEPRECATED",
+            "DeprecationWarning"
+          ]
+        },
+        {
+          "text": "Document short option stacking (`-abc` is parsed as `-a -b -c`) and clarify that multi-character short option names are not supported. {issue}`2779` {pr}`3431`",
+          "issue_refs": [
+            "2779",
+            "3431"
+          ],
+          "identifiers": [
+            "a",
+            "abc",
+            "b",
+            "c"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Version 8.3.3",
+      "version": "8.3.3",
+      "unreleased": false,
+      "released": "2026-04-20",
+      "entries": [
+        {
+          "text": "Use {func}`shlex.split` to split pager and editor commands into `argv` lists for {class}`subprocess.Popen`, removing `shell=True`. {issue}`1026` {pr}`1477` {pr}`2775`",
+          "issue_refs": [
+            "1026",
+            "1477",
+            "2775"
+          ],
+          "identifiers": [
+            "Popen",
+            "True",
+            "argv",
+            "shell",
+            "shlex",
+            "split",
+            "subprocess"
+          ]
+        },
+        {
+          "text": "Fix `TypeError` when rendering help for an option whose default value is an object that doesn't support equality comparison with strings, such as `semver.Version`. {issue}`3298` {pr}`3299`",
+          "issue_refs": [
+            "3298",
+            "3299"
+          ],
+          "identifiers": [
+            "TypeError",
+            "Version",
+            "semver"
+          ]
+        },
+        {
+          "text": "Fix pager test pollution under parallel execution by using pytest's `tmp_path` fixture instead of a shared temporary file path. {pr}`3238`",
+          "issue_refs": [
+            "3238"
+          ],
+          "identifiers": [
+            "tmp_path"
+          ]
+        },
+        {
+          "text": "Treat `Sentinel.UNSET` values in a `default_map` as absent, so they fall through to the next default source instead of being used as the value. {issue}`3224` {pr}`3240`",
+          "issue_refs": [
+            "3224",
+            "3240"
+          ],
+          "identifiers": [
+            "Sentinel",
+            "UNSET",
+            "default_map"
+          ]
+        },
+        {
+          "text": "Patch `pdb.Pdb` in `CliRunner` isolation so `pdb.set_trace()`, `breakpoint()`, and debuggers subclassing `pdb.Pdb` (ipdb, pdbpp) can interact with the real terminal instead of the captured I/O streams. {issue}`654` {issue}`824` {issue}`843` {pr}`951` {pr}`3235`",
+          "issue_refs": [
+            "654",
+            "824",
+            "843",
+            "951",
+            "3235"
+          ],
+          "identifiers": [
+            "CliRunner",
+            "Pdb",
+            "breakpoint",
+            "pdb",
+            "set_trace"
+          ]
+        },
+        {
+          "text": "Add optional randomized parallel test execution using `pytest-randomly` and `pytest-xdist` to detect test pollution and race conditions. {pr}`3151`",
+          "issue_refs": [
+            "3151"
+          ],
+          "identifiers": [
+            "pytest",
+            "randomly",
+            "xdist"
+          ]
+        },
+        {
+          "text": "Add contributor documentation for running stress tests, randomized parallel tests, and Flask smoke tests. {pr}`3151` {pr}`3177`",
+          "issue_refs": [
+            "3151",
+            "3177"
+          ],
+          "identifiers": []
+        },
+        {
+          "text": "Show custom `show_default` string in prompts, matching the existing help text behavior. {issue}`2836` {pr}`2837` {pr}`3165` {pr}`3262` {pr}`3280` {pr}`3328`",
+          "issue_refs": [
+            "2836",
+            "2837",
+            "3165",
+            "3262",
+            "3280",
+            "3328"
+          ],
+          "identifiers": [
+            "show_default"
+          ]
+        },
+        {
+          "text": "Fix `default=True` with boolean `flag_value` always returning the `flag_value` instead of `True`. The `default=True` to `flag_value` substitution now only applies to non-boolean flags, where `True` acts as a sentinel meaning \"activate this flag by default\". For boolean flags, `default=True` is returned as a literal value. {issue}`3111` {pr}`3239`",
+          "issue_refs": [
+            "3111",
+            "3239"
+          ],
+          "identifiers": [
+            "True",
+            "default",
+            "flag_value"
+          ]
+        },
+        {
+          "text": "Mark `make_default_short_help` as private API. {issue}`3189` {pr}`3250`",
+          "issue_refs": [
+            "3189",
+            "3250"
+          ],
+          "identifiers": [
+            "make_default_short_help"
+          ]
+        },
+        {
+          "text": "`CliRunner`'s redirected streams now expose the original file descriptor via `fileno()`, so that `faulthandler`, `subprocess`, and other C-level consumers no longer crash with `io.UnsupportedOperation`. {issue}`2865`",
+          "issue_refs": [
+            "2865"
+          ],
+          "identifiers": [
+            "CliRunner",
+            "UnsupportedOperation",
+            "faulthandler",
+            "fileno",
+            "io",
+            "subprocess"
+          ]
+        },
+        {
+          "text": "Change {class}`ParameterSource` to an {class}`~enum.IntEnum` and reorder its members from most to least explicit, so values can be compared to check whether a parameter was explicitly provided. {issue}`2879` {pr}`3248`",
+          "issue_refs": [
+            "2879",
+            "3248"
+          ],
+          "identifiers": [
+            "IntEnum",
+            "ParameterSource",
+            "enum"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Version 8.3.2",
+      "version": "8.3.2",
+      "unreleased": false,
+      "released": "2026-04-02",
+      "entries": [
+        {
+          "text": "Fix handling of `flag_value` when `is_flag=False` to allow such options to be used without an explicit value. {issue}`3084` {pr}`3152`",
+          "issue_refs": [
+            "3084",
+            "3152"
+          ],
+          "identifiers": [
+            "False",
+            "flag_value",
+            "is_flag"
+          ]
+        },
+        {
+          "text": "Hide `Sentinel.UNSET` values as `None` when using `lookup_default()`. {issue}`3136` {pr}`3199` {pr}`3202` {pr}`3209` {pr}`3212` {pr}`3224`",
+          "issue_refs": [
+            "3136",
+            "3199",
+            "3202",
+            "3209",
+            "3212",
+            "3224"
+          ],
+          "identifiers": [
+            "None",
+            "Sentinel",
+            "UNSET",
+            "lookup_default"
+          ]
+        },
+        {
+          "text": "Prevent `_NamedTextIOWrapper` from closing streams owned by `StreamMixer`. {issue}`824` {issue}`2991` {issue}`2993` {issue}`3110` {pr}`3139` {pr}`3140`",
+          "issue_refs": [
+            "824",
+            "2991",
+            "2993",
+            "3110",
+            "3139",
+            "3140"
+          ],
+          "identifiers": [
+            "StreamMixer",
+            "_NamedTextIOWrapper"
+          ]
+        },
+        {
+          "text": "Add comprehensive tests for `CliRunner` stream lifecycle, covering logging interaction, multi-threaded safety, and sequential invocation isolation. Add high-iteration stress tests behind a `stress` marker with a dedicated CI job. {pr}`3139`",
+          "issue_refs": [
+            "3139"
+          ],
+          "identifiers": [
+            "CliRunner",
+            "stress"
+          ]
+        },
+        {
+          "text": "Fix callable `flag_value` being instantiated when used as a default via `default=True`. {issue}`3121` {pr}`3201` {pr}`3213` {pr}`3225`",
+          "issue_refs": [
+            "3121",
+            "3201",
+            "3213",
+            "3225"
+          ],
+          "identifiers": [
+            "True",
+            "default",
+            "flag_value"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Version 8.3.1",
+      "version": "8.3.1",
+      "unreleased": false,
+      "released": "2025-11-15",
+      "entries": [
+        {
+          "text": "Don't discard pager arguments by correctly using `subprocess.Popen`. {issue}`3039` {pr}`3055`",
+          "issue_refs": [
+            "3039",
+            "3055"
+          ],
+          "identifiers": [
+            "Popen",
+            "subprocess"
+          ]
+        },
+        {
+          "text": "Replace `Sentinel.UNSET` default values by `None` as they're passed through the `Context.invoke()` method. {issue}`3066` {issue}`3065` {pr}`3068`",
+          "issue_refs": [
+            "3065",
+            "3066",
+            "3068"
+          ],
+          "identifiers": [
+            "Context",
+            "None",
+            "Sentinel",
+            "UNSET",
+            "invoke"
+          ]
+        },
+        {
+          "text": "Fix conversion of `Sentinel.UNSET` happening too early, which caused incorrect behavior for multiple parameters using the same name. {issue}`3071` {pr}`3079`",
+          "issue_refs": [
+            "3071",
+            "3079"
+          ],
+          "identifiers": [
+            "Sentinel",
+            "UNSET"
+          ]
+        },
+        {
+          "text": "Hide `Sentinel.UNSET` values as `None` when looking up for other parameters through the context inside parameter callbacks. {issue}`3136` {pr}`3137`",
+          "issue_refs": [
+            "3136",
+            "3137"
+          ],
+          "identifiers": [
+            "None",
+            "Sentinel",
+            "UNSET"
+          ]
+        },
+        {
+          "text": "Fix rendering when `prompt` and `confirm` parameter `prompt_suffix` is empty. {issue}`3019` {pr}`3021`",
+          "issue_refs": [
+            "3019",
+            "3021"
+          ],
+          "identifiers": [
+            "confirm",
+            "prompt",
+            "prompt_suffix"
+          ]
+        },
+        {
+          "text": "When `Sentinel.UNSET` is found during parsing, it will skip calls to `type_cast_value`. {issue}`3069` {pr}`3090`",
+          "issue_refs": [
+            "3069",
+            "3090"
+          ],
+          "identifiers": [
+            "Sentinel",
+            "UNSET",
+            "type_cast_value"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Version 8.3.0",
+      "version": "8.3.0",
+      "unreleased": false,
+      "released": "2025-09-17",
+      "entries": [
+        {
+          "text": "**Improved flag option handling**: Reworked the relationship between `flag_value` and `default` parameters for better consistency: - The `default` parameter value is now preserved as-is and passed directly to CLI functions (no more unexpected transformations) - Exception: flag options with `default=True` maintain backward compatibility by defaulting to their `flag_value` - The `default` parameter can now be any type (`bool`, `None`, etc.) - Fixes inconsistencies reported in: {issue}`1992` {issue}`2514` {issue}`2610` {issue}`3024` {pr}`3030`",
+          "issue_refs": [
+            "1992",
+            "2514",
+            "2610",
+            "3024",
+            "3030"
+          ],
+          "identifiers": [
+            "None",
+            "True",
+            "bool",
+            "default",
+            "flag_value"
+          ]
+        },
+        {
+          "text": "Allow `default` to be set on `Argument` for `nargs = -1`. {issue}`2164` {pr}`3030`",
+          "issue_refs": [
+            "2164",
+            "3030"
+          ],
+          "identifiers": [
+            "Argument",
+            "default",
+            "nargs"
+          ]
+        },
+        {
+          "text": "Show correct auto complete value for `nargs` option in combination with flag option {issue}`2813`",
+          "issue_refs": [
+            "2813"
+          ],
+          "identifiers": [
+            "nargs"
+          ]
+        },
+        {
+          "text": "Fix handling of quoted and escaped parameters in Fish autocompletion. {issue}`2995` {pr}`3013`",
+          "issue_refs": [
+            "2995",
+            "3013"
+          ],
+          "identifiers": []
+        },
+        {
+          "text": "Lazily import `shutil`. {pr}`3023`",
+          "issue_refs": [
+            "3023"
+          ],
+          "identifiers": [
+            "shutil"
+          ]
+        },
+        {
+          "text": "Properly forward exception information to resources registered with `click.core.Context.with_resource()`. {issue}`2447` {pr}`3058`",
+          "issue_refs": [
+            "2447",
+            "3058"
+          ],
+          "identifiers": [
+            "Context",
+            "click",
+            "core",
+            "with_resource"
+          ]
+        },
+        {
+          "text": "Fix regression related to EOF handling in `CliRunner`. {issue}`2939` {pr}`2940`",
+          "issue_refs": [
+            "2939",
+            "2940"
+          ],
+          "identifiers": [
+            "CliRunner"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Version 8.2.2",
+      "version": "8.2.2",
+      "unreleased": false,
+      "released": "2025-07-31",
+      "entries": [
+        {
+          "text": "Fix reconciliation of `default`, `flag_value` and `type` parameters for flag options, as well as parsing and normalization of environment variables. {issue}`2952` {pr}`2956`",
+          "issue_refs": [
+            "2952",
+            "2956"
+          ],
+          "identifiers": [
+            "default",
+            "flag_value",
+            "type"
+          ]
+        },
+        {
+          "text": "Fix typing issue in `BadParameter` and `MissingParameter` exceptions for the parameter `param_hint` that did not allow for a sequence of string where the underlying function `_join_param_hints` allows for it. {issue}`2777` {pr}`2990`",
+          "issue_refs": [
+            "2777",
+            "2990"
+          ],
+          "identifiers": [
+            "BadParameter",
+            "MissingParameter",
+            "_join_param_hints",
+            "param_hint"
+          ]
+        },
+        {
+          "text": "Use the value of `Enum` choices to render their default value in help screen. Refs {issue}`2911` {pr}`3004`",
+          "issue_refs": [
+            "2911",
+            "3004"
+          ],
+          "identifiers": [
+            "Enum"
+          ]
+        },
+        {
+          "text": "Fix completion for the Z shell (`zsh`) for completion items containing colons. {issue}`2703` {pr}`2846`",
+          "issue_refs": [
+            "2703",
+            "2846"
+          ],
+          "identifiers": [
+            "zsh"
+          ]
+        },
+        {
+          "text": "Don't include envvar in error hint when not configured. {issue}`2971` {pr}`2972`",
+          "issue_refs": [
+            "2971",
+            "2972"
+          ],
+          "identifiers": []
+        },
+        {
+          "text": "Fix a rare race in `click.testing.StreamMixer`'s finalization that manifested as a `ValueError` on close in a multi-threaded test session. {issue}`2993` {pr}`2991`",
+          "issue_refs": [
+            "2991",
+            "2993"
+          ],
+          "identifiers": [
+            "StreamMixer",
+            "ValueError",
+            "click",
+            "testing"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Version 8.2.1",
+      "version": "8.2.1",
+      "unreleased": false,
+      "released": "2025-05-20",
+      "entries": [
+        {
+          "text": "Fix flag value handling for flag options with a provided type. {issue}`2894` {issue}`2897` {pr}`2930`",
+          "issue_refs": [
+            "2894",
+            "2897",
+            "2930"
+          ],
+          "identifiers": []
+        },
+        {
+          "text": "Fix shell completion for nested groups. {issue}`2906` {pr}`2907`",
+          "issue_refs": [
+            "2906",
+            "2907"
+          ],
+          "identifiers": []
+        },
+        {
+          "text": "Flush `sys.stderr` at the end of `CliRunner.invoke`. {issue}`2682`",
+          "issue_refs": [
+            "2682"
+          ],
+          "identifiers": [
+            "CliRunner",
+            "invoke",
+            "stderr",
+            "sys"
+          ]
+        },
+        {
+          "text": "Fix EOF handling for stdin input in CliRunner. {issue}`2787`",
+          "issue_refs": [
+            "2787"
+          ],
+          "identifiers": []
+        }
+      ]
+    },
+    {
+      "title": "Version 8.2.0",
+      "version": "8.2.0",
+      "unreleased": false,
+      "released": "2025-05-10",
+      "entries": [
+        {
+          "text": "Drop support for Python 3.7, 3.8, and 3.9. {pr}`2588` {pr}`2893`",
+          "issue_refs": [
+            "2588",
+            "2893"
+          ],
+          "identifiers": []
+        },
+        {
+          "text": "Use modern packaging metadata with `pyproject.toml` instead of `setup.cfg`. {pr}`2438`",
+          "issue_refs": [
+            "2438"
+          ],
+          "identifiers": [
+            "cfg",
+            "pyproject",
+            "setup",
+            "toml"
+          ]
+        },
+        {
+          "text": "Use `flit_core` instead of `setuptools` as build backend. {pr}`2543`",
+          "issue_refs": [
+            "2543"
+          ],
+          "identifiers": [
+            "flit_core",
+            "setuptools"
+          ]
+        },
+        {
+          "text": "Deprecate the `__version__` attribute. Use feature detection, or `importlib.metadata.version(\"click\")`, instead. {issue}`2598`",
+          "issue_refs": [
+            "2598"
+          ],
+          "identifiers": [
+            "__version__",
+            "click",
+            "importlib",
+            "metadata",
+            "version"
+          ]
+        },
+        {
+          "text": "`BaseCommand` is deprecated. `Command` is the base class for all commands. {issue}`2589`",
+          "issue_refs": [
+            "2589"
+          ],
+          "identifiers": [
+            "BaseCommand",
+            "Command"
+          ]
+        },
+        {
+          "text": "`MultiCommand` is deprecated. `Group` is the base class for all group commands. {issue}`2590`",
+          "issue_refs": [
+            "2590"
+          ],
+          "identifiers": [
+            "Group",
+            "MultiCommand"
+          ]
+        },
+        {
+          "text": "The current parser and related classes and methods, are deprecated. {issue}`2205` - `OptionParser` and the `parser` module, which is a modified copy of `optparse` in the standard library. - `Context.protected_args` is unneeded. `Context.args` contains any remaining arguments while parsing. - `Parameter.add_to_parser` (on both `Argument` and `Option`) is unneeded. Parsing works directly without building a separate parser. - `split_arg_string` is moved from `parser` to `shell_completion`.",
+          "issue_refs": [
+            "2205"
+          ],
+          "identifiers": [
+            "Argument",
+            "Context",
+            "Option",
+            "OptionParser",
+            "Parameter",
+            "add_to_parser",
+            "args",
+            "optparse",
+            "parser",
+            "protected_args",
+            "shell_completion",
+            "split_arg_string"
+          ]
+        },
+        {
+          "text": "Enable deferred evaluation of annotations with `from __future__ import annotations`. {pr}`2270`",
+          "issue_refs": [
+            "2270"
+          ],
+          "identifiers": [
+            "__future__",
+            "annotations",
+            "from",
+            "import"
+          ]
+        },
+        {
+          "text": "When generating a command's name from a decorated function's name, the suffixes `_command`, `_cmd`, `_group`, and `_grp` are removed. {issue}`2322`",
+          "issue_refs": [
+            "2322"
+          ],
+          "identifiers": [
+            "_cmd",
+            "_command",
+            "_group",
+            "_grp"
+          ]
+        },
+        {
+          "text": "Show the `types.ParamType.name` for `types.Choice` options within `--help` message if `show_choices=False` is specified. {issue}`2356`",
+          "issue_refs": [
+            "2356"
+          ],
+          "identifiers": [
+            "Choice",
+            "False",
+            "ParamType",
+            "help",
+            "name",
+            "show_choices",
+            "types"
+          ]
+        },
+        {
+          "text": "Do not display default values in prompts when `Option.show_default` is `False`. {pr}`2509`",
+          "issue_refs": [
+            "2509"
+          ],
+          "identifiers": [
+            "False",
+            "Option",
+            "show_default"
+          ]
+        },
+        {
+          "text": "Add `get_help_extra` method on `Option` to fetch the generated extra items used in `get_help_record` to render help text. {issue}`2516` {pr}`2517`",
+          "issue_refs": [
+            "2516",
+            "2517"
+          ],
+          "identifiers": [
+            "Option",
+            "get_help_extra",
+            "get_help_record"
+          ]
+        },
+        {
+          "text": "Keep stdout and stderr streams independent in `CliRunner`. Always collect stderr output and never raise an exception. Add a new output stream to simulate what the user sees in its terminal. Removes the `mix_stderr` parameter in `CliRunner`. {issue}`2522` {pr}`2523`",
+          "issue_refs": [
+            "2522",
+            "2523"
+          ],
+          "identifiers": [
+            "CliRunner",
+            "mix_stderr"
+          ]
+        },
+        {
+          "text": "`Option.show_envvar` now also shows environment variable in error messages. {issue}`2695` {pr}`2696`",
+          "issue_refs": [
+            "2695",
+            "2696"
+          ],
+          "identifiers": [
+            "Option",
+            "show_envvar"
+          ]
+        },
+        {
+          "text": "`Context.close` will be called on exit. This results in all `Context.call_on_close` callbacks and context managers added via `Context.with_resource` to be closed on exit as well. {pr}`2680`",
+          "issue_refs": [
+            "2680"
+          ],
+          "identifiers": [
+            "Context",
+            "call_on_close",
+            "close",
+            "with_resource"
+          ]
+        },
+        {
+          "text": "Add `ProgressBar(hidden: bool)` to allow hiding the progressbar. {issue}`2609`",
+          "issue_refs": [
+            "2609"
+          ],
+          "identifiers": [
+            "ProgressBar",
+            "bool",
+            "hidden"
+          ]
+        },
+        {
+          "text": "A `UserWarning` will be shown when multiple parameters attempt to use the same name. {issue}`2396`",
+          "issue_refs": [
+            "2396"
+          ],
+          "identifiers": [
+            "UserWarning"
+          ]
+        },
+        {
+          "text": "When using `Option.envvar` with `Option.flag_value`, the `flag_value` will always be used instead of the value of the environment variable. {issue}`2746` {pr}`2788`",
+          "issue_refs": [
+            "2746",
+            "2788"
+          ],
+          "identifiers": [
+            "Option",
+            "envvar",
+            "flag_value"
+          ]
+        },
+        {
+          "text": "Add `Choice.get_invalid_choice_message` method for customizing the invalid choice message. {issue}`2621` {pr}`2622`",
+          "issue_refs": [
+            "2621",
+            "2622"
+          ],
+          "identifiers": [
+            "Choice",
+            "get_invalid_choice_message"
+          ]
+        },
+        {
+          "text": "If help is shown because `no_args_is_help` is enabled (defaults to `True` for groups, `False` for commands), the exit code is 2 instead of 0. {issue}`1489` {pr}`1489`",
+          "issue_refs": [
+            "1489"
+          ],
+          "identifiers": [
+            "False",
+            "True",
+            "no_args_is_help"
+          ]
+        },
+        {
+          "text": "Contexts created during shell completion are closed properly, fixing a `ResourceWarning` when using `click.File`. {issue}`2644` {pr}`2800` {pr}`2767`",
+          "issue_refs": [
+            "2644",
+            "2767",
+            "2800"
+          ],
+          "identifiers": [
+            "File",
+            "ResourceWarning",
+            "click"
+          ]
+        },
+        {
+          "text": "`click.edit(filename)` now supports passing an iterable of filenames in case the editor supports editing multiple files at once. Its return type is now also typed: `AnyStr` if `text` is passed, otherwise `None`. {issue}`2067` {pr}`2068`",
+          "issue_refs": [
+            "2067",
+            "2068"
+          ],
+          "identifiers": [
+            "AnyStr",
+            "None",
+            "click",
+            "edit",
+            "filename",
+            "text"
+          ]
+        },
+        {
+          "text": "Specialized typing of `progressbar(length=...)` as `ProgressBar[int]`. {pr}`2630`",
+          "issue_refs": [
+            "2630"
+          ],
+          "identifiers": [
+            "ProgressBar",
+            "int",
+            "length",
+            "progressbar"
+          ]
+        },
+        {
+          "text": "Improve `echo_via_pager` behaviour in face of errors. {issue}`2674` - Terminate the pager in case a generator passed to `echo_via_pager` raises an exception. - Ensure to always close the pipe to the pager process and wait for it to terminate. - `echo_via_pager` will not ignore `KeyboardInterrupt` anymore. This allows the user to search for future output of the generator when using less and then aborting the program using ctrl-c.",
+          "issue_refs": [
+            "2674"
+          ],
+          "identifiers": [
+            "KeyboardInterrupt",
+            "echo_via_pager"
+          ]
+        },
+        {
+          "text": "`deprecated: bool | str` can now be used on options and arguments. This previously was only available for `Command`. The message can now also be customised by using a `str` instead of a `bool`. {issue}`2263` {pr}`2271` - `Command.deprecated` formatting in `--help` changed from `(Deprecated) help` to `help (DEPRECATED)`. - Parameters cannot be required nor prompted or an error is raised. - A warning will be printed when something deprecated is used.",
+          "issue_refs": [
+            "2263",
+            "2271"
+          ],
+          "identifiers": [
+            "Command",
+            "DEPRECATED",
+            "Deprecated",
+            "bool",
+            "deprecated",
+            "help",
+            "str"
+          ]
+        },
+        {
+          "text": "Add a `catch_exceptions` parameter to `CliRunner`. If `catch_exceptions` is not passed to `CliRunner.invoke`, the value from `CliRunner` is used. {issue}`2817` {pr}`2818`",
+          "issue_refs": [
+            "2817",
+            "2818"
+          ],
+          "identifiers": [
+            "CliRunner",
+            "catch_exceptions",
+            "invoke"
+          ]
+        },
+        {
+          "text": "`Option.flag_value` will no longer have a default value set based on `Option.default` if `Option.is_flag` is `False`. This results in `Option.default` not needing to implement `__bool__`. {pr}`2829`",
+          "issue_refs": [
+            "2829"
+          ],
+          "identifiers": [
+            "False",
+            "Option",
+            "__bool__",
+            "default",
+            "flag_value",
+            "is_flag"
+          ]
+        },
+        {
+          "text": "Incorrect `click.edit` typing has been corrected. {pr}`2804`",
+          "issue_refs": [
+            "2804"
+          ],
+          "identifiers": [
+            "click",
+            "edit"
+          ]
+        },
+        {
+          "text": "`Choice` is now generic and supports any iterable value. This allows you to use enums and other non-`str` values. {pr}`2796` {issue}`605`",
+          "issue_refs": [
+            "605",
+            "2796"
+          ],
+          "identifiers": [
+            "Choice",
+            "str"
+          ]
+        },
+        {
+          "text": "Fix setup of help option's defaults when using a custom class on its decorator. Removes `HelpOption`. {issue}`2832` {pr}`2840`",
+          "issue_refs": [
+            "2832",
+            "2840"
+          ],
+          "identifiers": [
+            "HelpOption"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Version 8.1.8",
+      "version": "8.1.8",
+      "unreleased": false,
+      "released": "2024-12-19",
+      "entries": [
+        {
+          "text": "Fix an issue with type hints for `click.open_file()`. {issue}`2717`",
+          "issue_refs": [
+            "2717"
+          ],
+          "identifiers": [
+            "click",
+            "open_file"
+          ]
+        },
+        {
+          "text": "Fix issue where error message for invalid `click.Path` displays on multiple lines. {issue}`2697`",
+          "issue_refs": [
+            "2697"
+          ],
+          "identifiers": [
+            "Path",
+            "click"
+          ]
+        },
+        {
+          "text": "Fixed issue that prevented a default value of `\"\"` from being displayed in the help for an option. {issue}`2500`",
+          "issue_refs": [
+            "2500"
+          ],
+          "identifiers": []
+        },
+        {
+          "text": "The test runner handles stripping color consistently on Windows. {issue}`2705`",
+          "issue_refs": [
+            "2705"
+          ],
+          "identifiers": []
+        },
+        {
+          "text": "Show correct value for flag default when using `default_map`. {issue}`2632`",
+          "issue_refs": [
+            "2632"
+          ],
+          "identifiers": [
+            "default_map"
+          ]
+        },
+        {
+          "text": "Fix `click.echo(color=...)` passing `color` to coloroma so it can be forced on Windows. {issue}`2606`.",
+          "issue_refs": [
+            "2606"
+          ],
+          "identifiers": [
+            "click",
+            "color",
+            "echo"
+          ]
+        },
+        {
+          "text": "More robust bash version check, fixing problem on Windows with git-bash. {issue}`2638`",
+          "issue_refs": [
+            "2638"
+          ],
+          "identifiers": []
+        },
+        {
+          "text": "Cache the help option generated by the `help_option_names` setting to respect its eagerness. {pr}`2811`",
+          "issue_refs": [
+            "2811"
+          ],
+          "identifiers": [
+            "help_option_names"
+          ]
+        },
+        {
+          "text": "Replace uses of `os.system` with `subprocess.Popen`. {issue}`1476`",
+          "issue_refs": [
+            "1476"
+          ],
+          "identifiers": [
+            "Popen",
+            "os",
+            "subprocess",
+            "system"
+          ]
+        },
+        {
+          "text": "Exceptions generated during a command will use the context's `color` setting when being displayed. {issue}`2193`",
+          "issue_refs": [
+            "2193"
+          ],
+          "identifiers": [
+            "color"
+          ]
+        },
+        {
+          "text": "Error message when defining option with invalid name is more descriptive. {issue}`2452`",
+          "issue_refs": [
+            "2452"
+          ],
+          "identifiers": []
+        },
+        {
+          "text": "Refactor code generating default `--help` option to deduplicate code. {pr}`2563`",
+          "issue_refs": [
+            "2563"
+          ],
+          "identifiers": [
+            "help"
+          ]
+        },
+        {
+          "text": "Test `CLIRunner` resets patched `_compat.should_strip_ansi`. {issue}`2732`",
+          "issue_refs": [
+            "2732"
+          ],
+          "identifiers": [
+            "CLIRunner",
+            "_compat",
+            "should_strip_ansi"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Version 8.1.7",
+      "version": "8.1.7",
+      "unreleased": false,
+      "released": "2023-08-17",
+      "entries": [
+        {
+          "text": "Fix issue with regex flags in shell completion. {issue}`2581`",
+          "issue_refs": [
+            "2581"
+          ],
+          "identifiers": []
+        },
+        {
+          "text": "Bash version detection issues a warning instead of an error. {issue}`2574`",
+          "issue_refs": [
+            "2574"
+          ],
+          "identifiers": []
+        },
+        {
+          "text": "Fix issue with completion script for Fish shell. {issue}`2567`",
+          "issue_refs": [
+            "2567"
+          ],
+          "identifiers": []
+        }
+      ]
+    },
+    {
+      "title": "Version 8.1.6",
+      "version": "8.1.6",
+      "unreleased": false,
+      "released": "2023-07-18",
+      "entries": [
+        {
+          "text": "Fix an issue with type hints for `@click.group()`. {issue}`2558`",
+          "issue_refs": [
+            "2558"
+          ],
+          "identifiers": [
+            "click",
+            "group"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Version 8.1.5",
+      "version": "8.1.5",
+      "unreleased": false,
+      "released": "2023-07-13",
+      "entries": [
+        {
+          "text": "Fix an issue with type hints for `@click.command()`, `@click.option()`, and other decorators. Introduce typing tests. {issue}`2558`",
+          "issue_refs": [
+            "2558"
+          ],
+          "identifiers": [
+            "click",
+            "command",
+            "option"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Version 8.1.4",
+      "version": "8.1.4",
+      "unreleased": false,
+      "released": "2023-07-06",
+      "entries": [
+        {
+          "text": "Replace all `typing.Dict` occurrences to `typing.MutableMapping` for parameter hints. {issue}`2255`",
+          "issue_refs": [
+            "2255"
+          ],
+          "identifiers": [
+            "Dict",
+            "MutableMapping",
+            "typing"
+          ]
+        },
+        {
+          "text": "Improve type hinting for decorators and give all generic types parameters. {issue}`2398`",
+          "issue_refs": [
+            "2398"
+          ],
+          "identifiers": []
+        },
+        {
+          "text": "Fix return value and type signature of `shell_completion.add_completion_class` function. {pr}`2421`",
+          "issue_refs": [
+            "2421"
+          ],
+          "identifiers": [
+            "add_completion_class",
+            "shell_completion"
+          ]
+        },
+        {
+          "text": "Bash version detection doesn't fail on Windows. {issue}`2461`",
+          "issue_refs": [
+            "2461"
+          ],
+          "identifiers": []
+        },
+        {
+          "text": "Completion works if there is a dot (`.`) in the program name. {issue}`2166`",
+          "issue_refs": [
+            "2166"
+          ],
+          "identifiers": []
+        },
+        {
+          "text": "Improve type annotations for pyright type checker. {issue}`2268`",
+          "issue_refs": [
+            "2268"
+          ],
+          "identifiers": []
+        },
+        {
+          "text": "Improve responsiveness of `click.clear()`. {issue}`2284`",
+          "issue_refs": [
+            "2284"
+          ],
+          "identifiers": [
+            "clear",
+            "click"
+          ]
+        },
+        {
+          "text": "Improve command name detection when using Shiv or PEX. {issue}`2332`",
+          "issue_refs": [
+            "2332"
+          ],
+          "identifiers": []
+        },
+        {
+          "text": "Avoid showing empty lines if command help text is empty. {issue}`2368`",
+          "issue_refs": [
+            "2368"
+          ],
+          "identifiers": []
+        },
+        {
+          "text": "ZSH completion script works when loaded from `fpath`. {issue}`2344`.",
+          "issue_refs": [
+            "2344"
+          ],
+          "identifiers": [
+            "fpath"
+          ]
+        },
+        {
+          "text": "`EOFError` and `KeyboardInterrupt` tracebacks are not suppressed when `standalone_mode` is disabled. {issue}`2380`",
+          "issue_refs": [
+            "2380"
+          ],
+          "identifiers": [
+            "EOFError",
+            "KeyboardInterrupt",
+            "standalone_mode"
+          ]
+        },
+        {
+          "text": "`@group.command` does not fail if the group was created with a custom `command_class`. {issue}`2416`",
+          "issue_refs": [
+            "2416"
+          ],
+          "identifiers": [
+            "command",
+            "command_class",
+            "group"
+          ]
+        },
+        {
+          "text": "`multiple=True` is allowed for flag options again and does not require setting `default=()`. {issue}`2246, 2292, 2295`",
+          "issue_refs": [],
+          "identifiers": [
+            "True",
+            "default",
+            "multiple"
+          ]
+        },
+        {
+          "text": "Make the decorators returned by `@argument()` and `@option()` reusable when the `cls` parameter is used. {issue}`2294`",
+          "issue_refs": [
+            "2294"
+          ],
+          "identifiers": [
+            "argument",
+            "cls",
+            "option"
+          ]
+        },
+        {
+          "text": "Don't fail when writing filenames to streams with strict errors. Replace invalid bytes with the replacement character (`\ufffd`). {issue}`2395`",
+          "issue_refs": [
+            "2395"
+          ],
+          "identifiers": []
+        },
+        {
+          "text": "Remove unnecessary attempt to detect MSYS2 environment. {issue}`2355`",
+          "issue_refs": [
+            "2355"
+          ],
+          "identifiers": []
+        },
+        {
+          "text": "Remove outdated and unnecessary detection of App Engine environment. {pr}`2554`",
+          "issue_refs": [
+            "2554"
+          ],
+          "identifiers": []
+        },
+        {
+          "text": "`echo()` does not fail when no streams are attached, such as with `pythonw` on Windows. {issue}`2415`",
+          "issue_refs": [
+            "2415"
+          ],
+          "identifiers": [
+            "echo",
+            "pythonw"
+          ]
+        },
+        {
+          "text": "Argument with `expose_value=False` do not cause completion to fail. {issue}`2336`",
+          "issue_refs": [
+            "2336"
+          ],
+          "identifiers": [
+            "False",
+            "expose_value"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Version 8.1.3",
+      "version": "8.1.3",
+      "unreleased": false,
+      "released": "2022-04-28",
+      "entries": [
+        {
+          "text": "Use verbose form of `typing.Callable` for `@command` and `@group`. {issue}`2255`",
+          "issue_refs": [
+            "2255"
+          ],
+          "identifiers": [
+            "Callable",
+            "command",
+            "group",
+            "typing"
+          ]
+        },
+        {
+          "text": "Show error when attempting to create an option with `multiple=True, is_flag=True`. Use `count` instead. {issue}`2246`",
+          "issue_refs": [
+            "2246"
+          ],
+          "identifiers": [
+            "True",
+            "count",
+            "is_flag",
+            "multiple"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Version 8.1.2",
+      "version": "8.1.2",
+      "unreleased": false,
+      "released": "2022-03-31",
+      "entries": [
+        {
+          "text": "Fix error message for readable path check that was mixed up with the executable check. {pr}`2236`",
+          "issue_refs": [
+            "2236"
+          ],
+          "identifiers": []
+        },
+        {
+          "text": "Restore parameter order for `Path`, placing the `executable` parameter at the end. It is recommended to use keyword arguments instead of positional arguments. {issue}`2235`",
+          "issue_refs": [
+            "2235"
+          ],
+          "identifiers": [
+            "Path",
+            "executable"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Version 8.1.1",
+      "version": "8.1.1",
+      "unreleased": false,
+      "released": "2022-03-30",
+      "entries": [
+        {
+          "text": "Fix an issue with decorator typing that caused type checking to report that a command was not callable. {issue}`2227`",
+          "issue_refs": [
+            "2227"
+          ],
+          "identifiers": []
+        }
+      ]
+    },
+    {
+      "title": "Version 8.1.0",
+      "version": "8.1.0",
+      "unreleased": false,
+      "released": "2022-03-28",
+      "entries": [
+        {
+          "text": "Drop support for Python 3.6. {pr}`2129`",
+          "issue_refs": [
+            "2129"
+          ],
+          "identifiers": []
+        },
+        {
+          "text": "Remove previously deprecated code. {pr}`2130` - `Group.resultcallback` is renamed to `result_callback`. - `autocompletion` parameter to `Command` is renamed to `shell_complete`. - `get_terminal_size` is removed, use `shutil.get_terminal_size` instead. - `get_os_args` is removed, use `sys.argv[1:]` instead.",
+          "issue_refs": [
+            "2130"
+          ],
+          "identifiers": [
+            "Command",
+            "Group",
+            "argv",
+            "autocompletion",
+            "get_os_args",
+            "get_terminal_size",
+            "result_callback",
+            "resultcallback",
+            "shell_complete",
+            "shutil",
+            "sys"
+          ]
+        },
+        {
+          "text": "Rely on {pep}`538` and {pep}`540` to handle selecting UTF-8 encoding instead of ASCII. Click's locale encoding detection is removed. {issue}`2198`",
+          "issue_refs": [
+            "2198"
+          ],
+          "identifiers": []
+        },
+        {
+          "text": "Single options boolean flags with `show_default=True` only show the default if it is `True`. {issue}`1971`",
+          "issue_refs": [
+            "1971"
+          ],
+          "identifiers": [
+            "True",
+            "show_default"
+          ]
+        },
+        {
+          "text": "The `command` and `group` decorators can be applied with or without parentheses. {issue}`1359`",
+          "issue_refs": [
+            "1359"
+          ],
+          "identifiers": [
+            "command",
+            "group"
+          ]
+        },
+        {
+          "text": "The `Path` type can check whether the target is executable. {issue}`1961`",
+          "issue_refs": [
+            "1961"
+          ],
+          "identifiers": [
+            "Path"
+          ]
+        },
+        {
+          "text": "`Command.show_default` overrides `Context.show_default`, instead of the other way around. {issue}`1963`",
+          "issue_refs": [
+            "1963"
+          ],
+          "identifiers": [
+            "Command",
+            "Context",
+            "show_default"
+          ]
+        },
+        {
+          "text": "Parameter decorators and `@group` handles `cls=None` the same as not passing `cls`. `@option` handles `help=None` the same as not passing `help`. {issue}`##1959`",
+          "issue_refs": [
+            "1959"
+          ],
+          "identifiers": [
+            "None",
+            "cls",
+            "group",
+            "help",
+            "option"
+          ]
+        },
+        {
+          "text": "A flag option with `required=True` requires that the flag is passed instead of choosing the implicit default value. {issue}`1978`",
+          "issue_refs": [
+            "1978"
+          ],
+          "identifiers": [
+            "True",
+            "required"
+          ]
+        },
+        {
+          "text": "Indentation in help text passed to `Option` and `Command` is cleaned the same as using the `@option` and `@command` decorators does. A command's `epilog` and `short_help` are also processed. {issue}`1985`",
+          "issue_refs": [
+            "1985"
+          ],
+          "identifiers": [
+            "Command",
+            "Option",
+            "command",
+            "epilog",
+            "option",
+            "short_help"
+          ]
+        },
+        {
+          "text": "Store unprocessed `Command.help`, `epilog` and `short_help` strings. Processing is only done when formatting help text for output. {issue}`2149`",
+          "issue_refs": [
+            "2149"
+          ],
+          "identifiers": [
+            "Command",
+            "epilog",
+            "help",
+            "short_help"
+          ]
+        },
+        {
+          "text": "Allow empty str input for `prompt()` when `confirmation_prompt=True` and `default=\"\"`. {issue}`2157`",
+          "issue_refs": [
+            "2157"
+          ],
+          "identifiers": [
+            "True",
+            "confirmation_prompt",
+            "default",
+            "prompt"
+          ]
+        },
+        {
+          "text": "Windows glob pattern expansion doesn't fail if a value is an invalid pattern. {issue}`2195`",
+          "issue_refs": [
+            "2195"
+          ],
+          "identifiers": []
+        },
+        {
+          "text": "It's possible to pass a list of `params` to `@command`. Any params defined with decorators are appended to the passed params. {issue}`2131`.",
+          "issue_refs": [
+            "2131"
+          ],
+          "identifiers": [
+            "command",
+            "params"
+          ]
+        },
+        {
+          "text": "`@command` decorator is annotated as returning the correct type if a `cls` argument is used. {issue}`2211`",
+          "issue_refs": [
+            "2211"
+          ],
+          "identifiers": [
+            "cls",
+            "command"
+          ]
+        },
+        {
+          "text": "A `Group` with `invoke_without_command=True` and `chain=False` will invoke its result callback with the group function's return value. {issue}`2124`",
+          "issue_refs": [
+            "2124"
+          ],
+          "identifiers": [
+            "False",
+            "Group",
+            "True",
+            "chain",
+            "invoke_without_command"
+          ]
+        },
+        {
+          "text": "`to_info_dict` will not fail if a `ParamType` doesn't define a `name`. {issue}`2168`",
+          "issue_refs": [
+            "2168"
+          ],
+          "identifiers": [
+            "ParamType",
+            "name",
+            "to_info_dict"
+          ]
+        },
+        {
+          "text": "Shell completion prioritizes option values with option prefixes over new options. {issue}`2040`",
+          "issue_refs": [
+            "2040"
+          ],
+          "identifiers": []
+        },
+        {
+          "text": "Options that get an environment variable value using `autoenvvar_prefix` treat an empty value as `None`, consistent with a direct `envvar`. {issue}`2146`",
+          "issue_refs": [
+            "2146"
+          ],
+          "identifiers": [
+            "None",
+            "autoenvvar_prefix",
+            "envvar"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Version 8.0.4",
+      "version": "8.0.4",
+      "unreleased": false,
+      "released": "2022-02-18",
+      "entries": [
+        {
+          "text": "`open_file` recognizes `Path(\"-\")` as a standard stream, the same as the string `\"-\"`. {issue}`2106`",
+          "issue_refs": [
+            "2106"
+          ],
+          "identifiers": [
+            "Path",
+            "open_file"
+          ]
+        },
+        {
+          "text": "The `option` and `argument` decorators preserve the type annotation of the decorated function. {pr}`2155`",
+          "issue_refs": [
+            "2155"
+          ],
+          "identifiers": [
+            "argument",
+            "option"
+          ]
+        },
+        {
+          "text": "A callable default value can customize its help text by overriding `__str__` instead of always showing `(dynamic)`. {issue}`2099`",
+          "issue_refs": [
+            "2099"
+          ],
+          "identifiers": [
+            "__str__",
+            "dynamic"
+          ]
+        },
+        {
+          "text": "Fix a typo in the Bash completion script that affected file and directory completion. If this script was generated by a previous version, it should be regenerated. {issue}`2163`",
+          "issue_refs": [
+            "2163"
+          ],
+          "identifiers": []
+        },
+        {
+          "text": "Fix typing for `echo` and `secho` file argument. {issue}`2174, 2185`",
+          "issue_refs": [],
+          "identifiers": [
+            "echo",
+            "secho"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Version 8.0.3",
+      "version": "8.0.3",
+      "unreleased": false,
+      "released": "2021-10-10",
+      "entries": [
+        {
+          "text": "Fix issue with `Path(resolve_path=True)` type creating invalid paths. {issue}`2088`",
+          "issue_refs": [
+            "2088"
+          ],
+          "identifiers": [
+            "Path",
+            "True",
+            "resolve_path"
+          ]
+        },
+        {
+          "text": "Importing `readline` does not cause the `confirm()` prompt to disappear when pressing backspace. {issue}`2092`",
+          "issue_refs": [
+            "2092"
+          ],
+          "identifiers": [
+            "confirm",
+            "readline"
+          ]
+        },
+        {
+          "text": "Any default values injected by `invoke()` are cast to the corresponding parameter's type. {issue}`2089, 2090`",
+          "issue_refs": [],
+          "identifiers": [
+            "invoke"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Version 8.0.2",
+      "version": "8.0.2",
+      "unreleased": false,
+      "released": "2021-10-08",
+      "entries": [
+        {
+          "text": "`is_bool_flag` is not set to `True` if `is_flag` is `False`. {issue}`1925`",
+          "issue_refs": [
+            "1925"
+          ],
+          "identifiers": [
+            "False",
+            "True",
+            "is_bool_flag",
+            "is_flag"
+          ]
+        },
+        {
+          "text": "Bash version detection is locale independent. {issue}`1940`",
+          "issue_refs": [
+            "1940"
+          ],
+          "identifiers": []
+        },
+        {
+          "text": "Empty `default` value is not shown for `multiple=True`. {issue}`1969`",
+          "issue_refs": [
+            "1969"
+          ],
+          "identifiers": [
+            "True",
+            "default",
+            "multiple"
+          ]
+        },
+        {
+          "text": "Fix shell completion for arguments that start with a forward slash such as absolute file paths. {issue}`1929`",
+          "issue_refs": [
+            "1929"
+          ],
+          "identifiers": []
+        },
+        {
+          "text": "`Path` type with `resolve_path=True` resolves relative symlinks to be relative to the containing directory. {issue}`1921`",
+          "issue_refs": [
+            "1921"
+          ],
+          "identifiers": [
+            "Path",
+            "True",
+            "resolve_path"
+          ]
+        },
+        {
+          "text": "Completion does not skip Python's resource cleanup when exiting, avoiding some unexpected warning output. {issue}`1738, 2017`",
+          "issue_refs": [],
+          "identifiers": []
+        },
+        {
+          "text": "Fix type annotation for `type` argument in `prompt` function. {issue}`2062`",
+          "issue_refs": [
+            "2062"
+          ],
+          "identifiers": [
+            "prompt",
+            "type"
+          ]
+        },
+        {
+          "text": "Fix overline and italic styles, which were incorrectly added when adding underline. {pr}`2058`",
+          "issue_refs": [
+            "2058"
+          ],
+          "identifiers": []
+        },
+        {
+          "text": "An option with `count=True` will not show \"[x>=0]\" in help text. {issue}`2072`",
+          "issue_refs": [
+            "2072"
+          ],
+          "identifiers": [
+            "True",
+            "count"
+          ]
+        },
+        {
+          "text": "Default values are not cast to the parameter type twice during processing. {issue}`2085`",
+          "issue_refs": [
+            "2085"
+          ],
+          "identifiers": []
+        },
+        {
+          "text": "Options with `multiple` and `flag_value` use the flag value instead of leaving an internal placeholder. {issue}`2001`",
+          "issue_refs": [
+            "2001"
+          ],
+          "identifiers": [
+            "flag_value",
+            "multiple"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Version 8.0.1",
+      "version": "8.0.1",
+      "unreleased": false,
+      "released": "2021-05-19",
+      "entries": [
+        {
+          "text": "Mark top-level names as exported so type checking understand imports in user projects. {issue}`1879`",
+          "issue_refs": [
+            "1879"
+          ],
+          "identifiers": []
+        },
+        {
+          "text": "Annotate `Context.obj` as `Any` so type checking allows all operations on the arbitrary object. {issue}`1885`",
+          "issue_refs": [
+            "1885"
+          ],
+          "identifiers": [
+            "Any",
+            "Context",
+            "obj"
+          ]
+        },
+        {
+          "text": "Fix some types that weren't available in Python 3.6.0. {issue}`1882`",
+          "issue_refs": [
+            "1882"
+          ],
+          "identifiers": []
+        },
+        {
+          "text": "Fix type checking for iterating over `ProgressBar` object. {issue}`1892`",
+          "issue_refs": [
+            "1892"
+          ],
+          "identifiers": [
+            "ProgressBar"
+          ]
+        },
+        {
+          "text": "The `importlib_metadata` backport package is installed on Python \\< 3.8. {issue}`1889`",
+          "issue_refs": [
+            "1889"
+          ],
+          "identifiers": [
+            "importlib_metadata"
+          ]
+        },
+        {
+          "text": "Arguments with `nargs=-1` only use env var value if no command line values are given. {issue}`1903`",
+          "issue_refs": [
+            "1903"
+          ],
+          "identifiers": [
+            "nargs"
+          ]
+        },
+        {
+          "text": "Flag options guess their type from `flag_value` if given, like regular options do from `default`. {issue}`1886`",
+          "issue_refs": [
+            "1886"
+          ],
+          "identifiers": [
+            "default",
+            "flag_value"
+          ]
+        },
+        {
+          "text": "Added documentation that custom parameter types may be passed already valid values in addition to strings. {issue}`1898`",
+          "issue_refs": [
+            "1898"
+          ],
+          "identifiers": []
+        },
+        {
+          "text": "Resolving commands returns the name that was given, not `command.name`, fixing an unintended change to help text and `default_map` lookups. When using patterns like `AliasedGroup`, override `resolve_command` to change the name that is returned if needed. {issue}`1895`",
+          "issue_refs": [
+            "1895"
+          ],
+          "identifiers": [
+            "AliasedGroup",
+            "command",
+            "default_map",
+            "name",
+            "resolve_command"
+          ]
+        },
+        {
+          "text": "If a default value is invalid, it does not prevent showing help text. {issue}`1889`",
+          "issue_refs": [
+            "1889"
+          ],
+          "identifiers": []
+        },
+        {
+          "text": "Pass `windows_expand_args=False` when calling the main command to disable pattern expansion on Windows. There is no way to escape patterns in CMD, so if the program needs to pass them on as-is then expansion must be disabled. {issue}`1901`",
+          "issue_refs": [
+            "1901"
+          ],
+          "identifiers": [
+            "False",
+            "windows_expand_args"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Version 8.0.0",
+      "version": "8.0.0",
+      "unreleased": false,
+      "released": "2021-05-11",
+      "entries": [
+        {
+          "text": "Drop support for Python 2 and 3.5.",
+          "issue_refs": [],
+          "identifiers": []
+        },
+        {
+          "text": "Colorama is always installed on Windows in order to provide style and color support. {pr}`1784`",
+          "issue_refs": [
+            "1784"
+          ],
+          "identifiers": []
+        },
+        {
+          "text": "Adds a repr to Command, showing the command name for friendlier debugging. {issue}`1267`, {pr}`1295`",
+          "issue_refs": [
+            "1267",
+            "1295"
+          ],
+          "identifiers": []
+        },
+        {
+          "text": "Add support for distinguishing the source of a command line parameter. {issue}`1264`, {pr}`1329`",
+          "issue_refs": [
+            "1264",
+            "1329"
+          ],
+          "identifiers": []
+        },
+        {
+          "text": "Add an optional parameter to `ProgressBar.update` to set the `current_item`. {issue}`1226`, {pr}`1332`",
+          "issue_refs": [
+            "1226",
+            "1332"
+          ],
+          "identifiers": [
+            "ProgressBar",
+            "current_item",
+            "update"
+          ]
+        },
+        {
+          "text": "`version_option` uses `importlib.metadata` (or the `importlib_metadata` backport) instead of `pkg_resources`. The version is detected based on the package name, not the entry point name. The Python package name must match the installed package name, or be passed with `package_name=`. {issue}`1582`",
+          "issue_refs": [
+            "1582"
+          ],
+          "identifiers": [
+            "importlib",
+            "importlib_metadata",
+            "metadata",
+            "package_name",
+            "pkg_resources",
+            "version_option"
+          ]
+        },
+        {
+          "text": "If validation fails for a prompt with `hide_input=True`, the value is not shown in the error message. {issue}`1460`",
+          "issue_refs": [
+            "1460"
+          ],
+          "identifiers": [
+            "True",
+            "hide_input"
+          ]
+        },
+        {
+          "text": "An `IntRange` or `FloatRange` option shows the accepted range in its help text. {issue}`1525`, {pr}`1303`",
+          "issue_refs": [
+            "1303",
+            "1525"
+          ],
+          "identifiers": [
+            "FloatRange",
+            "IntRange"
+          ]
+        },
+        {
+          "text": "`IntRange` and `FloatRange` bounds can be open (`<`) instead of closed (`<=`) by setting `min_open` and `max_open`. Error messages have changed to reflect this. {issue}`1100`",
+          "issue_refs": [
+            "1100"
+          ],
+          "identifiers": [
+            "FloatRange",
+            "IntRange",
+            "max_open",
+            "min_open"
+          ]
+        },
+        {
+          "text": "An option defined with duplicate flag names (`\"--foo/--foo\"`) raises a `ValueError`. {issue}`1465`",
+          "issue_refs": [
+            "1465"
+          ],
+          "identifiers": [
+            "ValueError",
+            "foo"
+          ]
+        },
+        {
+          "text": "`echo()` will not fail when using pytest's `capsys` fixture on Windows. {issue}`1590`",
+          "issue_refs": [
+            "1590"
+          ],
+          "identifiers": [
+            "capsys",
+            "echo"
+          ]
+        },
+        {
+          "text": "Resolving commands returns the canonical command name instead of the matched name. This makes behavior such as help text and `Context.invoked_subcommand` consistent when using patterns like `AliasedGroup`. {issue}`1422`",
+          "issue_refs": [
+            "1422"
+          ],
+          "identifiers": [
+            "AliasedGroup",
+            "Context",
+            "invoked_subcommand"
+          ]
+        },
+        {
+          "text": "The `BOOL` type accepts the values \"on\" and \"off\". {issue}`1629`",
+          "issue_refs": [
+            "1629"
+          ],
+          "identifiers": [
+            "BOOL"
+          ]
+        },
+        {
+          "text": "A `Group` with `invoke_without_command=True` will always invoke its result callback. {issue}`1178`",
+          "issue_refs": [
+            "1178"
+          ],
+          "identifiers": [
+            "Group",
+            "True",
+            "invoke_without_command"
+          ]
+        },
+        {
+          "text": "`nargs == -1` and `nargs > 1` is parsed and validated for values from environment variables and defaults. {issue}`729`",
+          "issue_refs": [
+            "729"
+          ],
+          "identifiers": [
+            "nargs"
+          ]
+        },
+        {
+          "text": "Detect the program name when executing a module or package with `python -m name`. {issue}`1603`",
+          "issue_refs": [
+            "1603"
+          ],
+          "identifiers": [
+            "m",
+            "name",
+            "python"
+          ]
+        },
+        {
+          "text": "Include required parent arguments in help synopsis of subcommands. {issue}`1475`",
+          "issue_refs": [
+            "1475"
+          ],
+          "identifiers": []
+        },
+        {
+          "text": "Help for boolean flags with `show_default=True` shows the flag name instead of `True` or `False`. {issue}`1538`",
+          "issue_refs": [
+            "1538"
+          ],
+          "identifiers": [
+            "False",
+            "True",
+            "show_default"
+          ]
+        },
+        {
+          "text": "Non-string objects passed to `style()` and `secho()` will be converted to string. {pr}`1146`",
+          "issue_refs": [
+            "1146"
+          ],
+          "identifiers": [
+            "secho",
+            "style"
+          ]
+        },
+        {
+          "text": "`edit(require_save=True)` will detect saves for editors that exit very fast on filesystems with 1 second resolution. {pr}`1050`",
+          "issue_refs": [
+            "1050"
+          ],
+          "identifiers": [
+            "True",
+            "edit",
+            "require_save"
+          ]
+        },
+        {
+          "text": "New class attributes make it easier to use custom core objects throughout an entire application. {pr}`938` - `Command.context_class` controls the context created when running the command. - `Context.invoke` creates new contexts of the same type, so a custom type will persist to invoked subcommands. - `Context.formatter_class` controls the formatter used to generate help and usage. - `Group.command_class` changes the default type for subcommands with `@group.command()`. - `Group.group_class` changes the default type for subgroups with `@group.group()`. Setting it to `type` will create subgroups",
+          "issue_refs": [
+            "938"
+          ],
+          "identifiers": [
+            "Command",
+            "Context",
+            "Group",
+            "command",
+            "command_class",
+            "context_class",
+            "formatter_class",
+            "group",
+            "group_class",
+            "invoke",
+            "super",
+            "type"
+          ]
+        },
+        {
+          "text": "Use `Context.with_resource()` to manage resources that would normally be used in a `with` statement, allowing them to be used across subcommands and callbacks, then cleaned up when the context ends. {pr}`1191`",
+          "issue_refs": [
+            "1191"
+          ],
+          "identifiers": [
+            "Context",
+            "with",
+            "with_resource"
+          ]
+        },
+        {
+          "text": "The result object returned by the test runner's `invoke()` method has a `return_value` attribute with the value returned by the invoked command. {pr}`1312`",
+          "issue_refs": [
+            "1312"
+          ],
+          "identifiers": [
+            "invoke",
+            "return_value"
+          ]
+        },
+        {
+          "text": "Required arguments with the `Choice` type show the choices in curly braces to indicate that one is required (`{a|b|c}`). {issue}`1272`",
+          "issue_refs": [
+            "1272"
+          ],
+          "identifiers": [
+            "Choice",
+            "a",
+            "b",
+            "c"
+          ]
+        },
+        {
+          "text": "If only a name is passed to `option()`, Click suggests renaming it to `--name`. {pr}`1355`",
+          "issue_refs": [
+            "1355"
+          ],
+          "identifiers": [
+            "name",
+            "option"
+          ]
+        },
+        {
+          "text": "A context's `show_default` parameter defaults to the value from the parent context. {issue}`1565`",
+          "issue_refs": [
+            "1565"
+          ],
+          "identifiers": [
+            "show_default"
+          ]
+        },
+        {
+          "text": "`click.style()` can output 256 and RGB color codes. Most modern terminals support these codes. {pr}`1429`",
+          "issue_refs": [
+            "1429"
+          ],
+          "identifiers": [
+            "click",
+            "style"
+          ]
+        },
+        {
+          "text": "When using `CliRunner.invoke()`, the replaced `stdin` file has `name` and `mode` attributes. This lets `File` options with the `-` value match non-testing behavior. {issue}`1064`",
+          "issue_refs": [
+            "1064"
+          ],
+          "identifiers": [
+            "CliRunner",
+            "File",
+            "invoke",
+            "mode",
+            "name",
+            "stdin"
+          ]
+        },
+        {
+          "text": "When creating a `Group`, allow passing a list of commands instead of a dict. {issue}`1339`",
+          "issue_refs": [
+            "1339"
+          ],
+          "identifiers": [
+            "Group"
+          ]
+        },
+        {
+          "text": "When a long option name isn't valid, use `difflib` to make better suggestions for possible corrections. {issue}`1446`",
+          "issue_refs": [
+            "1446"
+          ],
+          "identifiers": [
+            "difflib"
+          ]
+        },
+        {
+          "text": "Core objects have a `to_info_dict()` method. This gathers information about the object's structure that could be useful for a tool generating user-facing documentation. To get the structure of an entire CLI, use `Context(cli).to_info_dict()`. {issue}`461`",
+          "issue_refs": [
+            "461"
+          ],
+          "identifiers": [
+            "Context",
+            "cli",
+            "to_info_dict"
+          ]
+        },
+        {
+          "text": "Redesign the shell completion system. {issue}`1484`, {pr}`1622` - Support Bash >= 4.4, Zsh, and Fish, with the ability for extensions to add support for other shells. - Allow commands, groups, parameters, and types to override their completions suggestions. - Groups complete the names commands were registered with, which can differ from the name they were created with. - The `autocompletion` parameter for options and arguments is renamed to `shell_complete`. The function must take `ctx, param, incomplete`, must do matching rather than return all values, and must return a list of strings or a l",
+          "issue_refs": [
+            "1484",
+            "1622"
+          ],
+          "identifiers": [
+            "CompletionItem",
+            "_source",
+            "autocompletion",
+            "ctx",
+            "incomplete",
+            "param",
+            "shell",
+            "shell_complete",
+            "source_"
+          ]
+        },
+        {
+          "text": "Completion correctly parses command line strings with incomplete quoting or escape sequences. {issue}`1708`",
+          "issue_refs": [
+            "1708"
+          ],
+          "identifiers": []
+        },
+        {
+          "text": "Extra context settings (`obj=...`, etc.) are passed on to the completion system. {issue}`942`",
+          "issue_refs": [
+            "942"
+          ],
+          "identifiers": [
+            "obj"
+          ]
+        },
+        {
+          "text": "Include `--help` option in completion. {pr}`1504`",
+          "issue_refs": [
+            "1504"
+          ],
+          "identifiers": [
+            "help"
+          ]
+        },
+        {
+          "text": "`ParameterSource` is an `enum.Enum` subclass. {issue}`1530`",
+          "issue_refs": [
+            "1530"
+          ],
+          "identifiers": [
+            "Enum",
+            "ParameterSource",
+            "enum"
+          ]
+        },
+        {
+          "text": "Boolean and UUID types strip surrounding space before converting. {issue}`1605`",
+          "issue_refs": [
+            "1605"
+          ],
+          "identifiers": []
+        },
+        {
+          "text": "Adjusted error message from parameter type validation to be more consistent. Quotes are used to distinguish the invalid value. {issue}`1605`",
+          "issue_refs": [
+            "1605"
+          ],
+          "identifiers": []
+        },
+        {
+          "text": "The default value for a parameter with `nargs` > 1 and `multiple=True` must be a list of tuples. {issue}`1649`",
+          "issue_refs": [
+            "1649"
+          ],
+          "identifiers": [
+            "True",
+            "multiple",
+            "nargs"
+          ]
+        },
+        {
+          "text": "When getting the value for a parameter, the default is tried in the same section as other sources to ensure consistent processing. {issue}`1649`",
+          "issue_refs": [
+            "1649"
+          ],
+          "identifiers": []
+        },
+        {
+          "text": "All parameter types accept a value that is already the correct type. {issue}`1649`",
+          "issue_refs": [
+            "1649"
+          ],
+          "identifiers": []
+        },
+        {
+          "text": "For shell completion, an argument is considered incomplete if its value did not come from the command line args. {issue}`1649`",
+          "issue_refs": [
+            "1649"
+          ],
+          "identifiers": []
+        },
+        {
+          "text": "Added `ParameterSource.PROMPT` to track parameter values that were prompted for. {issue}`1649`",
+          "issue_refs": [
+            "1649"
+          ],
+          "identifiers": [
+            "PROMPT",
+            "ParameterSource"
+          ]
+        },
+        {
+          "text": "Options with `nargs` > 1 no longer raise an error if a default is not given. Parameters with `nargs` > 1 default to `None`, and parameters with `multiple=True` or `nargs=-1` default to an empty tuple. {issue}`472`",
+          "issue_refs": [
+            "472"
+          ],
+          "identifiers": [
+            "None",
+            "True",
+            "multiple",
+            "nargs"
+          ]
+        },
+        {
+          "text": "Handle empty env vars as though the option were not passed. This extends the change introduced in 7.1 to be consistent in more cases. {issue}`1285`",
+          "issue_refs": [
+            "1285"
+          ],
+          "identifiers": []
+        },
+        {
+          "text": "`Parameter.get_default()` checks `Context.default_map` to handle overrides consistently in help text, `invoke()`, and prompts. {issue}`1548`",
+          "issue_refs": [
+            "1548"
+          ],
+          "identifiers": [
+            "Context",
+            "Parameter",
+            "default_map",
+            "get_default",
+            "invoke"
+          ]
+        },
+        {
+          "text": "Add `prompt_required` param to `Option`. When set to `False`, the user will only be prompted for an input if no value was passed. {issue}`736`",
+          "issue_refs": [
+            "736"
+          ],
+          "identifiers": [
+            "False",
+            "Option",
+            "prompt_required"
+          ]
+        },
+        {
+          "text": "Providing the value to an option can be made optional through `is_flag=False`, and the value can instead be prompted for or passed in as a default value. {issue}`549, 736, 764, 921, 1015, 1618`",
+          "issue_refs": [],
+          "identifiers": [
+            "False",
+            "is_flag"
+          ]
+        },
+        {
+          "text": "Fix formatting when `Command.options_metavar` is empty. {pr}`1551`",
+          "issue_refs": [
+            "1551"
+          ],
+          "identifiers": [
+            "Command",
+            "options_metavar"
+          ]
+        },
+        {
+          "text": "Revert adding space between option help text that wraps. {issue}`1831`",
+          "issue_refs": [
+            "1831"
+          ],
+          "identifiers": []
+        },
+        {
+          "text": "The default value passed to `prompt` will be cast to the correct type like an input value would be. {pr}`1517`",
+          "issue_refs": [
+            "1517"
+          ],
+          "identifiers": [
+            "prompt"
+          ]
+        },
+        {
+          "text": "Automatically generated short help messages will stop at the first ending of a phrase or double linebreak. {issue}`1082`",
+          "issue_refs": [
+            "1082"
+          ],
+          "identifiers": []
+        },
+        {
+          "text": "Skip progress bar render steps for efficiency with very fast iterators by setting `update_min_steps`. {issue}`676`",
+          "issue_refs": [
+            "676"
+          ],
+          "identifiers": [
+            "update_min_steps"
+          ]
+        },
+        {
+          "text": "Respect `case_sensitive=False` when doing shell completion for `Choice` {issue}`1692`",
+          "issue_refs": [
+            "1692"
+          ],
+          "identifiers": [
+            "Choice",
+            "False",
+            "case_sensitive"
+          ]
+        },
+        {
+          "text": "Use `mkstemp()` instead of `mktemp()` in pager implementation. {issue}`1752`",
+          "issue_refs": [
+            "1752"
+          ],
+          "identifiers": [
+            "mkstemp",
+            "mktemp"
+          ]
+        },
+        {
+          "text": "If `Option.show_default` is a string, it is displayed even if `default` is `None`. {issue}`1732`",
+          "issue_refs": [
+            "1732"
+          ],
+          "identifiers": [
+            "None",
+            "Option",
+            "default",
+            "show_default"
+          ]
+        },
+        {
+          "text": "`click.get_terminal_size()` is deprecated and will be removed in 8.1. Use {func}`shutil.get_terminal_size` instead. {issue}`1736`",
+          "issue_refs": [
+            "1736"
+          ],
+          "identifiers": [
+            "click",
+            "get_terminal_size",
+            "shutil"
+          ]
+        },
+        {
+          "text": "Control the location of the temporary directory created by `CLIRunner.isolated_filesystem` by passing `temp_dir`. A custom directory will not be removed automatically. {issue}`395`",
+          "issue_refs": [
+            "395"
+          ],
+          "identifiers": [
+            "CLIRunner",
+            "isolated_filesystem",
+            "temp_dir"
+          ]
+        },
+        {
+          "text": "`click.confirm()` will prompt until input is given if called with `default=None`. {issue}`1381`",
+          "issue_refs": [
+            "1381"
+          ],
+          "identifiers": [
+            "None",
+            "click",
+            "confirm",
+            "default"
+          ]
+        },
+        {
+          "text": "Option prompts validate the value with the option's callback in addition to its type. {issue}`457`",
+          "issue_refs": [
+            "457"
+          ],
+          "identifiers": []
+        },
+        {
+          "text": "`confirmation_prompt` can be set to a custom string. {issue}`723`",
+          "issue_refs": [
+            "723"
+          ],
+          "identifiers": [
+            "confirmation_prompt"
+          ]
+        },
+        {
+          "text": "Allow styled output in Jupyter on Windows. {issue}`1271`",
+          "issue_refs": [
+            "1271"
+          ],
+          "identifiers": []
+        },
+        {
+          "text": "`style()` supports the `strikethrough`, `italic`, and `overline` styles. {issue}`805, 1821`",
+          "issue_refs": [],
+          "identifiers": [
+            "italic",
+            "overline",
+            "strikethrough",
+            "style"
+          ]
+        },
+        {
+          "text": "Multiline marker is removed from short help text. {issue}`1597`",
+          "issue_refs": [
+            "1597"
+          ],
+          "identifiers": []
+        },
+        {
+          "text": "Restore progress bar behavior of echoing only the label if the file is not a TTY. {issue}`1138`",
+          "issue_refs": [
+            "1138"
+          ],
+          "identifiers": []
+        },
+        {
+          "text": "Progress bar output is shown even if execution time is less than 0.5 seconds. {issue}`1648`",
+          "issue_refs": [
+            "1648"
+          ],
+          "identifiers": []
+        },
+        {
+          "text": "Progress bar `item_show_func` shows the current item, not the previous item. {issue}`1353`",
+          "issue_refs": [
+            "1353"
+          ],
+          "identifiers": [
+            "item_show_func"
+          ]
+        },
+        {
+          "text": "The `Path` param type can be passed `path_type=pathlib.Path` to return a path object instead of a string. {issue}`405`",
+          "issue_refs": [
+            "405"
+          ],
+          "identifiers": [
+            "Path",
+            "path_type",
+            "pathlib"
+          ]
+        },
+        {
+          "text": "`TypeError` is raised when parameter with `multiple=True` or `nargs > 1` has non-iterable default. {issue}`1749`",
+          "issue_refs": [
+            "1749"
+          ],
+          "identifiers": [
+            "True",
+            "TypeError",
+            "multiple",
+            "nargs"
+          ]
+        },
+        {
+          "text": "Add a `pass_meta_key` decorator for passing a key from `Context.meta`. This is useful for extensions using `meta` to store information. {issue}`1739`",
+          "issue_refs": [
+            "1739"
+          ],
+          "identifiers": [
+            "Context",
+            "meta",
+            "pass_meta_key"
+          ]
+        },
+        {
+          "text": "`Path` `resolve_path` resolves symlinks on Windows Python < 3.8. {issue}`1813`",
+          "issue_refs": [
+            "1813"
+          ],
+          "identifiers": [
+            "Path",
+            "resolve_path"
+          ]
+        },
+        {
+          "text": "Command deprecation notice appears at the start of the help text, as well as in the short help. The notice is not in all caps. {issue}`1791`",
+          "issue_refs": [
+            "1791"
+          ],
+          "identifiers": []
+        },
+        {
+          "text": "When taking arguments from `sys.argv` on Windows, glob patterns, user dir, and env vars are expanded. {issue}`1096`",
+          "issue_refs": [
+            "1096"
+          ],
+          "identifiers": [
+            "argv",
+            "sys"
+          ]
+        },
+        {
+          "text": "Marked messages shown by the CLI with `gettext()` to allow applications to translate Click's built-in strings. {issue}`303`",
+          "issue_refs": [
+            "303"
+          ],
+          "identifiers": [
+            "gettext"
+          ]
+        },
+        {
+          "text": "Writing invalid characters to `stderr` when using the test runner does not raise a `UnicodeEncodeError`. {issue}`848`",
+          "issue_refs": [
+            "848"
+          ],
+          "identifiers": [
+            "UnicodeEncodeError",
+            "stderr"
+          ]
+        },
+        {
+          "text": "Fix an issue where `readline` would clear the entire `prompt()` line instead of only the input when pressing backspace. {issue}`665`",
+          "issue_refs": [
+            "665"
+          ],
+          "identifiers": [
+            "prompt",
+            "readline"
+          ]
+        },
+        {
+          "text": "Add all kwargs passed to `Context.invoke()` to `ctx.params`. Fixes an inconsistency when nesting `Context.forward()` calls. {issue}`1568`",
+          "issue_refs": [
+            "1568"
+          ],
+          "identifiers": [
+            "Context",
+            "ctx",
+            "forward",
+            "invoke",
+            "params"
+          ]
+        },
+        {
+          "text": "The `MultiCommand.resultcallback` decorator is renamed to `result_callback`. The old name is deprecated. {issue}`1160`",
+          "issue_refs": [
+            "1160"
+          ],
+          "identifiers": [
+            "MultiCommand",
+            "result_callback",
+            "resultcallback"
+          ]
+        },
+        {
+          "text": "Fix issues with `CliRunner` output when using `echo_stdin=True`. {issue}`1101`",
+          "issue_refs": [
+            "1101"
+          ],
+          "identifiers": [
+            "CliRunner",
+            "True",
+            "echo_stdin"
+          ]
+        },
+        {
+          "text": "Fix a bug of `click.utils.make_default_short_help` for which the returned string could be as long as `max_width + 3`. {issue}`1849`",
+          "issue_refs": [
+            "1849"
+          ],
+          "identifiers": [
+            "click",
+            "make_default_short_help",
+            "max_width",
+            "utils"
+          ]
+        },
+        {
+          "text": "When defining a parameter, `default` is validated with `multiple` and `nargs`. More validation is done for values being processed as well. {issue}`1806`",
+          "issue_refs": [
+            "1806"
+          ],
+          "identifiers": [
+            "default",
+            "multiple",
+            "nargs"
+          ]
+        },
+        {
+          "text": "`HelpFormatter.write_text` uses the full line width when wrapping text. {issue}`1871`",
+          "issue_refs": [
+            "1871"
+          ],
+          "identifiers": [
+            "HelpFormatter",
+            "write_text"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Version 7.1.2",
+      "version": "7.1.2",
+      "unreleased": false,
+      "released": "2020-04-27",
+      "entries": [
+        {
+          "text": "Revert applying shell quoting to commands for `echo_with_pager` and `edit`. This was intended to allows spaces in commands, but caused issues if the string was actually a command and arguments, or on Windows. Instead, the string must be quoted manually as it should appear on the command line. {issue}`1514`",
+          "issue_refs": [
+            "1514"
+          ],
+          "identifiers": [
+            "echo_with_pager",
+            "edit"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Version 7.1.1",
+      "version": "7.1.1",
+      "unreleased": false,
+      "released": "2020-03-09",
+      "entries": [
+        {
+          "text": "Fix `ClickException` output going to stdout instead of stderr. {issue}`1495`",
+          "issue_refs": [
+            "1495"
+          ],
+          "identifiers": [
+            "ClickException"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Version 7.1",
+      "version": "7.1",
+      "unreleased": false,
+      "released": "2020-03-09",
+      "entries": [
+        {
+          "text": "Fix PyPI package name, \"click\" is lowercase again.",
+          "issue_refs": [],
+          "identifiers": []
+        },
+        {
+          "text": "Fix link in `unicode_literals` error message. {pr}`1151`",
+          "issue_refs": [
+            "1151"
+          ],
+          "identifiers": [
+            "unicode_literals"
+          ]
+        },
+        {
+          "text": "Add support for colored output on UNIX Jupyter notebooks. {issue}`1185`",
+          "issue_refs": [
+            "1185"
+          ],
+          "identifiers": []
+        },
+        {
+          "text": "Operations that strip ANSI controls will strip the cursor hide/show sequences. {issue}`1216`",
+          "issue_refs": [
+            "1216"
+          ],
+          "identifiers": []
+        },
+        {
+          "text": "Remove unused compat shim for `bytes`. {pr}`1195`",
+          "issue_refs": [
+            "1195"
+          ],
+          "identifiers": [
+            "bytes"
+          ]
+        },
+        {
+          "text": "Expand testing around termui, especially getchar on Windows. {issue}`1116`",
+          "issue_refs": [
+            "1116"
+          ],
+          "identifiers": []
+        },
+        {
+          "text": "Fix output on Windows Python 2.7 built with MSVC 14. {pr}`1342`",
+          "issue_refs": [
+            "1342"
+          ],
+          "identifiers": []
+        },
+        {
+          "text": "Fix `OSError` when running in MSYS2. {issue}`1338`",
+          "issue_refs": [
+            "1338"
+          ],
+          "identifiers": [
+            "OSError"
+          ]
+        },
+        {
+          "text": "Fix `OSError` when redirecting to `NUL` stream on Windows. {issue}`1065`",
+          "issue_refs": [
+            "1065"
+          ],
+          "identifiers": [
+            "NUL",
+            "OSError"
+          ]
+        },
+        {
+          "text": "Fix memory leak when parsing Unicode arguments on Windows. {issue}`1136`",
+          "issue_refs": [
+            "1136"
+          ],
+          "identifiers": []
+        },
+        {
+          "text": "Fix error in new AppEngine environments. {issue}`1462`",
+          "issue_refs": [
+            "1462"
+          ],
+          "identifiers": []
+        },
+        {
+          "text": "Always return one of the passed choices for `click.Choice` {issue}`1277`, {pr}`1318`",
+          "issue_refs": [
+            "1277",
+            "1318"
+          ],
+          "identifiers": [
+            "Choice",
+            "click"
+          ]
+        },
+        {
+          "text": "Add `no_args_is_help` option to `click.Command`, defaults to False {pr}`1167`",
+          "issue_refs": [
+            "1167"
+          ],
+          "identifiers": [
+            "Command",
+            "click",
+            "no_args_is_help"
+          ]
+        },
+        {
+          "text": "Add `show_default` parameter to `Context` to enable showing defaults globally. {issue}`1018`",
+          "issue_refs": [
+            "1018"
+          ],
+          "identifiers": [
+            "Context",
+            "show_default"
+          ]
+        },
+        {
+          "text": "Handle `env MYPATH=''` as though the option were not passed. {issue}`1196`",
+          "issue_refs": [
+            "1196"
+          ],
+          "identifiers": [
+            "MYPATH",
+            "env"
+          ]
+        },
+        {
+          "text": "It is once again possible to call `next(bar)` on an active progress bar instance. {issue}`1125`",
+          "issue_refs": [
+            "1125"
+          ],
+          "identifiers": [
+            "bar",
+            "next"
+          ]
+        },
+        {
+          "text": "`open_file` with `atomic=True` retains permissions of existing files and respects the current umask for new files. {issue}`1376`",
+          "issue_refs": [
+            "1376"
+          ],
+          "identifiers": [
+            "True",
+            "atomic",
+            "open_file"
+          ]
+        },
+        {
+          "text": "When using the test `CliRunner` with `mix_stderr=False`, if `result.stderr` is empty it will not raise a `ValueError`. {issue}`1193`",
+          "issue_refs": [
+            "1193"
+          ],
+          "identifiers": [
+            "CliRunner",
+            "False",
+            "ValueError",
+            "mix_stderr",
+            "result",
+            "stderr"
+          ]
+        },
+        {
+          "text": "Remove the unused `mix_stderr` parameter from `CliRunner.invoke`. {issue}`1435`",
+          "issue_refs": [
+            "1435"
+          ],
+          "identifiers": [
+            "CliRunner",
+            "invoke",
+            "mix_stderr"
+          ]
+        },
+        {
+          "text": "Fix `TypeError` raised when using bool flags and specifying `type=bool`. {issue}`1287`",
+          "issue_refs": [
+            "1287"
+          ],
+          "identifiers": [
+            "TypeError",
+            "bool",
+            "type"
+          ]
+        },
+        {
+          "text": "Newlines in option help text are replaced with spaces before re-wrapping to avoid uneven line breaks. {issue}`834`",
+          "issue_refs": [
+            "834"
+          ],
+          "identifiers": []
+        },
+        {
+          "text": "`MissingParameter` exceptions are printable in the Python interpreter. {issue}`1139`",
+          "issue_refs": [
+            "1139"
+          ],
+          "identifiers": [
+            "MissingParameter"
+          ]
+        },
+        {
+          "text": "Fix how default values for file-type options are shown during prompts. {issue}`914`",
+          "issue_refs": [
+            "914"
+          ],
+          "identifiers": []
+        },
+        {
+          "text": "Fix environment variable automatic generation for commands containing `-`. {issue}`1253`",
+          "issue_refs": [
+            "1253"
+          ],
+          "identifiers": []
+        },
+        {
+          "text": "Option help text replaces newlines with spaces when rewrapping, but preserves paragraph breaks, fixing multiline formatting. {issue}`834, 1066, 1397`",
+          "issue_refs": [],
+          "identifiers": []
+        },
+        {
+          "text": "Option help text that is wrapped adds an extra newline at the end to distinguish it from the next option. {issue}`1075`",
+          "issue_refs": [
+            "1075"
+          ],
+          "identifiers": []
+        },
+        {
+          "text": "Consider `sensible-editor` when determining the editor to use for `click.edit()`. {pr}`1469`",
+          "issue_refs": [
+            "1469"
+          ],
+          "identifiers": [
+            "click",
+            "edit",
+            "editor",
+            "sensible"
+          ]
+        },
+        {
+          "text": "Arguments to system calls such as the executable path passed to `click.edit` can contains spaces. {pr}`1470`",
+          "issue_refs": [
+            "1470"
+          ],
+          "identifiers": [
+            "click",
+            "edit"
+          ]
+        },
+        {
+          "text": "Add ZSH completion autoloading and error handling. {issue}`1348`",
+          "issue_refs": [
+            "1348"
+          ],
+          "identifiers": []
+        },
+        {
+          "text": "Add a repr to `Command`, `Group`, `Option`, and `Argument`, showing the name for friendlier debugging. {issue}`1267`",
+          "issue_refs": [
+            "1267"
+          ],
+          "identifiers": [
+            "Argument",
+            "Command",
+            "Group",
+            "Option"
+          ]
+        },
+        {
+          "text": "Completion doesn't consider option names if a value starts with `-` after the `--` separator. {issue}`1247`",
+          "issue_refs": [
+            "1247"
+          ],
+          "identifiers": []
+        },
+        {
+          "text": "ZSH completion escapes special characters in values. {pr}`1418`",
+          "issue_refs": [
+            "1418"
+          ],
+          "identifiers": []
+        },
+        {
+          "text": "Add completion support for Fish shell. {pr}`1423`",
+          "issue_refs": [
+            "1423"
+          ],
+          "identifiers": []
+        },
+        {
+          "text": "Decoding bytes option values falls back to UTF-8 in more cases. {pr}`1468`",
+          "issue_refs": [
+            "1468"
+          ],
+          "identifiers": []
+        },
+        {
+          "text": "Make the warning about old 2-arg parameter callbacks a deprecation warning, to be removed in 8.0. This has been a warning since Click 2.0. {pr}`1492`",
+          "issue_refs": [
+            "1492"
+          ],
+          "identifiers": []
+        },
+        {
+          "text": "Adjust error messages to standardize the types of quotes used so they match error messages from Python.",
+          "issue_refs": [],
+          "identifiers": []
+        }
+      ]
+    },
+    {
+      "title": "Version 7.0",
+      "version": "7.0",
+      "unreleased": false,
+      "released": "2018-09-25",
+      "entries": [
+        {
+          "text": "Drop support for Python 2.6 and 3.3. {pr}`967, 976`",
+          "issue_refs": [],
+          "identifiers": []
+        },
+        {
+          "text": "Wrap `click.Choice`'s missing message. {issue}`202`, {pr}`1000`",
+          "issue_refs": [
+            "202",
+            "1000"
+          ],
+          "identifiers": [
+            "Choice",
+            "click"
+          ]
+        },
+        {
+          "text": "Add native ZSH autocompletion support. {issue}`323`, {pr}`865`",
+          "issue_refs": [
+            "323",
+            "865"
+          ],
+          "identifiers": []
+        },
+        {
+          "text": "Document that ANSI color info isn't parsed from bytearrays in Python 2\\. {issue}`334`",
+          "issue_refs": [
+            "334"
+          ],
+          "identifiers": []
+        },
+        {
+          "text": "Document byte-stripping behavior of `CliRunner`. {issue}`334`, {pr}`1010`",
+          "issue_refs": [
+            "334",
+            "1010"
+          ],
+          "identifiers": [
+            "CliRunner"
+          ]
+        },
+        {
+          "text": "Usage errors now hint at the `--help` option. {issue}`393`, {pr}`557`",
+          "issue_refs": [
+            "393",
+            "557"
+          ],
+          "identifiers": [
+            "help"
+          ]
+        },
+        {
+          "text": "Implement streaming pager. {issue}`409`, {pr}`889`",
+          "issue_refs": [
+            "409",
+            "889"
+          ],
+          "identifiers": []
+        },
+        {
+          "text": "Extract bar formatting to its own method. {pr}`414`",
+          "issue_refs": [
+            "414"
+          ],
+          "identifiers": []
+        },
+        {
+          "text": "Add `DateTime` type for converting input in given date time formats. {pr}`423`",
+          "issue_refs": [
+            "423"
+          ],
+          "identifiers": [
+            "DateTime"
+          ]
+        },
+        {
+          "text": "`secho`'s first argument can now be `None`, like in `echo`. {pr}`424`",
+          "issue_refs": [
+            "424"
+          ],
+          "identifiers": [
+            "None",
+            "echo",
+            "secho"
+          ]
+        },
+        {
+          "text": "Fixes a `ZeroDivisionError` in `ProgressBar.make_step`, when the arg passed to the first call of `ProgressBar.update` is 0. {issue}`447`, {pr}`1012`",
+          "issue_refs": [
+            "447",
+            "1012"
+          ],
+          "identifiers": [
+            "ProgressBar",
+            "ZeroDivisionError",
+            "make_step",
+            "update"
+          ]
+        },
+        {
+          "text": "Show progressbar only if total execution time is visible. {pr}`487`",
+          "issue_refs": [
+            "487"
+          ],
+          "identifiers": []
+        },
+        {
+          "text": "Added the ability to hide commands and options from help. {pr}`500`",
+          "issue_refs": [
+            "500"
+          ],
+          "identifiers": []
+        },
+        {
+          "text": "Document that options can be `required=True`. {issue}`514`, {pr}`1022`",
+          "issue_refs": [
+            "514",
+            "1022"
+          ],
+          "identifiers": [
+            "True",
+            "required"
+          ]
+        },
+        {
+          "text": "Non-standalone calls to `Context.exit` return the exit code, rather than calling `sys.exit`. {issue}`667`, {pr}`533, 1098`",
+          "issue_refs": [
+            "667"
+          ],
+          "identifiers": [
+            "Context",
+            "exit",
+            "sys"
+          ]
+        },
+        {
+          "text": "`click.getchar()` returns Unicode in Python 3 on Windows, consistent with other platforms. {issue}`537, 821, 822, 1088`, {pr}`1108`",
+          "issue_refs": [
+            "1108"
+          ],
+          "identifiers": [
+            "click",
+            "getchar"
+          ]
+        },
+        {
+          "text": "Added `FloatRange` type. {pr}`538, 553`",
+          "issue_refs": [],
+          "identifiers": [
+            "FloatRange"
+          ]
+        },
+        {
+          "text": "Added support for bash completion of `type=click.Choice` for `Options` and `Arguments`. {issue}`535`, {pr}`681`",
+          "issue_refs": [
+            "535",
+            "681"
+          ],
+          "identifiers": [
+            "Arguments",
+            "Choice",
+            "Options",
+            "click",
+            "type"
+          ]
+        },
+        {
+          "text": "Only allow one positional arg for `Argument` parameter declaration. {issue}`568, 574`, {pr}`1014`",
+          "issue_refs": [
+            "1014"
+          ],
+          "identifiers": [
+            "Argument"
+          ]
+        },
+        {
+          "text": "Add `case_sensitive=False` as an option to Choice. {issue}`569`",
+          "issue_refs": [
+            "569"
+          ],
+          "identifiers": [
+            "False",
+            "case_sensitive"
+          ]
+        },
+        {
+          "text": "`click.getchar()` correctly raises `KeyboardInterrupt` on \"^C\" and `EOFError` on \"^D\" on Linux. {issue}`583`, {pr}`1115`",
+          "issue_refs": [
+            "583",
+            "1115"
+          ],
+          "identifiers": [
+            "EOFError",
+            "KeyboardInterrupt",
+            "click",
+            "getchar"
+          ]
+        },
+        {
+          "text": "Fix encoding issue with `click.getchar(echo=True)` on Linux. {pr}`1115`",
+          "issue_refs": [
+            "1115"
+          ],
+          "identifiers": [
+            "True",
+            "click",
+            "echo",
+            "getchar"
+          ]
+        },
+        {
+          "text": "`param_hint` in errors now derived from param itself. {issue}`598, 704`, {pr}`709`",
+          "issue_refs": [
+            "709"
+          ],
+          "identifiers": [
+            "param_hint"
+          ]
+        },
+        {
+          "text": "Add a test that ensures that when an argument is formatted into a usage error, its metavar is used, not its name. {pr}`612`",
+          "issue_refs": [
+            "612"
+          ],
+          "identifiers": []
+        },
+        {
+          "text": "Allow setting `prog_name` as extra in `CliRunner.invoke`. {issue}`616`, {pr}`999`",
+          "issue_refs": [
+            "616",
+            "999"
+          ],
+          "identifiers": [
+            "CliRunner",
+            "invoke",
+            "prog_name"
+          ]
+        },
+        {
+          "text": "Help text taken from docstrings truncates at the `\\f` form feed character, useful for hiding Sphinx-style parameter documentation. {pr}`629, 1091`",
+          "issue_refs": [],
+          "identifiers": [
+            "f"
+          ]
+        },
+        {
+          "text": "`launch` now works properly under Cygwin. {pr}`650`",
+          "issue_refs": [
+            "650"
+          ],
+          "identifiers": [
+            "launch"
+          ]
+        },
+        {
+          "text": "Update progress after iteration. {issue}`651`, {pr}`706`",
+          "issue_refs": [
+            "651",
+            "706"
+          ],
+          "identifiers": []
+        },
+        {
+          "text": "`CliRunner.invoke` now may receive `args` as a string representing a Unix shell command. {pr}`664`",
+          "issue_refs": [
+            "664"
+          ],
+          "identifiers": [
+            "CliRunner",
+            "args",
+            "invoke"
+          ]
+        },
+        {
+          "text": "Make `Argument.make_metavar()` default to type metavar. {pr}`675`",
+          "issue_refs": [
+            "675"
+          ],
+          "identifiers": [
+            "Argument",
+            "make_metavar"
+          ]
+        },
+        {
+          "text": "Add documentation for `ignore_unknown_options`. {pr}`684`",
+          "issue_refs": [
+            "684"
+          ],
+          "identifiers": [
+            "ignore_unknown_options"
+          ]
+        },
+        {
+          "text": "Add bright colors support for `click.style` and fix the reset option for parameters `fg` and `bg`. {issue}`703`, {pr}`809`",
+          "issue_refs": [
+            "703",
+            "809"
+          ],
+          "identifiers": [
+            "bg",
+            "click",
+            "fg",
+            "style"
+          ]
+        },
+        {
+          "text": "Add `show_envvar` for showing environment variables in help. {pr}`710`",
+          "issue_refs": [
+            "710"
+          ],
+          "identifiers": [
+            "show_envvar"
+          ]
+        },
+        {
+          "text": "Avoid `BrokenPipeError` during interpreter shutdown when stdout or stderr is a closed pipe. {issue}`712`, {pr}`1106`",
+          "issue_refs": [
+            "712",
+            "1106"
+          ],
+          "identifiers": [
+            "BrokenPipeError"
+          ]
+        },
+        {
+          "text": "Document customizing option names. {issue}`725`, {pr}`1016`",
+          "issue_refs": [
+            "725",
+            "1016"
+          ],
+          "identifiers": []
+        },
+        {
+          "text": "Disable `sys._getframes()` on Python interpreters that don't support it. {pr}`728`",
+          "issue_refs": [
+            "728"
+          ],
+          "identifiers": [
+            "_getframes",
+            "sys"
+          ]
+        },
+        {
+          "text": "Fix bug in test runner when calling `sys.exit` with `None`. {pr}`739`",
+          "issue_refs": [
+            "739"
+          ],
+          "identifiers": [
+            "None",
+            "exit",
+            "sys"
+          ]
+        },
+        {
+          "text": "Clarify documentation on command line options. {issue}`741`, {pr}`1003`",
+          "issue_refs": [
+            "741",
+            "1003"
+          ],
+          "identifiers": []
+        },
+        {
+          "text": "Fix crash on Windows console. {issue}`744`",
+          "issue_refs": [
+            "744"
+          ],
+          "identifiers": []
+        },
+        {
+          "text": "Fix bug that caused bash completion to give improper completions on chained commands. {issue}`754`, {pr}`774`",
+          "issue_refs": [
+            "754",
+            "774"
+          ],
+          "identifiers": []
+        },
+        {
+          "text": "Added support for dynamic bash completion from a user-supplied callback. {pr}`755`",
+          "issue_refs": [
+            "755"
+          ],
+          "identifiers": []
+        },
+        {
+          "text": "Added support for bash completions containing spaces. {pr}`773`",
+          "issue_refs": [
+            "773"
+          ],
+          "identifiers": []
+        },
+        {
+          "text": "Allow autocompletion function to determine whether or not to return completions that start with the incomplete argument. {issue}`790`, {pr}`806`",
+          "issue_refs": [
+            "790",
+            "806"
+          ],
+          "identifiers": []
+        },
+        {
+          "text": "Fix option naming routine to match documentation and be deterministic. {issue}`793`, {pr}`794`",
+          "issue_refs": [
+            "793",
+            "794"
+          ],
+          "identifiers": []
+        },
+        {
+          "text": "Fix path validation bug. {issue}`795`, {pr}`1020`",
+          "issue_refs": [
+            "795",
+            "1020"
+          ],
+          "identifiers": []
+        },
+        {
+          "text": "Add test and documentation for `Option` naming: functionality. {pr}`799`",
+          "issue_refs": [
+            "799"
+          ],
+          "identifiers": [
+            "Option"
+          ]
+        },
+        {
+          "text": "Update doc to match arg name for `path_type`. {pr}`801`",
+          "issue_refs": [
+            "801"
+          ],
+          "identifiers": [
+            "path_type"
+          ]
+        },
+        {
+          "text": "Raw strings added so correct escaping occurs. {pr}`807`",
+          "issue_refs": [
+            "807"
+          ],
+          "identifiers": []
+        },
+        {
+          "text": "Fix 16k character limit of `click.echo` on Windows. {issue}`816`, {pr}`819`",
+          "issue_refs": [
+            "816",
+            "819"
+          ],
+          "identifiers": [
+            "click",
+            "echo"
+          ]
+        },
+        {
+          "text": "Overcome 64k character limit when writing to binary stream on Windows 7. {issue}`825`, {pr}`830`",
+          "issue_refs": [
+            "825",
+            "830"
+          ],
+          "identifiers": []
+        },
+        {
+          "text": "Add bool conversion for \"t\" and \"f\". {pr}`842`",
+          "issue_refs": [
+            "842"
+          ],
+          "identifiers": []
+        },
+        {
+          "text": "`NoSuchOption` errors take `ctx` so that `--help` hint gets printed in error output. {pr}`860`",
+          "issue_refs": [
+            "860"
+          ],
+          "identifiers": [
+            "NoSuchOption",
+            "ctx",
+            "help"
+          ]
+        },
+        {
+          "text": "Fixed the behavior of Click error messages with regards to Unicode on 2.x and 3.x. Message is now always Unicode and the str and Unicode special methods work as you expect on that platform. {issue}`862`",
+          "issue_refs": [
+            "862"
+          ],
+          "identifiers": []
+        },
+        {
+          "text": "Progress bar now uses stderr by default. {pr}`863`",
+          "issue_refs": [
+            "863"
+          ],
+          "identifiers": []
+        },
+        {
+          "text": "Add support for auto-completion documentation. {issue}`866`, {pr}`869`",
+          "issue_refs": [
+            "866",
+            "869"
+          ],
+          "identifiers": []
+        },
+        {
+          "text": "Allow `CliRunner` to separate stdout and stderr. {pr}`868`",
+          "issue_refs": [
+            "868"
+          ],
+          "identifiers": [
+            "CliRunner"
+          ]
+        },
+        {
+          "text": "Fix variable precedence. {issue}`873`, {pr}`874`",
+          "issue_refs": [
+            "873",
+            "874"
+          ],
+          "identifiers": []
+        },
+        {
+          "text": "Fix invalid escape sequences. {pr}`877`",
+          "issue_refs": [
+            "877"
+          ],
+          "identifiers": []
+        },
+        {
+          "text": "Fix `ResourceWarning` that occurs during some tests. {pr}`878`",
+          "issue_refs": [
+            "878"
+          ],
+          "identifiers": [
+            "ResourceWarning"
+          ]
+        },
+        {
+          "text": "When detecting a misconfigured locale, don't fail if the `locale` command fails. {pr}`880`",
+          "issue_refs": [
+            "880"
+          ],
+          "identifiers": [
+            "locale"
+          ]
+        },
+        {
+          "text": "Add `case_sensitive=False` as an option to `Choice` types. {pr}`887`",
+          "issue_refs": [
+            "887"
+          ],
+          "identifiers": [
+            "Choice",
+            "False",
+            "case_sensitive"
+          ]
+        },
+        {
+          "text": "Force stdout/stderr writable. This works around issues with badly patched standard streams like those from Jupyter. {pr}`918`",
+          "issue_refs": [
+            "918"
+          ],
+          "identifiers": []
+        },
+        {
+          "text": "Fix completion of subcommand options after last argument {issue}`919`, {pr}`930`",
+          "issue_refs": [
+            "919",
+            "930"
+          ],
+          "identifiers": []
+        },
+        {
+          "text": "`_AtomicFile` now uses the `realpath` of the original filename so that changing the working directory does not affect it. {pr}`920`",
+          "issue_refs": [
+            "920"
+          ],
+          "identifiers": [
+            "_AtomicFile",
+            "realpath"
+          ]
+        },
+        {
+          "text": "Fix incorrect completions when defaults are present {issue}`925`, {pr}`930`",
+          "issue_refs": [
+            "925",
+            "930"
+          ],
+          "identifiers": []
+        },
+        {
+          "text": "Add copy option attrs so that custom classes can be reused. {issue}`926`, {pr}`994`",
+          "issue_refs": [
+            "926",
+            "994"
+          ],
+          "identifiers": []
+        },
+        {
+          "text": "\"x\" and \"a\" file modes now use stdout when file is `\"-\"`. {pr}`929`",
+          "issue_refs": [
+            "929"
+          ],
+          "identifiers": []
+        },
+        {
+          "text": "Fix missing comma in `__all__` list. {pr}`935`",
+          "issue_refs": [
+            "935"
+          ],
+          "identifiers": [
+            "__all__"
+          ]
+        },
+        {
+          "text": "Clarify how parameters are named. {issue}`949`, {pr}`1009`",
+          "issue_refs": [
+            "949",
+            "1009"
+          ],
+          "identifiers": []
+        },
+        {
+          "text": "Stdout is now automatically set to non blocking. {pr}`954`",
+          "issue_refs": [
+            "954"
+          ],
+          "identifiers": []
+        },
+        {
+          "text": "Do not set options twice. {pr}`962`",
+          "issue_refs": [
+            "962"
+          ],
+          "identifiers": []
+        },
+        {
+          "text": "Move `fcntl` import. {pr}`965`",
+          "issue_refs": [
+            "965"
+          ],
+          "identifiers": [
+            "fcntl"
+          ]
+        },
+        {
+          "text": "Fix Google App Engine `ImportError`. {pr}`995`",
+          "issue_refs": [
+            "995"
+          ],
+          "identifiers": [
+            "ImportError"
+          ]
+        },
+        {
+          "text": "Better handling of help text for dynamic default option values. {pr}`996`",
+          "issue_refs": [
+            "996"
+          ],
+          "identifiers": []
+        },
+        {
+          "text": "Fix `get_winter_size()` so it correctly returns `(0,0)`. {pr}`997`",
+          "issue_refs": [
+            "997"
+          ],
+          "identifiers": [
+            "get_winter_size"
+          ]
+        },
+        {
+          "text": "Add test case checking for custom param type. {pr}`1001`",
+          "issue_refs": [
+            "1001"
+          ],
+          "identifiers": []
+        },
+        {
+          "text": "Allow short width to address cmd formatting. {pr}`1002`",
+          "issue_refs": [
+            "1002"
+          ],
+          "identifiers": []
+        },
+        {
+          "text": "Add details about Python version support. {pr}`1004`",
+          "issue_refs": [
+            "1004"
+          ],
+          "identifiers": []
+        },
+        {
+          "text": "Added deprecation flag to commands. {pr}`1005`",
+          "issue_refs": [
+            "1005"
+          ],
+          "identifiers": []
+        },
+        {
+          "text": "Fixed issues where `fd` was undefined. {pr}`1007`",
+          "issue_refs": [
+            "1007"
+          ],
+          "identifiers": [
+            "fd"
+          ]
+        },
+        {
+          "text": "Fix formatting for short help. {pr}`1008`",
+          "issue_refs": [
+            "1008"
+          ],
+          "identifiers": []
+        },
+        {
+          "text": "Document how `auto_envvar_prefix` works with command groups. {pr}`1011`",
+          "issue_refs": [
+            "1011"
+          ],
+          "identifiers": [
+            "auto_envvar_prefix"
+          ]
+        },
+        {
+          "text": "Don't add newlines by default for progress bars. {pr}`1013`",
+          "issue_refs": [
+            "1013"
+          ],
+          "identifiers": []
+        },
+        {
+          "text": "Use Python sorting order for ZSH completions. {issue}`1047`, {pr}`1059`",
+          "issue_refs": [
+            "1047",
+            "1059"
+          ],
+          "identifiers": []
+        },
+        {
+          "text": "Document that parameter names are converted to lowercase by default. {pr}`1055`",
+          "issue_refs": [
+            "1055"
+          ],
+          "identifiers": []
+        },
+        {
+          "text": "Subcommands that are named by the function now automatically have the underscore replaced with a dash. If you register a function named `my_command` it becomes `my-command` in the command line interface.",
+          "issue_refs": [],
+          "identifiers": [
+            "command",
+            "my",
+            "my_command"
+          ]
+        },
+        {
+          "text": "Hide hidden commands and options from completion. {issue}`1058`, {pr}`1061`",
+          "issue_refs": [
+            "1058",
+            "1061"
+          ],
+          "identifiers": []
+        },
+        {
+          "text": "Fix absolute import blocking Click from being vendored into a project on Windows. {issue}`1068`, {pr}`1069`",
+          "issue_refs": [
+            "1068",
+            "1069"
+          ],
+          "identifiers": []
+        },
+        {
+          "text": "Fix issue where a lowercase `auto_envvar_prefix` would not be converted to uppercase. {pr}`1105`",
+          "issue_refs": [
+            "1105"
+          ],
+          "identifiers": [
+            "auto_envvar_prefix"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Version 6.7",
+      "version": "6.7",
+      "unreleased": false,
+      "released": "2017-01-06",
+      "entries": [
+        {
+          "text": "Make `click.progressbar` work with `codecs.open` files. {pr}`637`",
+          "issue_refs": [
+            "637"
+          ],
+          "identifiers": [
+            "click",
+            "codecs",
+            "open",
+            "progressbar"
+          ]
+        },
+        {
+          "text": "Fix bug in bash completion with nested subcommands. {pr}`639`",
+          "issue_refs": [
+            "639"
+          ],
+          "identifiers": []
+        },
+        {
+          "text": "Fix test runner not saving caller env correctly. {pr}`644`",
+          "issue_refs": [
+            "644"
+          ],
+          "identifiers": []
+        },
+        {
+          "text": "Fix handling of SIGPIPE. {pr}`62`",
+          "issue_refs": [
+            "62"
+          ],
+          "identifiers": []
+        },
+        {
+          "text": "Deal with broken Windows environments such as Google App Engine's. {issue}`711`",
+          "issue_refs": [
+            "711"
+          ],
+          "identifiers": []
+        }
+      ]
+    },
+    {
+      "title": "Version 6.6",
+      "version": "6.6",
+      "unreleased": false,
+      "released": "2016-04-04",
+      "entries": [
+        {
+          "text": "Fix bug in `click.Path` where it would crash when passed a `-`. {issue}`551`",
+          "issue_refs": [
+            "551"
+          ],
+          "identifiers": [
+            "Path",
+            "click"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Version 6.4",
+      "version": "6.4",
+      "unreleased": false,
+      "released": "2016-03-24",
+      "entries": [
+        {
+          "text": "Fix bug in bash completion where click would discard one or more trailing arguments. {issue}`471`",
+          "issue_refs": [
+            "471"
+          ],
+          "identifiers": []
+        }
+      ]
+    },
+    {
+      "title": "Version 6.3",
+      "version": "6.3",
+      "unreleased": false,
+      "released": "2016-02-22",
+      "entries": [
+        {
+          "text": "Fix argument checks for interpreter invoke with `-m` and `-c` on Windows.",
+          "issue_refs": [],
+          "identifiers": [
+            "c",
+            "m"
+          ]
+        },
+        {
+          "text": "Fixed a bug that cased locale detection to error out on Python 3.",
+          "issue_refs": [],
+          "identifiers": []
+        }
+      ]
+    },
+    {
+      "title": "Version 6.2",
+      "version": "6.2",
+      "unreleased": false,
+      "released": "2015-11-27",
+      "entries": [
+        {
+          "text": "Correct fix for hidden progress bars.",
+          "issue_refs": [],
+          "identifiers": []
+        }
+      ]
+    },
+    {
+      "title": "Version 6.1",
+      "version": "6.1",
+      "unreleased": false,
+      "released": "2015-11-27",
+      "entries": [
+        {
+          "text": "Resolved an issue with invisible progress bars no longer rendering.",
+          "issue_refs": [],
+          "identifiers": []
+        },
+        {
+          "text": "Disable chain commands with subcommands as they were inherently broken.",
+          "issue_refs": [],
+          "identifiers": []
+        },
+        {
+          "text": "Fix `MissingParameter` not working without parameters passed.",
+          "issue_refs": [],
+          "identifiers": [
+            "MissingParameter"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Version 6.0",
+      "version": "6.0",
+      "unreleased": false,
+      "released": "2015-11-24",
+      "entries": [
+        {
+          "text": "Optimized the progressbar rendering to not render when it did not actually change.",
+          "issue_refs": [],
+          "identifiers": []
+        },
+        {
+          "text": "Explicitly disallow `nargs=-1` with a set default.",
+          "issue_refs": [],
+          "identifiers": [
+            "nargs"
+          ]
+        },
+        {
+          "text": "The context is now closed before it's popped from the stack.",
+          "issue_refs": [],
+          "identifiers": []
+        },
+        {
+          "text": "Added support for short aliases for the false flag on toggles.",
+          "issue_refs": [],
+          "identifiers": []
+        },
+        {
+          "text": "Click will now attempt to aid you with debugging locale errors better by listing with the help of the OS what locales are available.",
+          "issue_refs": [],
+          "identifiers": []
+        },
+        {
+          "text": "Click used to return byte strings on Python 2 in some unit-testing situations. This has been fixed to correctly return unicode strings now.",
+          "issue_refs": [],
+          "identifiers": []
+        },
+        {
+          "text": "For Windows users on Python 2, Click will now handle Unicode more correctly handle Unicode coming in from the system. This also has the disappointing side effect that filenames will now be always unicode by default in the `Path` type which means that this can introduce small bugs for code not aware of this.",
+          "issue_refs": [],
+          "identifiers": [
+            "Path"
+          ]
+        },
+        {
+          "text": "Added a `type` parameter to `Path` to force a specific string type on the value.",
+          "issue_refs": [],
+          "identifiers": [
+            "Path",
+            "type"
+          ]
+        },
+        {
+          "text": "For users running Python on Windows the `echo` and `prompt` functions now work with full unicode functionality in the Python windows console by emulating an output stream. This also applies to getting the virtual output and input streams via `click.get_text_stream(...)`.",
+          "issue_refs": [],
+          "identifiers": [
+            "click",
+            "echo",
+            "get_text_stream",
+            "prompt"
+          ]
+        },
+        {
+          "text": "Unittests now always force a certain virtual terminal width.",
+          "issue_refs": [],
+          "identifiers": []
+        },
+        {
+          "text": "Added support for allowing dashes to indicate standard streams to the `Path` type.",
+          "issue_refs": [],
+          "identifiers": [
+            "Path"
+          ]
+        },
+        {
+          "text": "Multi commands in chain mode no longer propagate arguments left over from parsing to the callbacks. It's also now disallowed through an exception when optional arguments are attached to multi commands if chain mode is enabled.",
+          "issue_refs": [],
+          "identifiers": []
+        },
+        {
+          "text": "Relaxed restriction that disallowed chained commands to have other chained commands as child commands.",
+          "issue_refs": [],
+          "identifiers": []
+        },
+        {
+          "text": "Arguments with positive nargs can now have defaults implemented. Previously this configuration would often result in slightly unexpected values be returned.",
+          "issue_refs": [],
+          "identifiers": []
+        }
+      ]
+    },
+    {
+      "title": "Version 5.1",
+      "version": "5.1",
+      "unreleased": false,
+      "released": "2015-08-17",
+      "entries": [
+        {
+          "text": "Fix a bug in `pass_obj` that would accidentally pass the context too.",
+          "issue_refs": [],
+          "identifiers": [
+            "pass_obj"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Version 5.0",
+      "version": "5.0",
+      "unreleased": false,
+      "released": "2015-08-16",
+      "entries": [
+        {
+          "text": "Removed various deprecated functionality.",
+          "issue_refs": [],
+          "identifiers": []
+        },
+        {
+          "text": "Atomic files now only accept the `w` mode.",
+          "issue_refs": [],
+          "identifiers": [
+            "w"
+          ]
+        },
+        {
+          "text": "Change the usage part of help output for very long commands to wrap their arguments onto the next line, indented by 4 spaces.",
+          "issue_refs": [],
+          "identifiers": []
+        },
+        {
+          "text": "Fix a bug where return code and error messages were incorrect when using `CliRunner`.",
+          "issue_refs": [],
+          "identifiers": [
+            "CliRunner"
+          ]
+        },
+        {
+          "text": "Added `get_current_context`.",
+          "issue_refs": [],
+          "identifiers": [
+            "get_current_context"
+          ]
+        },
+        {
+          "text": "Added a `meta` dictionary to the context which is shared across the linked list of contexts to allow click utilities to place state there.",
+          "issue_refs": [],
+          "identifiers": [
+            "meta"
+          ]
+        },
+        {
+          "text": "Introduced `Context.scope`.",
+          "issue_refs": [],
+          "identifiers": [
+            "Context",
+            "scope"
+          ]
+        },
+        {
+          "text": "The `echo` function is now threadsafe: It calls the `write` method of the underlying object only once.",
+          "issue_refs": [],
+          "identifiers": [
+            "echo",
+            "write"
+          ]
+        },
+        {
+          "text": "`prompt(hide_input=True)` now prints a newline on `^C`.",
+          "issue_refs": [],
+          "identifiers": [
+            "C",
+            "True",
+            "hide_input",
+            "prompt"
+          ]
+        },
+        {
+          "text": "Click will now warn if users are using `unicode_literals`.",
+          "issue_refs": [],
+          "identifiers": [
+            "unicode_literals"
+          ]
+        },
+        {
+          "text": "Click will now ignore the `PAGER` environment variable if it is empty or contains only whitespace.",
+          "issue_refs": [],
+          "identifiers": [
+            "PAGER"
+          ]
+        },
+        {
+          "text": "The `click-contrib` GitHub organization was created.",
+          "issue_refs": [],
+          "identifiers": [
+            "click",
+            "contrib"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Version 4.1",
+      "version": "4.1",
+      "unreleased": false,
+      "released": "2015-07-14",
+      "entries": [
+        {
+          "text": "Fix a bug where error messages would include a trailing `None` string.",
+          "issue_refs": [],
+          "identifiers": [
+            "None"
+          ]
+        },
+        {
+          "text": "Fix a bug where Click would crash on docstrings with trailing newlines.",
+          "issue_refs": [],
+          "identifiers": []
+        },
+        {
+          "text": "Support streams with encoding set to `None` on Python 3 by barfing with a better error.",
+          "issue_refs": [],
+          "identifiers": [
+            "None"
+          ]
+        },
+        {
+          "text": "Handle ^C in less-pager properly.",
+          "issue_refs": [],
+          "identifiers": []
+        },
+        {
+          "text": "Handle return value of `None` from `sys.getfilesystemencoding`",
+          "issue_refs": [],
+          "identifiers": [
+            "None",
+            "getfilesystemencoding",
+            "sys"
+          ]
+        },
+        {
+          "text": "Fix crash when writing to unicode files with `click.echo`.",
+          "issue_refs": [],
+          "identifiers": [
+            "click",
+            "echo"
+          ]
+        },
+        {
+          "text": "Fix type inference with multiple options.",
+          "issue_refs": [],
+          "identifiers": []
+        }
+      ]
+    },
+    {
+      "title": "Version 4.0",
+      "version": "4.0",
+      "unreleased": false,
+      "released": "2015-03-31",
+      "entries": [
+        {
+          "text": "Added `color` parameters to lots of interfaces that directly or indirectly call into echoing. This previously was always autodetection (with the exception of the `echo_via_pager` function). Now you can forcefully enable or disable it, overriding the auto detection of Click.",
+          "issue_refs": [],
+          "identifiers": [
+            "color",
+            "echo_via_pager"
+          ]
+        },
+        {
+          "text": "Added an `UNPROCESSED` type which does not perform any type changes which simplifies text handling on 2.x / 3.x in some special advanced usecases.",
+          "issue_refs": [],
+          "identifiers": [
+            "UNPROCESSED"
+          ]
+        },
+        {
+          "text": "Added `NoSuchOption` and `BadOptionUsage` exceptions for more generic handling of errors.",
+          "issue_refs": [],
+          "identifiers": [
+            "BadOptionUsage",
+            "NoSuchOption"
+          ]
+        },
+        {
+          "text": "Added support for handling of unprocessed options which can be useful in situations where arguments are forwarded to underlying tools.",
+          "issue_refs": [],
+          "identifiers": []
+        },
+        {
+          "text": "Added `max_content_width` parameter to the context which can be used to change the maximum width of help output. By default Click will not format content for more than 80 characters width.",
+          "issue_refs": [],
+          "identifiers": [
+            "max_content_width"
+          ]
+        },
+        {
+          "text": "Added support for writing prompts to stderr.",
+          "issue_refs": [],
+          "identifiers": []
+        },
+        {
+          "text": "Fix a bug when showing the default for multiple arguments.",
+          "issue_refs": [],
+          "identifiers": []
+        },
+        {
+          "text": "Added support for custom subclasses to `option` and `argument`.",
+          "issue_refs": [],
+          "identifiers": [
+            "argument",
+            "option"
+          ]
+        },
+        {
+          "text": "Fix bug in `clear()` on Windows when colorama is installed.",
+          "issue_refs": [],
+          "identifiers": [
+            "clear"
+          ]
+        },
+        {
+          "text": "Reject `nargs=-1` for options properly. Options cannot be variadic.",
+          "issue_refs": [],
+          "identifiers": [
+            "nargs"
+          ]
+        },
+        {
+          "text": "Fixed an issue with bash completion not working properly for commands with non ASCII characters or dashes.",
+          "issue_refs": [],
+          "identifiers": []
+        },
+        {
+          "text": "Added a way to manually update the progressbar.",
+          "issue_refs": [],
+          "identifiers": []
+        },
+        {
+          "text": "Changed the formatting of missing arguments. Previously the internal argument name was shown in error messages, now the metavar is shown if passed. In case an automated metavar is selected, it's stripped of extra formatting first.",
+          "issue_refs": [],
+          "identifiers": []
+        }
+      ]
+    },
+    {
+      "title": "Version 3.3",
+      "version": "3.3",
+      "unreleased": false,
+      "released": "2014-09-08",
+      "entries": [
+        {
+          "text": "Fixed an issue with error reporting on Python 3 for invalid forwarding of commands.",
+          "issue_refs": [],
+          "identifiers": []
+        }
+      ]
+    },
+    {
+      "title": "Version 3.2",
+      "version": "3.2",
+      "unreleased": false,
+      "released": "2014-08-22",
+      "entries": [
+        {
+          "text": "Added missing `err` parameter forwarding to the `secho` function.",
+          "issue_refs": [],
+          "identifiers": [
+            "err",
+            "secho"
+          ]
+        },
+        {
+          "text": "Fixed default parameters not being handled properly by the context invoke method. This is a backwards incompatible change if the function was used improperly.",
+          "issue_refs": [],
+          "identifiers": []
+        },
+        {
+          "text": "Removed the `invoked_subcommands` attribute largely. It is not possible to provide it to work error free due to how the parsing works so this API has been deprecated.",
+          "issue_refs": [],
+          "identifiers": [
+            "invoked_subcommands"
+          ]
+        },
+        {
+          "text": "Restored the functionality of `invoked_subcommand` which was broken as a regression in 3.1.",
+          "issue_refs": [],
+          "identifiers": [
+            "invoked_subcommand"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Version 3.1",
+      "version": "3.1",
+      "unreleased": false,
+      "released": "2014-08-13",
+      "entries": [
+        {
+          "text": "Fixed a regression that caused contexts of subcommands to be created before the parent command was invoked which was a regression from earlier Click versions.",
+          "issue_refs": [],
+          "identifiers": []
+        }
+      ]
+    },
+    {
+      "title": "Version 3.0",
+      "version": "3.0",
+      "unreleased": false,
+      "released": "2014-08-12",
+      "entries": [
+        {
+          "text": "Formatter now no longer attempts to accommodate for terminals smaller than 50 characters. If that happens it just assumes a minimal width.",
+          "issue_refs": [],
+          "identifiers": []
+        },
+        {
+          "text": "Added a way to not swallow exceptions in the test system.",
+          "issue_refs": [],
+          "identifiers": []
+        },
+        {
+          "text": "Added better support for colors with pagers and ways to override the autodetection.",
+          "issue_refs": [],
+          "identifiers": []
+        },
+        {
+          "text": "The CLI runner's result object now has a traceback attached.",
+          "issue_refs": [],
+          "identifiers": []
+        },
+        {
+          "text": "Improved automatic short help detection to work better with dots that do not terminate sentences.",
+          "issue_refs": [],
+          "identifiers": []
+        },
+        {
+          "text": "When defining options without actual valid option strings now, Click will give an error message instead of silently passing. This should catch situations where users wanted to created arguments instead of options.",
+          "issue_refs": [],
+          "identifiers": []
+        },
+        {
+          "text": "Restructured Click internally to support vendoring.",
+          "issue_refs": [],
+          "identifiers": []
+        },
+        {
+          "text": "Added support for multi command chaining.",
+          "issue_refs": [],
+          "identifiers": []
+        },
+        {
+          "text": "Added support for defaults on options with `multiple` and options and arguments with `nargs != 1`.",
+          "issue_refs": [],
+          "identifiers": [
+            "multiple",
+            "nargs"
+          ]
+        },
+        {
+          "text": "Label passed to `progressbar` is no longer rendered with whitespace stripped.",
+          "issue_refs": [],
+          "identifiers": [
+            "progressbar"
+          ]
+        },
+        {
+          "text": "Added a way to disable the standalone mode of the `main` method on a Click command to be able to handle errors better.",
+          "issue_refs": [],
+          "identifiers": [
+            "main"
+          ]
+        },
+        {
+          "text": "Added support for returning values from command callbacks.",
+          "issue_refs": [],
+          "identifiers": []
+        },
+        {
+          "text": "Added simplifications for printing to stderr from `echo`.",
+          "issue_refs": [],
+          "identifiers": [
+            "echo"
+          ]
+        },
+        {
+          "text": "Added result callbacks for groups.",
+          "issue_refs": [],
+          "identifiers": []
+        },
+        {
+          "text": "Entering a context multiple times defers the cleanup until the last exit occurs.",
+          "issue_refs": [],
+          "identifiers": []
+        },
+        {
+          "text": "Added `open_file`.",
+          "issue_refs": [],
+          "identifiers": [
+            "open_file"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Version 2.6",
+      "version": "2.6",
+      "unreleased": false,
+      "released": "2014-08-11",
+      "entries": [
+        {
+          "text": "Fixed an issue where the wrapped streams on Python 3 would be reporting incorrect values for seekable.",
+          "issue_refs": [],
+          "identifiers": []
+        }
+      ]
+    },
+    {
+      "title": "Version 2.5",
+      "version": "2.5",
+      "unreleased": false,
+      "released": "2014-07-28",
+      "entries": [
+        {
+          "text": "Fixed a bug with text wrapping on Python 3.",
+          "issue_refs": [],
+          "identifiers": []
+        }
+      ]
+    },
+    {
+      "title": "Version 2.4",
+      "version": "2.4",
+      "unreleased": false,
+      "released": "2014-07-04",
+      "entries": [
+        {
+          "text": "Corrected a bug in the change of the help option in 2.3.",
+          "issue_refs": [],
+          "identifiers": []
+        }
+      ]
+    },
+    {
+      "title": "Version 2.3",
+      "version": "2.3",
+      "unreleased": false,
+      "released": "2014-07-03",
+      "entries": [
+        {
+          "text": "Fixed an incorrectly formatted help record for count options.",
+          "issue_refs": [],
+          "identifiers": []
+        },
+        {
+          "text": "Add support for ansi code stripping on Windows if colorama is not available.",
+          "issue_refs": [],
+          "identifiers": []
+        },
+        {
+          "text": "Restored the Click 1.0 handling of the help parameter for certain edge cases.",
+          "issue_refs": [],
+          "identifiers": []
+        }
+      ]
+    },
+    {
+      "title": "Version 2.2",
+      "version": "2.2",
+      "unreleased": false,
+      "released": "2014-06-26",
+      "entries": [
+        {
+          "text": "Fixed tty detection on PyPy.",
+          "issue_refs": [],
+          "identifiers": []
+        },
+        {
+          "text": "Fixed an issue that progress bars were not rendered when the context manager was entered.",
+          "issue_refs": [],
+          "identifiers": []
+        }
+      ]
+    },
+    {
+      "title": "Version 2.1",
+      "version": "2.1",
+      "unreleased": false,
+      "released": "2014-06-14",
+      "entries": [
+        {
+          "text": "Fixed the {func}`launch` function on windows.",
+          "issue_refs": [],
+          "identifiers": [
+            "launch"
+          ]
+        },
+        {
+          "text": "Improved the colorama support on windows to try hard to not screw up the console if the application is interrupted.",
+          "issue_refs": [],
+          "identifiers": []
+        },
+        {
+          "text": "Fixed windows terminals incorrectly being reported to be 80 characters wide instead of 79",
+          "issue_refs": [],
+          "identifiers": []
+        },
+        {
+          "text": "Use colorama win32 bindings if available to get the correct dimensions of a windows terminal.",
+          "issue_refs": [],
+          "identifiers": []
+        },
+        {
+          "text": "Fixed an issue with custom function types on Python 3.",
+          "issue_refs": [],
+          "identifiers": []
+        },
+        {
+          "text": "Fixed an issue with unknown options being incorrectly reported in error messages.",
+          "issue_refs": [],
+          "identifiers": []
+        }
+      ]
+    },
+    {
+      "title": "Version 2.0",
+      "version": "2.0",
+      "unreleased": false,
+      "released": "2014-06-06",
+      "entries": [
+        {
+          "text": "Added support for opening stdin/stdout on Windows in binary mode correctly.",
+          "issue_refs": [],
+          "identifiers": []
+        },
+        {
+          "text": "Added support for atomic writes to files by going through a temporary file.",
+          "issue_refs": [],
+          "identifiers": []
+        },
+        {
+          "text": "Introduced {exc}`BadParameter` which can be used to easily perform custom validation with the same error messages as in the type system.",
+          "issue_refs": [],
+          "identifiers": [
+            "BadParameter"
+          ]
+        },
+        {
+          "text": "Added {func}`progressbar`; a function to show progress bars.",
+          "issue_refs": [],
+          "identifiers": [
+            "progressbar"
+          ]
+        },
+        {
+          "text": "Added {func}`get_app_dir`; a function to calculate the home folder for configs.",
+          "issue_refs": [],
+          "identifiers": [
+            "get_app_dir"
+          ]
+        },
+        {
+          "text": "Added transparent handling for ANSI codes into the {func}`echo` function through `colorama`.",
+          "issue_refs": [],
+          "identifiers": [
+            "colorama",
+            "echo"
+          ]
+        },
+        {
+          "text": "Added {func}`clear` function.",
+          "issue_refs": [],
+          "identifiers": [
+            "clear"
+          ]
+        },
+        {
+          "text": "Breaking change: parameter callbacks now get the parameter object passed as second argument. There is legacy support for old callbacks which will warn but still execute the script.",
+          "issue_refs": [],
+          "identifiers": []
+        },
+        {
+          "text": "Added {func}`style`, {func}`unstyle` and {func}`secho` for ANSI styles.",
+          "issue_refs": [],
+          "identifiers": [
+            "secho",
+            "style",
+            "unstyle"
+          ]
+        },
+        {
+          "text": "Added an {func}`edit` function that invokes the default editor.",
+          "issue_refs": [],
+          "identifiers": [
+            "edit"
+          ]
+        },
+        {
+          "text": "Added an {func}`launch` function that launches browsers and applications.",
+          "issue_refs": [],
+          "identifiers": [
+            "launch"
+          ]
+        },
+        {
+          "text": "Nargs of -1 for arguments can now be forced to be a single item through the required flag. It defaults to not required.",
+          "issue_refs": [],
+          "identifiers": []
+        },
+        {
+          "text": "Setting a default for arguments now implicitly makes it non required.",
+          "issue_refs": [],
+          "identifiers": []
+        },
+        {
+          "text": "Changed \"yN\" / \"Yn\" to \"y/N\" and \"Y/n\" in confirmation prompts.",
+          "issue_refs": [],
+          "identifiers": []
+        },
+        {
+          "text": "Added basic support for bash completion.",
+          "issue_refs": [],
+          "identifiers": []
+        },
+        {
+          "text": "Added {func}`getchar` to fetch a single character from the terminal.",
+          "issue_refs": [],
+          "identifiers": [
+            "getchar"
+          ]
+        },
+        {
+          "text": "Errors now go to stderr as intended.",
+          "issue_refs": [],
+          "identifiers": []
+        },
+        {
+          "text": "Fixed various issues with more exotic parameter formats like DOS/Windows style arguments.",
+          "issue_refs": [],
+          "identifiers": []
+        },
+        {
+          "text": "Added {func}`pause` which works similar to the Windows `pause` cmd built-in but becomes an automatic noop if the application is not run through a terminal.",
+          "issue_refs": [],
+          "identifiers": [
+            "pause"
+          ]
+        },
+        {
+          "text": "Added a bit of extra information about missing choice parameters.",
+          "issue_refs": [],
+          "identifiers": []
+        },
+        {
+          "text": "Changed how the help function is implemented to allow global overriding of the help option.",
+          "issue_refs": [],
+          "identifiers": []
+        },
+        {
+          "text": "Added support for token normalization to implement case insensitive handling.",
+          "issue_refs": [],
+          "identifiers": []
+        },
+        {
+          "text": "Added support for providing defaults for context settings.",
+          "issue_refs": [],
+          "identifiers": []
+        }
+      ]
+    },
+    {
+      "title": "Version 1.1",
+      "version": "1.1",
+      "unreleased": false,
+      "released": "2014-05-23",
+      "entries": [
+        {
+          "text": "Fixed a bug that caused text files in Python 2 to not accept native strings.",
+          "issue_refs": [],
+          "identifiers": []
+        }
+      ]
+    },
+    {
+      "title": "Version 1.0",
+      "version": "1.0",
+      "unreleased": false,
+      "released": "2014-05-21",
+      "entries": [
+        {
+          "text": "Initial release.",
+          "issue_refs": [],
+          "identifiers": []
+        }
+      ]
+    }
+  ],
+  "docs": [
+    {
+      "path": "docs/advanced.md",
+      "title": "Advanced Patterns",
+      "headings": [
+        "Advanced Patterns",
+        "Callbacks and Eager Options",
+        "Callbacks for Validation",
+        "Parameter Modifications",
+        "Token Normalization",
+        "Invoking Other Commands",
+        "Forwarding Unknown Options",
+        "Managing Resources"
+      ],
+      "line_count": 422,
+      "mentioned_api": []
+    },
+    {
+      "path": "docs/api.md",
+      "title": "API",
+      "headings": [
+        "API",
+        "Decorators",
+        "Utilities",
+        "Commands",
+        "Parameters",
+        "Context",
+        "Types",
+        "Exceptions",
+        "Formatting",
+        "Parsing",
+        "Shell Completion",
+        "Testing"
+      ],
+      "line_count": 366,
+      "mentioned_api": []
+    },
+    {
+      "path": "docs/arguments.md",
+      "title": "Arguments",
+      "headings": [
+        "Arguments",
+        "Basic Arguments",
+        "Multiple Arguments",
+        "Argument Escape Sequences",
+        "Environment Variables"
+      ],
+      "line_count": 193,
+      "mentioned_api": []
+    },
+    {
+      "path": "docs/changes.md",
+      "title": "Changes",
+      "headings": [
+        "Changes"
+      ],
+      "line_count": 5,
+      "mentioned_api": []
+    },
+    {
+      "path": "docs/click-concepts.md",
+      "title": "Click Concepts",
+      "headings": [
+        "Click Concepts",
+        "Callback Evaluation Order"
+      ],
+      "line_count": 69,
+      "mentioned_api": []
+    },
+    {
+      "path": "docs/command-line-reference.md",
+      "title": "General Command Line Topics",
+      "headings": [
+        "General Command Line Topics",
+        "Exit Codes"
+      ],
+      "line_count": 51,
+      "mentioned_api": []
+    },
+    {
+      "path": "docs/commands-and-groups.md",
+      "title": "Basic Commands, Groups, Context",
+      "headings": [
+        "Basic Commands, Groups, Context",
+        "Commands",
+        "Basic Command Example",
+        "Renaming Commands",
+        "Deprecating Commands",
+        "Groups",
+        "Basic Group Example",
+        "Renaming Groups",
+        "Group Invocation Without Command",
+        "Group Separation",
+        "Arbitrary Nesting",
+        "Lazily Attaching Commands",
+        "Context Object",
+        "Auto Envvar Prefix",
+        "Global Context Access",
+        "Parameter Source Priority",
+        "Detecting the Source of a Parameter"
+      ],
+      "line_count": 427,
+      "mentioned_api": []
+    },
+    {
+      "path": "docs/commands.md",
+      "title": "Advanced Groups and Context",
+      "headings": [
+        "Advanced Groups and Context",
+        "Callback Invocation",
+        "Nested Handling and Contexts",
+        "Decorating Commands",
+        "Command Chaining",
+        "Command Pipelines",
+        "Overriding Defaults",
+        "Multi-value parameters",
+        "Context Defaults",
+        "Command Return Values"
+      ],
+      "line_count": 468,
+      "mentioned_api": []
+    },
+    {
+      "path": "docs/complex.md",
+      "title": "Complex Applications",
+      "headings": [
+        "Complex Applications",
+        "Basic Concepts",
+        "Contexts",
+        "Calling Convention",
+        "Building a Git Clone",
+        "The Root Command",
+        "The First Child Command",
+        "Interleaved Commands",
+        "Ensuring Object Creation",
+        "Lazily Loading Subcommands",
+        "Defining the Lazy Group",
+        "Using LazyGroup To Define a CLI",
+        "What triggers Lazy Loading?",
+        "Further Deferring Imports"
+      ],
+      "line_count": 387,
+      "mentioned_api": []
+    },
+    {
+      "path": "docs/contrib.md",
+      "title": "click-contrib",
+      "headings": [
+        "click-contrib",
+        "Third-party projects",
+        "Interactive input libraries"
+      ],
+      "line_count": 56,
+      "mentioned_api": []
+    },
+    {
+      "path": "docs/contributing.md",
+      "title": "Contributing",
+      "headings": [
+        "Contributing",
+        "Extra Test Environments",
+        "Code Style",
+        "Formatting"
+      ],
+      "line_count": 46,
+      "mentioned_api": []
+    },
+    {
+      "path": "docs/design-opinions.md",
+      "title": "CLI Design Opinions",
+      "headings": [
+        "CLI Design Opinions",
+        "Options over arguments"
+      ],
+      "line_count": 20,
+      "mentioned_api": []
+    },
+    {
+      "path": "docs/documentation.md",
+      "title": "Help Pages",
+      "headings": [
+        "Help Pages",
+        "Help Texts",
+        "Command Short Help",
+        "Group Help Page",
+        "Command Epilog Help",
+        "Documenting Arguments",
+        "Showing Defaults",
+        "Showing Environment Variables",
+        "Click's Wrapping Behavior",
+        "Escaping Click's Wrapping",
+        "Truncating Help Texts",
+        "Placeholder / Meta Variable",
+        "Help Parameter Customization"
+      ],
+      "line_count": 348,
+      "mentioned_api": []
+    },
+    {
+      "path": "docs/entry-points.md",
+      "title": "Packaging Entry Points",
+      "headings": [
+        "Packaging Entry Points",
+        "Project Files",
+        "Installation"
+      ],
+      "line_count": 89,
+      "mentioned_api": []
+    },
+    {
+      "path": "docs/exceptions.md",
+      "title": "Exception Handling and Exit Codes",
+      "headings": [
+        "Exception Handling and Exit Codes",
+        "Where are Errors Handled?",
+        "What if I Don't Want That?",
+        "Which Exceptions Exist?",
+        "Help Pages and Exit Codes"
+      ],
+      "line_count": 163,
+      "mentioned_api": []
+    },
+    {
+      "path": "docs/extending-click.md",
+      "title": "Extending Click",
+      "headings": [
+        "Extending Click",
+        "Custom Groups",
+        "Command Aliases"
+      ],
+      "line_count": 133,
+      "mentioned_api": []
+    },
+    {
+      "path": "docs/faqs.md",
+      "title": "Frequently Asked Questions",
+      "headings": [
+        "Frequently Asked Questions",
+        "General",
+        "Calling a command as a regular function",
+        "Answer",
+        "Shell Variable Expansion On Windows",
+        "Answer",
+        "`UnicodeEncodeError` on Windows",
+        "Answer",
+        "For library authors",
+        "The `edit` utility fails to open Visual Studio Code",
+        "Answer",
+        "{kbd}`Ctrl+C` in the pager stops the program",
+        "Answer",
+        "Tab completion during interactive prompts",
+        "Answer",
+        "Custom completions show the full value",
+        "Answer"
+      ],
+      "line_count": 261,
+      "mentioned_api": []
+    },
+    {
+      "path": "docs/handling-files.md",
+      "title": "Handling Files",
+      "headings": [
+        "Handling Files",
+        "File Arguments",
+        "File Path Arguments",
+        "File Opening Behaviors"
+      ],
+      "line_count": 102,
+      "mentioned_api": []
+    },
+    {
+      "path": "docs/index.md",
+      "title": "Welcome to Click",
+      "headings": [
+        "Welcome to Click",
+        "Documentation",
+        "Tutorials",
+        "How to Guides",
+        "Conceptual Guides",
+        "General Reference",
+        "API Reference",
+        "About Project"
+      ],
+      "line_count": 155,
+      "mentioned_api": []
+    },
+    {
+      "path": "docs/license.md",
+      "title": "BSD-3-Clause License",
+      "headings": [
+        "BSD-3-Clause License"
+      ],
+      "line_count": 8,
+      "mentioned_api": []
+    },
+    {
+      "path": "docs/option-decorators.md",
+      "title": "Options Shortcut Decorators",
+      "headings": [
+        "Options Shortcut Decorators",
+        "Password Option",
+        "Confirmation Option",
+        "Version Option"
+      ],
+      "line_count": 89,
+      "mentioned_api": []
+    },
+    {
+      "path": "docs/options.md",
+      "title": "Options",
+      "headings": [
+        "Options",
+        "Option Decorator",
+        "Basic Example",
+        "Setting a Default",
+        "Multi Value Options",
+        "Multi Value Options as Tuples",
+        "Multiple Options",
+        "Combining short options",
+        "Counting",
+        "Boolean",
+        "Flag Value",
+        "How `default` and `flag_value` interact",
+        "Boolean flags (`is_flag=True`, boolean `flag_value`)",
+        "Boolean flag pairs (`--flag/--no-flag`)",
+        "Non-boolean feature switches (`flag_value` is a string, class, etc.)",
+        "Feature switch groups (multiple flags sharing one variable)",
+        "Non-boolean groups",
+        "Boolean groups",
+        "Arbitration rules",
+        "Option value resolution",
+        "Type inference",
+        "`default` interpretation",
+        "Value sources",
+        "Slot arbitration",
+        "Values from Environment Variables",
+        "Multiple Options from Environment Values",
+        "Other Prefix Characters",
+        "Optional Value"
+      ],
+      "line_count": 801,
+      "mentioned_api": []
+    },
+    {
+      "path": "docs/parameter-types.md",
+      "title": "Parameter Types",
+      "headings": [
+        "Parameter Types",
+        "Built-in Types Examples",
+        "Choice",
+        "Int and Float Ranges",
+        "Built-in Types Listing",
+        "How Click Infers a Type",
+        "How to Implement Custom Types"
+      ],
+      "line_count": 258,
+      "mentioned_api": []
+    },
+    {
+      "path": "docs/parameters.md",
+      "title": "Parameters",
+      "headings": [
+        "Parameters",
+        "Options",
+        "Arguments",
+        "Parameter Names"
+      ],
+      "line_count": 56,
+      "mentioned_api": []
+    },
+    {
+      "path": "docs/prompts.md",
+      "title": "User Input Prompts",
+      "headings": [
+        "User Input Prompts",
+        "Option Prompts",
+        "Input Prompts",
+        "Optional Prompts",
+        "Confirmation Prompts",
+        "Dynamic Defaults for Prompts"
+      ],
+      "line_count": 169,
+      "mentioned_api": []
+    },
+    {
+      "path": "docs/quickstart.md",
+      "title": "Quickstart",
+      "headings": [
+        "Quickstart",
+        "Install",
+        "Examples",
+        "Basic Concepts - Creating a Command",
+        "Echoing",
+        "Nesting Commands",
+        "Registering Commands Later",
+        "Adding Parameters",
+        "Switching to Entry Points"
+      ],
+      "line_count": 196,
+      "mentioned_api": []
+    },
+    {
+      "path": "docs/setuptools.md",
+      "title": "Setuptools Integration",
+      "headings": [
+        "Setuptools Integration"
+      ],
+      "line_count": 8,
+      "mentioned_api": []
+    },
+    {
+      "path": "docs/shell-completion.md",
+      "title": "Shell Completion",
+      "headings": [
+        "Shell Completion",
+        "Enabling Completion",
+        "Custom Type Completion",
+        "Overriding Value Completion",
+        "Adding Support for a Shell"
+      ],
+      "line_count": 278,
+      "mentioned_api": []
+    },
+    {
+      "path": "docs/standalone-apps-briefcase.md",
+      "title": "Standalone Application with Briefcase",
+      "headings": [
+        "Standalone Application with Briefcase",
+        "Installation",
+        "Configuration",
+        "Entry Point",
+        "Running from the Source Tree",
+        "Building and Packaging"
+      ],
+      "line_count": 149,
+      "mentioned_api": []
+    },
+    {
+      "path": "docs/standalone-apps-nuitka.md",
+      "title": "Standalone Application with Nuitka",
+      "headings": [
+        "Standalone Application with Nuitka",
+        "Installation",
+        "Configuration",
+        "Entry Point",
+        "Building",
+        "Running the Executable",
+        "Package Metadata",
+        "Lazily Loaded Subcommands"
+      ],
+      "line_count": 209,
+      "mentioned_api": []
+    },
+    {
+      "path": "docs/support-multiple-versions.md",
+      "title": "Supporting Multiple Versions",
+      "headings": [
+        "Supporting Multiple Versions",
+        "Use Feature Detection",
+        "Changes in 8.2",
+        "`ParamType` methods require `ctx`"
+      ],
+      "line_count": 63,
+      "mentioned_api": []
+    },
+    {
+      "path": "docs/testing.md",
+      "title": "Testing Click Applications",
+      "headings": [
+        "Testing Click Applications",
+        "Basic Example",
+        "Subcommands",
+        "Context Settings",
+        "File System Isolation",
+        "Running tests in parallel",
+        "Input Streams",
+        "Capture modes",
+        "`capture=\"sys\"` (default)",
+        "`capture=\"fd\"`"
+      ],
+      "line_count": 284,
+      "mentioned_api": []
+    },
+    {
+      "path": "docs/unicode-support.md",
+      "title": "Unicode Support",
+      "headings": [
+        "Unicode Support",
+        "Surrogate Handling"
+      ],
+      "line_count": 101,
+      "mentioned_api": []
+    },
+    {
+      "path": "docs/upgrade-guides.md",
+      "title": "Upgrade Guides",
+      "headings": [
+        "Upgrade Guides",
+        "Upgrading 8.3.X to 9.0",
+        "Deprecations",
+        "Removals with prior deprecation",
+        "Removals with no prior deprecation",
+        "Changes",
+        "Fixes"
+      ],
+      "line_count": 35,
+      "mentioned_api": []
+    },
+    {
+      "path": "docs/utils.md",
+      "title": "Utilities",
+      "headings": [
+        "Utilities",
+        "Printing to Stdout",
+        "ANSI Colors",
+        "Pager Support",
+        "Screen Clearing",
+        "Getting Characters from Terminal",
+        "Waiting for Key Press",
+        "Launching Editors",
+        "Launching Applications",
+        "Printing Filenames",
+        "Intelligent File Opening",
+        "Finding Application Folders",
+        "Showing Progress Bars"
+      ],
+      "line_count": 390,
+      "mentioned_api": []
+    },
+    {
+      "path": "docs/virtualenv.md",
+      "title": "Virtualenv",
+      "headings": [
+        "Virtualenv",
+        "Why Use Virtualenv?",
+        "How to Use Virtualenv"
+      ],
+      "line_count": 59,
+      "mentioned_api": []
+    },
+    {
+      "path": "docs/why.md",
+      "title": "Why Click?",
+      "headings": [
+        "Why Click?",
+        "Why not Argparse?",
+        "Why not Docopt etc.?",
+        "Why Hardcoded Behaviors?",
+        "Why No Auto Correction?"
+      ],
+      "line_count": 107,
+      "mentioned_api": []
+    },
+    {
+      "path": "docs/wincmd.md",
+      "title": "Windows Console Notes",
+      "headings": [
+        "Windows Console Notes",
+        "Unicode Arguments",
+        "Unicode Output and Input"
+      ],
+      "line_count": 50,
+      "mentioned_api": []
+    }
+  ],
+  "api_in_docs": {},
+  "api_in_changelog": {},
+  "api_recent_churn": {},
+  "api_without_recent_churn": [],
+  "undocumented_api": []
+}

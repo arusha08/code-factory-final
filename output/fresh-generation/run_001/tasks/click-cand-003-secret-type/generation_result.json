@@ -1,0 +1,38 @@
+{
+  "task_id": "click-cand-003-secret-type",
+  "spec_path": "output/fresh-generation/run_001/tasks/click-cand-003-secret-type/task_spec.json",
+  "solution_patch_path": "output/fresh-generation/run_001/tasks/click-cand-003-secret-type/reference.patch",
+  "feature_test_paths": [
+    "output/fresh-generation/run_001/tasks/click-cand-003-secret-type/tests/test_cand_003_secret_type.py"
+  ],
+  "generated_by": "workstream-b:gemini",
+  "feedback": {
+    "ac_count": 7,
+    "test_count": 7,
+    "ac_coverage_complete": true,
+    "coverage_map": {
+      "test_secret_value_and_type_imports_and_all": [
+        "AC6"
+      ],
+      "test_secret_value_string_and_repr_and_access": [
+        "AC2",
+        "AC3"
+      ],
+      "test_secret_value_equality": [
+        "AC3"
+      ],
+      "test_secret_type_conversion_and_defaults": [
+        "AC1"
+      ],
+      "test_secret_type_none_value": [
+        "AC5"
+      ],
+      "test_secret_type_inner_type_and_custom_mask": [
+        "AC4"
+      ],
+      "test_cli_integration_with_prompt_and_hide": [
+        "AC7"
+      ]
+    }
+  }
+}

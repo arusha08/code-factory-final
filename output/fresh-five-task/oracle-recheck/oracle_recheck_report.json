@@ -1,0 +1,111 @@
+{
+  "validation_mode": "ORACLE",
+  "baseline_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+  "results": [
+    {
+      "task_id": "click-aggregate-error",
+      "status": "failed",
+      "exit_code": 1,
+      "passed": 2438,
+      "failed": 3,
+      "skipped": 25,
+      "duration_seconds": 12.743,
+      "failing_tests": [
+        "tests.task_factory_generated.test_aggregate_error::test_aggregate_error_inheritance_and_export",
+        "tests.task_factory_generated.test_aggregate_error::test_aggregate_error_format_message_with_children",
+        "tests.task_factory_generated.test_aggregate_error::test_aggregate_error_exit_code_and_show"
+      ],
+      "log_path": "C:\\Users\\Hitanshi Shah\\Desktop\\code-factory\\output\\fresh-five-task\\oracle-recheck\\click-aggregate-error\\run_69b77300d0\\runner.log",
+      "failure_details": {
+        "feature_test_failures": [
+          "tests.task_factory_generated.test_aggregate_error::test_aggregate_error_inheritance_and_export",
+          "tests.task_factory_generated.test_aggregate_error::test_aggregate_error_format_message_with_children",
+          "tests.task_factory_generated.test_aggregate_error::test_aggregate_error_exit_code_and_show"
+        ],
+        "regression_test_failures": [],
+        "failure_excerpt": "    def test_aggregate_error_format_message_with_children():\n        \"\"\"COVERS: AC5\"\"\"\n        err1 = click.exceptions.BadParameter(\"Missing parameter\", param_hint=\"--foo\")\n        err2 = click.exceptions.BadParameter(\"Must be an integer\", param_hint=\"--bar\")\n        exc = click.exceptions.AggregateError(errors=[err1, err2])\n        formatted = exc.format_message()\n        expected = (\n            \"Multiple errors occurred:\\n\"\n            \"  - Invalid value for '--foo': Missing parameter\\n\"\n            \"  - Invalid value for '--bar': Must be an integer\"\n        )\n>       assert formatted == expected\nE       AssertionError: assert 'Multiple err...be an integer' == 'Multiple err...be an integer'\nE         \nE         Skipping 38 identical leading characters in diff, use -v to show\nE         - value for '--foo': Missing parameter\nE         ?           -     -\nE         + value for --foo: Missing parameter\nE         -   - Invalid value for '--bar': Must be an integer\nE         ?                       -     -\nE         +   - Invalid value for --bar: Must be an integer\n\ntests/task_factory_generated/test_aggregate_error.py:43: AssertionError\n___________________ test_aggregate_error_exit_code_and_show ____________________\n\n    def test_aggregate_error_exit_code_and_show():\n        \"\"\"COVERS: AC7\"\"\"\n        err1 = click.exceptions.BadParameter(\"Invalid foo\", param_hint=\"--foo\")\n        exc = click.exceptions.AggregateError(errors=[err1])\n        assert exc.exit_code == 1\n    \n        @click.command()\n        def cli():\n            raise exc\n    \n        runner = CliRunner()\n        result = runner.invoke(cli)\n        assert result.exit_code == 1\n        assert \"Multiple errors occurred:\" in result.output\n>       assert \"  - Invalid value for '--foo': Invalid foo\" in result.output\nE       assert \"  - Invalid value for '--foo': Invalid foo\" in 'Error: Multiple errors occurred:\\n  - Invalid value for --foo: Invalid foo\\n'\nE        +  where 'Error: Multiple errors occurred:\\n  - Invalid value for --foo: Invalid foo\\n' = <Result SystemExit(1)>.output\n\ntests/task_factory_generated/test_aggregate_error.py:68: AssertionError\n=========================== short test summary info ============================\nFAILED tests/task_factory_generated/test_aggregate_error.py::test_aggregate_error_inheritance_and_export\nFAILED tests/task_factory_generated/test_aggregate_error.py::test_aggregate_error_format_message_with_children\nFAILED tests/task_factory_generated/test_aggregate_error.py::test_aggregate_error_exit_code_and_show\n3 failed, 2438 passed, 24 skipped, 31000 deselected, 1 xfailed in 9.14s\n",
+        "junit_path": "C:\\Users\\Hitanshi Shah\\Desktop\\code-factory\\output\\fresh-five-task\\oracle-recheck\\click-aggregate-error\\run_69b77300d0\\results\\junit.xml"
+      }
+    },
+    {
+      "task_id": "click-expand-envvars",
+      "status": "passed",
+      "exit_code": 0,
+      "passed": 2441,
+      "failed": 0,
+      "skipped": 25,
+      "duration_seconds": 12.485,
+      "failing_tests": [],
+      "log_path": "C:\\Users\\Hitanshi Shah\\Desktop\\code-factory\\output\\fresh-five-task\\oracle-recheck\\click-expand-envvars\\run_3d4ef5a6ec\\runner.log",
+      "failure_details": {
+        "feature_test_failures": [],
+        "regression_test_failures": [],
+        "failure_excerpt": "........................................................................ [  2%]\n........................................................................ [  5%]\n........................................................................ [  8%]\n.......................................x................................ [ 11%]\n........................................................................ [ 14%]\n........................................................................ [ 17%]\n........................................................................ [ 20%]\n........................................................................ [ 23%]\n........................................................................ [ 26%]\n........................................................................ [ 29%]\n........................................................................ [ 32%]\n........................................................................ [ 35%]\n........................................................................ [ 37%]\n........................................................................ [ 40%]\n........................................................................ [ 43%]\n........................................................................ [ 46%]\n........................................................................ [ 49%]\n........................................................................ [ 52%]\n........................................................................ [ 55%]\n........................................................................ [ 58%]\n........................................................................ [ 61%]\n...........................................sssssssssssssssssssss........ [ 64%]\n..........ss............................................................ [ 67%]\n........................................................................ [ 70%]\n........................................................................ [ 72%]\n..............s......................................................... [ 75%]\n........................................................................ [ 78%]\n........................................................................ [ 81%]\n........................................................................ [ 84%]\n........................................................................ [ 87%]\n........................................................................ [ 90%]\n........................................................................ [ 93%]\n........................................................................ [ 96%]\n........................................................................ [ 99%]\n..................                                                       [100%]\n2441 passed, 24 skipped, 31000 deselected, 1 xfailed in 9.19s\n\n/task-input/patch.diff:62: trailing whitespace.\n                \nwarning: 1 line adds whitespace errors.",
+        "junit_path": "C:\\Users\\Hitanshi Shah\\Desktop\\code-factory\\output\\fresh-five-task\\oracle-recheck\\click-expand-envvars\\run_3d4ef5a6ec\\results\\junit.xml"
+      }
+    },
+    {
+      "task_id": "click-format-table",
+      "status": "failed",
+      "exit_code": 1,
+      "passed": 2439,
+      "failed": 1,
+      "skipped": 25,
+      "duration_seconds": 11.977,
+      "failing_tests": [
+        "tests.task_factory_generated.test_format_table::test_format_table_exports"
+      ],
+      "log_path": "C:\\Users\\Hitanshi Shah\\Desktop\\code-factory\\output\\fresh-five-task\\oracle-recheck\\click-format-table\\run_bb7d56c5b7\\runner.log",
+      "failure_details": {
+        "feature_test_failures": [
+          "tests.task_factory_generated.test_format_table::test_format_table_exports"
+        ],
+        "regression_test_failures": [],
+        "failure_excerpt": "            from .parser import _OptionParser\n    \n            warnings.warn(\n                \"'OptionParser' is deprecated and will be removed in Click 9.0. The\"\n                \" old parser is available in 'optparse'.\",\n                DeprecationWarning,\n                stacklevel=2,\n            )\n            return _OptionParser\n    \n        if name == \"__version__\":\n            import importlib.metadata\n    \n            warnings.warn(\n                \"The '__version__' attribute is deprecated and will be removed in\"\n                \" Click 9.1. Use feature detection or\"\n                \" 'importlib.metadata.version(\\\"click\\\")' instead.\",\n                DeprecationWarning,\n                stacklevel=2,\n            )\n            return importlib.metadata.version(\"click\")\n    \n        if name == \"get_binary_stream\":\n            from .utils import _get_binary_stream\n    \n            warnings.warn(\n                \"'get_binary_stream' is deprecated and will be removed in Click 9.0.\",\n                DeprecationWarning,\n                stacklevel=2,\n            )\n            return _get_binary_stream\n    \n        if name == \"get_text_stream\":\n            from .utils import _get_text_stream\n    \n            warnings.warn(\n                \"'get_text_stream' is deprecated and will be removed in Click 9.0.\",\n                DeprecationWarning,\n                stacklevel=2,\n            )\n            return _get_text_stream\n    \n>       raise AttributeError(name)\nE       AttributeError: __all__. Did you mean: '__file__'?\n\nsrc/click/__init__.py:145: AttributeError\n=========================== short test summary info ============================\nFAILED tests/task_factory_generated/test_format_table.py::test_format_table_exports\n1 failed, 2439 passed, 24 skipped, 31000 deselected, 1 xfailed in 8.88s\n",
+        "junit_path": "C:\\Users\\Hitanshi Shah\\Desktop\\code-factory\\output\\fresh-five-task\\oracle-recheck\\click-format-table\\run_bb7d56c5b7\\results\\junit.xml"
+      }
+    },
+    {
+      "task_id": "click-ip-address",
+      "status": "failed",
+      "exit_code": 1,
+      "passed": 2440,
+      "failed": 1,
+      "skipped": 25,
+      "duration_seconds": 12.361,
+      "failing_tests": [
+        "tests.test_imports::test_light_imports"
+      ],
+      "log_path": "C:\\Users\\Hitanshi Shah\\Desktop\\code-factory\\output\\fresh-five-task\\oracle-recheck\\click-ip-address\\run_47921287b2\\runner.log",
+      "failure_details": {
+        "feature_test_failures": [],
+        "regression_test_failures": [
+          "tests.test_imports::test_light_imports"
+        ],
+        "failure_excerpt": "........................................................................ [ 23%]\n........................................................................ [ 26%]\n............................................F........................... [ 29%]\n........................................................................ [ 32%]\n........................................................................ [ 35%]\n........................................................................ [ 37%]\n........................................................................ [ 40%]\n........................................................................ [ 43%]\n........................................................................ [ 46%]\n........................................................................ [ 49%]\n........................................................................ [ 52%]\n........................................................................ [ 55%]\n........................................................................ [ 58%]\n........................................................................ [ 61%]\n...........................................sssssssssssssssssssss........ [ 64%]\n..........ss............................................................ [ 67%]\n........................................................................ [ 70%]\n........................................................................ [ 72%]\n..............s......................................................... [ 75%]\n........................................................................ [ 78%]\n........................................................................ [ 81%]\n........................................................................ [ 84%]\n........................................................................ [ 87%]\n........................................................................ [ 90%]\n........................................................................ [ 93%]\n........................................................................ [ 96%]\n........................................................................ [ 99%]\n..................                                                       [100%]\n=================================== FAILURES ===================================\n______________________________ test_light_imports ______________________________\n\n    def test_light_imports():\n        c = subprocess.Popen(\n            [sys.executable, \"-\"], stdin=subprocess.PIPE, stdout=subprocess.PIPE\n        )\n        rv = c.communicate(IMPORT_TEST)[0]\n        rv = rv.decode(\"utf-8\")\n        imported = json.loads(rv)\n    \n        for module in imported:\n            if module == \"click\" or module.startswith(\"click.\"):\n                continue\n>           assert module in ALLOWED_IMPORTS\nE           AssertionError: assert 'ipaddress' in {'__future__', 'abc', 'codecs', 'collections', 'collections.abc', 'configparser', ...}\n\ntests/test_imports.py:80: AssertionError\n=========================== short test summary info ============================\nFAILED tests/test_imports.py::test_light_imports - AssertionError: assert 'ip...\n1 failed, 2440 passed, 24 skipped, 31000 deselected, 1 xfailed in 9.34s\n",
+        "junit_path": "C:\\Users\\Hitanshi Shah\\Desktop\\code-factory\\output\\fresh-five-task\\oracle-recheck\\click-ip-address\\run_47921287b2\\results\\junit.xml"
+      }
+    },
+    {
+      "task_id": "click-key-value",
+      "status": "failed",
+      "exit_code": 1,
+      "passed": 2440,
+      "failed": 1,
+      "skipped": 25,
+      "duration_seconds": 11.976,
+      "failing_tests": [
+        "tests.task_factory_generated.test_key_value::test_key_value_existence_and_name"
+      ],
+      "log_path": "C:\\Users\\Hitanshi Shah\\Desktop\\code-factory\\output\\fresh-five-task\\oracle-recheck\\click-key-value\\run_ba26aff1c7\\runner.log",
+      "failure_details": {
+        "feature_test_failures": [
+          "tests.task_factory_generated.test_key_value::test_key_value_existence_and_name"
+        ],
+        "regression_test_failures": [],
+        "failure_excerpt": "                \" old parser is available in 'optparse'.\",\n                DeprecationWarning,\n                stacklevel=2,\n            )\n            return _OptionParser\n    \n        if name == \"__version__\":\n            import importlib.metadata\n    \n            warnings.warn(\n                \"The '__version__' attribute is deprecated and will be removed in\"\n                \" Click 9.1. Use feature detection or\"\n                \" 'importlib.metadata.version(\\\"click\\\")' instead.\",\n                DeprecationWarning,\n                stacklevel=2,\n            )\n            return importlib.metadata.version(\"click\")\n    \n        if name == \"get_binary_stream\":\n            from .utils import _get_binary_stream\n    \n            warnings.warn(\n                \"'get_binary_stream' is deprecated and will be removed in Click 9.0.\",\n                DeprecationWarning,\n                stacklevel=2,\n            )\n            return _get_binary_stream\n    \n        if name == \"get_text_stream\":\n            from .utils import _get_text_stream\n    \n            warnings.warn(\n                \"'get_text_stream' is deprecated and will be removed in Click 9.0.\",\n                DeprecationWarning,\n                stacklevel=2,\n            )\n            return _get_text_stream\n    \n        if name == \"KeyValue\":\n            from .types import KeyValue as _KeyValue\n            return _KeyValue\n    \n>       raise AttributeError(name)\nE       AttributeError: __all__. Did you mean: '__file__'?\n\nsrc/click/__init__.py:149: AttributeError\n=========================== short test summary info ============================\nFAILED tests/task_factory_generated/test_key_value.py::test_key_value_existence_and_name\n1 failed, 2440 passed, 24 skipped, 31000 deselected, 1 xfailed in 8.94s\n",
+        "junit_path": "C:\\Users\\Hitanshi Shah\\Desktop\\code-factory\\output\\fresh-five-task\\oracle-recheck\\click-key-value\\run_ba26aff1c7\\results\\junit.xml"
+      }
+    }
+  ]
+}

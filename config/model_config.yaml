@@ -1,0 +1,64 @@
+provider: gemini
+mode: auto
+cache_dir: cache/llm
+usage_log: data/logs/llm_usage.jsonl
+max_live_calls_per_run: 150
+providers:
+  gemini:
+    api_key_env: GEMINI_API_KEY
+    fallback_models:
+    - gemini-3.5-flash-lite
+    - gemini-3.1-flash-lite
+    stages:
+      discovery:
+        model: gemini-3.5-flash
+        max_tokens: 16384
+      spec:
+        model: gemini-3.5-flash
+        max_tokens: 16384
+      solution:
+        model: gemini-3.5-flash-lite
+        max_tokens: 16384
+      tests:
+        model: gemini-3.5-flash-lite
+        max_tokens: 16384
+      judge:
+        model: gemini-3.5-flash-lite
+        max_tokens: 16384
+  anthropic:
+    api_key_env: ANTHROPIC_API_KEY
+    stages:
+      discovery:
+        model: claude-sonnet-4-5
+        max_tokens: 12000
+      spec:
+        model: claude-sonnet-4-5
+        max_tokens: 8000
+      solution:
+        model: claude-sonnet-4-5
+        max_tokens: 16000
+      tests:
+        model: claude-sonnet-4-5
+        max_tokens: 16000
+      judge:
+        model: claude-haiku-4-5
+        max_tokens: 2000
+  manual:
+    directory: data/llm_manual
+    label: Chat assistant (reply pasted verbatim)
+    stages:
+      discovery:
+        model: manual-discovery
+        max_tokens: 12000
+      spec:
+        model: manual-spec
+        max_tokens: 8000
+      solution:
+        model: manual-solution
+        max_tokens: 16000
+      tests:
+        model: manual-tests
+        max_tokens: 16000
+      judge:
+        model: manual-judge
+        max_tokens: 2000

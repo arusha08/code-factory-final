@@ -1,0 +1,12 @@
+
+ImportError while loading conftest '/opt/click/tests/conftest.py'.
+tests/conftest.py:3: in <module>
+    from click.testing import CliRunner
+src/click/__init__.py:10: in <module>
+    from .core import Argument as Argument
+src/click/core.py:23: in <module>
+    from . import types
+src/click/types.py:65: in <module>
+    class KeyValue(ParamType[tuple[str, t.Any], str | tuple[str, t.Any]]):
+                   ^^^^^^^^^
+E   NameError: name 'ParamType' is not defined

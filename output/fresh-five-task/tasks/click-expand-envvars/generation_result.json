@@ -1,0 +1,37 @@
+{
+  "task_id": "click-expand-envvars",
+  "spec_path": "output/fresh-five-task/tasks/click-expand-envvars/task_spec.json",
+  "solution_patch_path": "output/fresh-five-task/tasks/click-expand-envvars/reference.patch",
+  "feature_test_paths": [
+    "output/fresh-five-task/tasks/click-expand-envvars/tests/test_expand_envvars.py"
+  ],
+  "generated_by": "workstream-b:gemini",
+  "feedback": {
+    "ac_count": 7,
+    "test_count": 7,
+    "ac_coverage_complete": true,
+    "coverage_map": {
+      "test_expand_envvars_exports": [
+        "AC7"
+      ],
+      "test_expand_envvars_basic": [
+        "AC1"
+      ],
+      "test_expand_envvars_default_fallback": [
+        "AC2"
+      ],
+      "test_expand_envvars_non_empty_ignores_default": [
+        "AC3"
+      ],
+      "test_expand_envvars_escaped_dollar": [
+        "AC4"
+      ],
+      "test_allow_defaults_false": [
+        "AC5"
+      ],
+      "test_expand_envvars_type_error": [
+        "AC6"
+      ]
+    }
+  }
+}

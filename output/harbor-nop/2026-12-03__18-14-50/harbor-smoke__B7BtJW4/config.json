@@ -1,0 +1,15 @@
+{
+    "task": {
+        "path": "output\\harbor-smoke"
+    },
+    "trial_name": "harbor-smoke__B7BtJW4",
+    "trials_dir": "output\\harbor-nop\\2026-12-03__18-14-50",
+    "agent": {
+        "name": "nop"
+    },
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "job_id": "6a3b0b7d-2565-4038-a160-096544d9d5fd"
+}

@@ -1,0 +1,17 @@
+
+==================================== ERRORS ====================================
+____ ERROR collecting tests/task_factory_generated/test_aggregate_error.py _____
+ImportError while importing test module '/opt/click/tests/task_factory_generated/test_aggregate_error.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/local/lib/python3.13/importlib/__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/task_factory_generated/test_aggregate_error.py:3: in <module>
+    from click.exceptions import ClickException, AggregateError, UsageError, BadParameter
+E   ImportError: cannot import name 'AggregateError' from 'click.exceptions' (/opt/click/src/click/exceptions.py)
+=========================== short test summary info ============================
+ERROR tests/task_factory_generated/test_aggregate_error.py
+!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!
+31000 deselected, 1 error in 2.84s
+

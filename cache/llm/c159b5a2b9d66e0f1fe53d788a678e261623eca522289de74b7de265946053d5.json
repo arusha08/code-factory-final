@@ -1,0 +1,27 @@
+{
+  "stage": "solution",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash",
+  "input_tokens": 5599,
+  "output_tokens": 1534,
+  "data": {
+    "hunks": [
+      {
+        "file_path": "src/click/utils.py",
+        "search_block": "        if not matches:\n            out.append(arg)\n        else:\n            out.extend(matches)\n\n    return out\n\n\ndef __getattr__(name: str) -> object:",
+        "replace_block": "        if not matches:\n            out.append(arg)\n        else:\n            out.extend(matches)\n\n    return out\n\n\ndef find_file_upwards(\n    filename: str,\n    start_dir: str | os.PathLike[str] | None = None,\n    stop_dir: str | os.PathLike[str] | None = None,\n) -> str | None:\n    \"\"\"Search parent directories starting from ``start_dir`` for a file.\n\n    :param filename: Exact target filename (no path separators allowed).\n    :param start_dir: Directory to start searching from. Defaults to cwd.\n        If a regular file is given, its parent directory is used.\n    :param stop_dir: Optional boundary directory for traversal (inclusive).\n        If a regular file is given, its parent directory is used.\n    \"\"\"\n    if not filename or \"/\" in filename or \"\\\\\" in filename:\n        raise ValueError(\n            \"filename must be non-empty and cannot contain path separators ('/' or '\\\\').\"\n        )\n\n    if start_dir is None:\n        current = os.path.abspath(os.getcwd())\n    else:\n        current = os.path.abspath(os.fspath(start_dir))\n        if os.path.isfile(current):\n            current = os.path.dirname(current)\n\n    if stop_dir is not None:\n        stop = os.path.abspath(os.fspath(stop_dir))\n        if os.path.isfile(stop):\n            stop = os.path.dirname(stop)\n    else:\n        stop = None\n\n    while True:\n        target = os.path.join(current, filename)\n        if os.path.isfile(target):\n            return target\n\n        if stop is not None and current == stop:\n            return None\n\n        parent = os.path.dirname(current)\n        if parent == current:\n            return None\n\n        current = parent\n\n\ndef __getattr__(name: str) -> object:"
+      },
+      {
+        "file_path": "src/click/__init__.py",
+        "search_block": "from __future__ import annotations\n\nfrom .core import Argument as Argument",
+        "replace_block": "from __future__ import annotations\n\nimport typing as t\n\n__all__ = [\n    \"Argument\",\n    \"Command\",\n    \"CommandCollection\",\n    \"Context\",\n    \"Group\",\n    \"Option\",\n    \"Parameter\",\n    \"ParameterSource\",\n    \"argument\",\n    \"command\",\n    \"confirmation_option\",\n    \"custom_version_option\",\n    \"group\",\n    \"help_option\",\n    \"make_pass_decorator\",\n    \"option\",\n    \"pass_context\",\n    \"pass_obj\",\n    \"password_option\",\n    \"version_option\",\n    \"Abort\",\n    \"BadArgumentUsage\",\n    \"BadOptionUsage\",\n    \"BadParameter\",\n    \"ClickException\",\n    \"FileError\",\n    \"MissingParameter\",\n    \"NoSuchCommand\",\n    \"NoSuchOption\",\n    \"UsageError\",\n    \"HelpFormatter\",\n    \"wrap_text\",\n    \"get_current_context\",\n    \"clear\",\n    \"confirm\",\n    \"echo_via_pager\",\n    \"edit\",\n    \"get_pager_file\",\n    \"getchar\",\n    \"launch\",\n    \"pause\",\n    \"progressbar\",\n    \"prompt\",\n    \"secho\",\n    \"style\",\n    \"unstyle\",\n    \"BOOL\",\n    \"Choice\",\n    \"DateTime\",\n    \"File\",\n    \"FLOAT\",\n    \"FloatRange\",\n    \"INT\",\n    \"IntRange\",\n    \"ParamType\",\n    \"Path\",\n    \"STRING\",\n    \"Tuple\",\n    \"UNPROCESSED\",\n    \"UUID\",\n    \"echo\",\n    \"find_file_upwards\",\n    \"format_filename\",\n    \"get_app_dir\",\n    \"open_file\",\n]\n\nif t.TYPE_CHECKING:\n    from .utils import find_file_upwards as find_file_upwards\n\nfrom .core import Argument as Argument"
+      },
+      {
+        "file_path": "src/click/__init__.py",
+        "search_block": "    if name == \"get_text_stream\":\n        from .utils import _get_text_stream\n\n        warnings.warn(\n            \"'get_text_stream' is deprecated and will be removed in Click 9.0.\",\n            DeprecationWarning,\n            stacklevel=2,\n        )\n        return _get_text_stream\n\n    raise AttributeError(name)",
+        "replace_block": "    if name == \"get_text_stream\":\n        from .utils import _get_text_stream\n\n        warnings.warn(\n            \"'get_text_stream' is deprecated and will be removed in Click 9.0.\",\n            DeprecationWarning,\n            stacklevel=2,\n        )\n        return _get_text_stream\n\n    if name == \"find_file_upwards\":\n        from .utils import find_file_upwards\n\n        return find_file_upwards\n\n    raise AttributeError(name)"
+      }
+    ],
+    "implementation_notes": "Added `find_file_upwards` in `click.utils` with directory resolution for files, traversal checking, boundary matching, and validation for filename emptiness or path separators. Exposed `find_file_upwards` in `click.__init__` lazily via `__getattr__` and `TYPE_CHECKING` guard to maintain light imports compliance, while exporting `__all__` containing `find_file_upwards`."
+  }
+}

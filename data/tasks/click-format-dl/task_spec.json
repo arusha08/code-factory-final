@@ -1,0 +1,49 @@
+{
+  "task_id": "click-format-dl",
+  "task_type": "feature_development",
+  "repository_url": "https://github.com/pallets/click",
+  "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+  "title": "format_dl Key-Value Definition List Formatter",
+  "problem_statement": "CLI commands frequently need to format and display key-value definition lists (such as configuration summaries, status reports, or metadata listings) outside of standard command help pages. Currently, Click's HelpFormatter class provides write_dl internally for formatting definition lists, but there is no public standalone utility function to quickly format key-value pairs without manually instantiating HelpFormatter, calling write_dl on its buffer, and stripping the resulting output string. Adding format_dl solves this requirement cleanly.",
+  "expected_behavior": "Implement and export the standalone helper function format_dl in click.formatting and top-level click (src/click/__init__.py).\n\nSignature:\ndef format_dl(rows: t.Sequence[tuple[str, str]], col_max: int = 30, col_spacing: int = 2, width: int | None = None) -> str\n\nBehavior:\n1. Instantiates HelpFormatter(width=width) internally. When width is None, HelpFormatter uses its standard default width calculation.\n2. Calls formatter.write_dl(rows, col_max=col_max, col_spacing=col_spacing).\n3. Returns formatter.getvalue().rstrip('\\n'). If rows is empty (e.g., []), returns empty string ''.\n4. Preserves all layout, alignment, and wrapping behavior of HelpFormatter.write_dl.\n5. Is exported in click.formatting.__all__ and click.__all__ if export lists exist.",
+  "acceptance_criteria": [
+    {
+      "id": "AC1",
+      "description": "`click.format_dl` and `click.formatting.format_dl` are accessible as public functions with identical behavior."
+    },
+    {
+      "id": "AC2",
+      "description": "Calling `format_dl([('Key', 'Value')])` returns an aligned key-value string matching `HelpFormatter.write_dl` output stripped of trailing newlines."
+    },
+    {
+      "id": "AC3",
+      "description": "Calling `format_dl([])` or with an empty sequence returns an empty string ''."
+    },
+    {
+      "id": "AC4",
+      "description": "Passing custom `col_max` and `col_spacing` arguments adjusts column width limits and column separation as defined by `HelpFormatter.write_dl`."
+    },
+    {
+      "id": "AC5",
+      "description": "Passing an integer `width` parameter constrains line wrapping for long key/value descriptions according to `HelpFormatter` rules."
+    },
+    {
+      "id": "AC6",
+      "description": "`format_dl` has type annotations matching `rows: t.Sequence[tuple[str, str]], col_max: int = 30, col_spacing: int = 2, width: int | None = None` and return type `str`."
+    }
+  ],
+  "constraints": [
+    "Must delegate directly to `HelpFormatter.write_dl()` internally rather than duplicating formatting or text-wrapping logic.",
+    "Must be exported in `src/click/formatting.py` and `src/click/__init__.py`.",
+    "Must maintain Python 3.10+ compatibility and strict standard library / Click internal dependency usage.",
+    "Must pass pytest test suite without issuing warnings or breaking existing HelpFormatter behavior."
+  ],
+  "affected_areas": [
+    "src/click/formatting.py",
+    "src/click/__init__.py"
+  ],
+  "evidence": [
+    "`HelpFormatter.write_dl` in `src/click/formatting.py` renders definition lists during CLI help rendering, but no standalone helper function exists.",
+    "Adding `format_dl` to `src/click/formatting.py` and re-exporting in `src/click/__init__.py` is a safe, additive, low-churn utility feature."
+  ]
+}

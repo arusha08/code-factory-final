@@ -1,0 +1,15 @@
+{
+    "job_name": "format-dl-nop",
+    "jobs_dir": "output\\harbor-nop-format-dl",
+    "n_concurrent_trials": 1,
+    "agents": [
+        {
+            "name": "nop"
+        }
+    ],
+    "tasks": [
+        {
+            "path": "output\\harbor-tasks\\click-format-dl"
+        }
+    ]
+}

@@ -1,0 +1,32 @@
+{
+  "stage": "solution",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash",
+  "input_tokens": 5482,
+  "output_tokens": 1834,
+  "data": {
+    "hunks": [
+      {
+        "file_path": "src/click/formatting.py",
+        "search_block": "from __future__ import annotations\n\nimport collections.abc as cabc\nfrom contextlib import contextmanager\nfrom gettext import gettext as _\n\nfrom ._compat import term_len\nfrom .parser import _split_opt",
+        "replace_block": "from __future__ import annotations\n\nimport collections.abc as cabc\nfrom collections.abc import Sequence\nfrom contextlib import contextmanager\nfrom gettext import gettext as _\nfrom typing import Any\n\nfrom ._compat import term_len\nfrom .parser import _split_opt\n\n__all__ = [\n    \"HelpFormatter\",\n    \"wrap_text\",\n    \"format_table\",\n    \"measure_table\",\n    \"iter_rows\",\n    \"join_options\",\n]"
+      },
+      {
+        "file_path": "src/click/formatting.py",
+        "search_block": "    rv.sort(key=lambda x: x[0])\n    return \", \".join(x[1] for x in rv), any_prefix_is_slash",
+        "replace_block": "    rv.sort(key=lambda x: x[0])\n    return \", \".join(x[1] for x in rv), any_prefix_is_slash\n\n\ndef format_table(\n    rows: Sequence[Sequence[Any]],\n    headers: Sequence[str] | None = None,\n    padding: int = 2,\n    align: Sequence[str] | None = None,\n) -> str:\n    if type(padding) is bool or not isinstance(padding, int):\n        raise TypeError(\"padding must be an integer\")\n    if padding < 0:\n        raise ValueError(\"padding must be non-negative\")\n\n    if align is not None:\n        for a in align:\n            if a not in (\"left\", \"right\", \"center\"):\n                raise ValueError(\n                    f\"Invalid alignment specifier: {a!r}. Must be 'left', 'right', or 'center'.\"\n                )\n\n    header_cells = [str(c) for c in headers] if headers is not None else None\n    row_list = [[str(c) for c in r] for r in rows]\n\n    col_count = max(\n        [len(header_cells) if header_cells is not None else 0]\n        + [len(r) for r in row_list]\n    )\n\n    if col_count == 0:\n        return \"\"\n\n    if header_cells is not None:\n        if len(header_cells) < col_count:\n            header_cells.extend([\"\"] * (col_count - len(header_cells)))\n\n    padded_rows: list[list[str]] = []\n    if header_cells is not None:\n        padded_rows.append(header_cells)\n\n    for r in row_list:\n        if len(r) < col_count:\n            r = r + [\"\"] * (col_count - len(r))\n        padded_rows.append(r)\n\n    widths = [\n        max(len(row[i]) for row in padded_rows)\n        for i in range(col_count)\n    ]\n\n    alignments = [\n        align[i] if align is not None and i < len(align) else \"left\"\n        for i in range(col_count)\n    ]\n\n    sep = \" \" * padding\n    lines = []\n    for row in padded_rows:\n        formatted_cells = []\n        for cell, w, a in zip(row, widths, alignments):\n            if a == \"right\":\n                formatted_cells.append(cell.rjust(w))\n            elif a == \"center\":\n                formatted_cells.append(cell.center(w))\n            else:\n                formatted_cells.append(cell.ljust(w))\n        lines.append(sep.join(formatted_cells).rstrip())\n\n    return \"\\n\".join(lines)"
+      },
+      {
+        "file_path": "src/click/__init__.py",
+        "search_block": "from .formatting import HelpFormatter as HelpFormatter\nfrom .formatting import wrap_text as wrap_text",
+        "replace_block": "from .formatting import HelpFormatter as HelpFormatter\nfrom .formatting import format_table as format_table\nfrom .formatting import wrap_text as wrap_text"
+      },
+      {
+        "file_path": "src/click/__init__.py",
+        "search_block": "from .utils import echo as echo\nfrom .utils import format_filename as format_filename\nfrom .utils import get_app_dir as get_app_dir\nfrom .utils import open_file as open_file",
+        "replace_block": "from .utils import echo as echo\nfrom .utils import format_filename as format_filename\nfrom .utils import get_app_dir as get_app_dir\nfrom .utils import open_file as open_file\n\n__all__ = [\n    \"Argument\",\n    \"Command\",\n    \"CommandCollection\",\n    \"Context\",\n    \"Group\",\n    \"Option\",\n    \"Parameter\",\n    \"ParameterSource\",\n    \"argument\",\n    \"command\",\n    \"confirmation_option\",\n    \"custom_version_option\",\n    \"group\",\n    \"help_option\",\n    \"make_pass_decorator\",\n    \"option\",\n    \"pass_context\",\n    \"pass_obj\",\n    \"password_option\",\n    \"version_option\",\n    \"Abort\",\n    \"BadArgumentUsage\",\n    \"BadOptionUsage\",\n    \"BadParameter\",\n    \"ClickException\",\n    \"FileError\",\n    \"MissingParameter\",\n    \"NoSuchCommand\",\n    \"NoSuchOption\",\n    \"UsageError\",\n    \"HelpFormatter\",\n    \"format_table\",\n    \"wrap_text\",\n    \"get_current_context\",\n    \"clear\",\n    \"confirm\",\n    \"echo_via_pager\",\n    \"edit\",\n    \"get_pager_file\",\n    \"getchar\",\n    \"launch\",\n    \"pause\",\n    \"progressbar\",\n    \"prompt\",\n    \"secho\",\n    \"style\",\n    \"unstyle\",\n    \"BOOL\",\n    \"Choice\",\n    \"DateTime\",\n    \"File\",\n    \"FLOAT\",\n    \"FloatRange\",\n    \"INT\",\n    \"IntRange\",\n    \"ParamType\",\n    \"Path\",\n    \"STRING\",\n    \"Tuple\",\n    \"UNPROCESSED\",\n    \"UUID\",\n    \"echo\",\n    \"format_filename\",\n    \"get_app_dir\",\n    \"open_file\",\n]"
+      }
+    ],
+    "implementation_notes": "Added `format_table` function to `click.formatting` and exported it via `click.__init__` and `click`. Defined `__all__` in `click.formatting` and `click` including `format_table`. Handled ragged rows, dynamic column widths, column alignments ('left', 'right', 'center'), padding validation (raising TypeError for non-int and ValueError for negative int), align specifier validation, trailing whitespace stripping per line, and joining with newlines without a trailing newline."
+  }
+}

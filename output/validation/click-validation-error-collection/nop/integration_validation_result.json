@@ -1,0 +1,20 @@
+{
+  "status": "failed",
+  "exit_code": 2,
+  "passed": 0,
+  "failed": 1,
+  "skipped": 0,
+  "duration_seconds": 5.03,
+  "failing_tests": [
+    "::tests.task_factory_generated.test_validation_error_collection"
+  ],
+  "log_path": "C:\\Users\\Hitanshi Shah\\Desktop\\code-factory\\output\\validation\\click-validation-error-collection\\nop\\run_08be394664\\runner.log",
+  "failure_details": {
+    "feature_test_failures": [],
+    "regression_test_failures": [
+      "::tests.task_factory_generated.test_validation_error_collection"
+    ],
+    "failure_excerpt": "\n==================================== ERRORS ====================================\n_ ERROR collecting tests/task_factory_generated/test_validation_error_collection.py _\nImportError while importing test module '/opt/click/tests/task_factory_generated/test_validation_error_collection.py'.\nHint: make sure your test modules/packages have valid Python names.\nTraceback:\n/usr/local/lib/python3.13/importlib/__init__.py:88: in import_module\n    return _bootstrap._gcd_import(name[level:], package, level)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\ntests/task_factory_generated/test_validation_error_collection.py:4: in <module>\n    from click.exceptions import ValidationErrorCollection, UsageError, BadParameter\nE   ImportError: cannot import name 'ValidationErrorCollection' from 'click.exceptions' (/opt/click/src/click/exceptions.py)\n=========================== short test summary info ============================\nERROR tests/task_factory_generated/test_validation_error_collection.py\n!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!\n31000 deselected, 1 error in 2.81s\n",
+    "junit_path": "C:\\Users\\Hitanshi Shah\\Desktop\\code-factory\\output\\validation\\click-validation-error-collection\\nop\\run_08be394664\\results\\junit.xml"
+  }
+}

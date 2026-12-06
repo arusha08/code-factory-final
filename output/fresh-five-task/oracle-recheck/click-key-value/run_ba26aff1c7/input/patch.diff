@@ -1,0 +1,124 @@
+diff --git a/src/click/__init__.py b/src/click/__init__.py
+index a34ab02..1caac22 100644
+--- a/src/click/__init__.py
++++ b/src/click/__init__.py
+@@ -61,6 +61,7 @@ from .types import FLOAT as FLOAT
+ from .types import FloatRange as FloatRange
+ from .types import INT as INT
+ from .types import IntRange as IntRange
++from .types import KeyValue as KeyValue
+ from .types import ParamType as ParamType
+ from .types import Path as Path
+ from .types import STRING as STRING
+@@ -141,4 +142,8 @@ def __getattr__(name: str) -> object:
+         )
+         return _get_text_stream
+ 
++    if name == "KeyValue":
++        from .types import KeyValue as _KeyValue
++        return _KeyValue
++
+     raise AttributeError(name)
+diff --git a/src/click/types.py b/src/click/types.py
+index b6e98a9..22547a5 100644
+--- a/src/click/types.py
++++ b/src/click/types.py
+@@ -19,6 +19,24 @@ from .utils import _LazyFile
+ from .utils import _safecall
+ from .utils import format_filename
+ 
++__all__ = [
++    "BOOL",
++    "Choice",
++    "DateTime",
++    "File",
++    "FLOAT",
++    "FloatRange",
++    "INT",
++    "IntRange",
++    "KeyValue",
++    "ParamType",
++    "Path",
++    "STRING",
++    "Tuple",
++    "UNPROCESSED",
++    "UUID",
++]
++
+ if t.TYPE_CHECKING:
+     import typing_extensions as te
+ 
+@@ -1308,6 +1326,73 @@ class Tuple(CompositeParamType[tuple[t.Any, ...]]):
+         )
+ 
+ 
++class KeyValue(ParamType[tuple[str, t.Any], str | tuple[str, t.Any]]):
++    """A parameter type that parses delimiter-separated key-value pairs
++    into a ``(key, value)`` tuple.
++
++    .. versionadded:: 8.5.1
++    """
++
++    name: str = "key-value"
++    is_composite: bool = True
++
++    def __init__(
++        self,
++        delimiter: str = "=",
++        value_type: type | ParamType[t.Any] | None = None,
++    ) -> None:
++        if not delimiter:
++            raise ValueError("delimiter cannot be empty.")
++
++        self.delimiter = delimiter
++        self.value_type = (
++            convert_type(value_type) if value_type is not None else None
++        )
++
++    def to_info_dict(self) -> ParamTypeInfoDict:
++        info = super().to_info_dict()
++        info["delimiter"] = self.delimiter
++        if self.value_type is not None:
++            info["value_type"] = self.value_type.to_info_dict()
++        return info
++
++    def convert(
++        self,
++        value: t.Any,
++        param: Parameter | None,
++        ctx: Context | None,
++    ) -> tuple[str, t.Any]:
++        if isinstance(value, tuple) and len(value) == 2:
++            key, raw_val = value
++            key_str = str(key)
++            if self.value_type is not None:
++                conv_val = self.value_type.convert(raw_val, param, ctx)
++            else:
++                conv_val = raw_val
++            return (key_str, conv_val)
++
++        if isinstance(value, str):
++            parts = value.split(self.delimiter, 1)
++            if len(parts) != 2:
++                raise BadParameter(
++                    f"{value!r} is not a valid key-value pair, missing {self.delimiter!r}.",
++                    ctx=ctx,
++                    param=param,
++                )
++            key, raw_val = parts
++            if self.value_type is not None:
++                conv_val = self.value_type.convert(raw_val, param, ctx)
++            else:
++                conv_val = raw_val
++            return (key, conv_val)
++
++        raise BadParameter(
++            f"{value!r} is not a valid key-value pair.",
++            ctx=ctx,
++            param=param,
++        )
++
++
+ def _guess_type(
+     ty: type[t.Any] | ParamType[t.Any] | None,
+     default: t.Any | None,

@@ -1,0 +1,40 @@
+{
+  "task_id": "click-validation-error-collection",
+  "spec_path": "data/tasks/click-validation-error-collection/task_spec.json",
+  "solution_patch_path": "data/tasks/click-validation-error-collection/reference.patch",
+  "feature_test_paths": [
+    "data/tasks/click-validation-error-collection/tests/test_validation_error_collection.py"
+  ],
+  "generated_by": "workstream-b:gemini",
+  "feedback": {
+    "ac_count": 7,
+    "test_count": 7,
+    "ac_coverage_complete": true,
+    "coverage_map": {
+      "test_export_and_inheritance": [
+        "AC1"
+      ],
+      "test_empty_errors_raises_value_error": [
+        "AC2"
+      ],
+      "test_string_errors_wrapping": [
+        "AC3"
+      ],
+      "test_existing_usage_errors_and_ctx_propagation": [
+        "AC4"
+      ],
+      "test_custom_message_override": [
+        "AC5"
+      ],
+      "test_format_message": [
+        "AC6"
+      ],
+      "test_clirunner_integration": [
+        "AC7"
+      ]
+    },
+    "nop_status": "failed",
+    "oracle_status": "passed",
+    "repair_attempts": 0
+  }
+}

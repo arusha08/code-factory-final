@@ -1,0 +1,54 @@
+{
+  "task_id": "click-cand-001-ip-address-type",
+  "task_type": "feature_development",
+  "repository_url": "https://github.com/pallets/click",
+  "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+  "title": "IPAddressType Parameter Type for IPv4 and IPv6 Address Validation",
+  "problem_statement": "CLI applications built with Click frequently require network IP address arguments or options. Currently, developers must manually validate and parse IP address strings using custom callbacks or post-processing with Python's standard library ipaddress module. Adding a native IPAddressType parameter type to click.types (and exporting it via click) standardizes IPv4/IPv6 validation, error formatting, and type conversion for Click applications.",
+  "expected_behavior": "Define class IPAddressType(ParamType) in src/click/types.py and export it in src/click/__init__.py and src/click/types.py. The constructor signature is IPAddressType(v4_only: bool = False, v6_only: bool = False) -> None. If both v4_only and v6_only are True, __init__ raises ValueError(\"v4_only and v6_only cannot both be True.\"). The instance property name returns \"IPv4 address\" if v4_only is True, \"IPv6 address\" if v6_only is True, and \"IP address\" if both are False. The method convert(self, value: t.Any, param: t.Optional[Parameter], ctx: t.Optional[Context]) -> t.Union[ipaddress.IPv4Address, ipaddress.IPv6Address] operates as follows: 1) If value is an ipaddress.IPv4Address or ipaddress.IPv6Address instance: if v4_only is True and isinstance(value, ipaddress.IPv6Address), call self.fail(f\"{value!r} is not a valid {self.name}.\", param, ctx); if v6_only is True and isinstance(value, ipaddress.IPv4Address), call self.fail(f\"{value!r} is not a valid {self.name}.\", param, ctx); otherwise return value directly. 2) If value is a string or bytes (or passed to ipaddress.ip_address): attempt ipaddress.ip_address(value). If ipaddress.ip_address raises ValueError or TypeError, call self.fail(f\"{value!r} is not a valid {self.name}.\", param, ctx). If v4_only is True and the result is an IPv6Address, call self.fail(f\"{value!r} is not a valid {self.name}.\", param, ctx). If v6_only is True and the result is an IPv4Address, call self.fail(f\"{value!r} is not a valid {self.name}.\", param, ctx). Returns the parsed ipaddress.IPv4Address or ipaddress.IPv6Address object. Calling self.fail raises click.BadParameter.",
+  "acceptance_criteria": [
+    {
+      "id": "AC1",
+      "description": "Instantiating IPAddressType(v4_only=True, v6_only=True) raises ValueError."
+    },
+    {
+      "id": "AC2",
+      "description": "IPAddressType().convert(\"192.168.1.1\", None, None) returns ipaddress.IPv4Address(\"192.168.1.1\") and IPAddressType().convert(\"2001:db8::1\", None, None) returns ipaddress.IPv6Address(\"2001:db8::1\")."
+    },
+    {
+      "id": "AC3",
+      "description": "Passing invalid IP strings like \"256.0.0.1\" or \"invalid-ip\" to IPAddressType().convert raises click.BadParameter with a message containing \"is not a valid IP address\"."
+    },
+    {
+      "id": "AC4",
+      "description": "IPAddressType(v4_only=True).convert(\"192.168.1.1\", None, None) returns IPv4Address(\"192.168.1.1\"), whereas passing \"2001:db8::1\" raises click.BadParameter with a message containing \"is not a valid IPv4 address\"."
+    },
+    {
+      "id": "AC5",
+      "description": "IPAddressType(v6_only=True).convert(\"2001:db8::1\", None, None) returns IPv6Address(\"2001:db8::1\"), whereas passing \"192.168.1.1\" raises click.BadParameter with a message containing \"is not a valid IPv6 address\"."
+    },
+    {
+      "id": "AC6",
+      "description": "Pre-instantiated ipaddress.IPv4Address and ipaddress.IPv6Address objects passed to convert return the object directly when matching version constraints, or raise click.BadParameter when violating v4_only or v6_only constraints."
+    },
+    {
+      "id": "AC7",
+      "description": "IPAddressType is exported in click.__all__ and click.types.__all__, and works correctly as a parameter type in @click.command() @click.option(\"--ip\", type=click.IPAddressType()) CLI invocations."
+    }
+  ],
+  "constraints": [
+    "Use Python standard library ipaddress module only.",
+    "IPAddressType must be exported in both click and click.types modules.",
+    "Must follow Click ParamType conventions and error handling via self.fail.",
+    "All pytest test executions must pass clean under filterwarnings=error."
+  ],
+  "affected_areas": [
+    "src/click/types.py",
+    "src/click/__init__.py"
+  ],
+  "evidence": [
+    "src/click/types.py contains built-in parameter types (Path, File, Choice, DateTime, UUID) but currently lacks network address validation types.",
+    "src/click/__init__.py exposes public parameter types for convenience.",
+    "Adding IPAddressType leverages stdlib ipaddress without adding third-party dependencies."
+  ]
+}

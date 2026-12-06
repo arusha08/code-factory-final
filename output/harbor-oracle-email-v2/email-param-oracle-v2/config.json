@@ -1,0 +1,10 @@
+{
+    "job_name": "email-param-oracle-v2",
+    "jobs_dir": "output\\harbor-oracle-email-v2",
+    "n_concurrent_trials": 1,
+    "tasks": [
+        {
+            "path": "output\\harbor-tasks\\click-email-param-type"
+        }
+    ]
+}

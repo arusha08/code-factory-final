@@ -1,0 +1,76 @@
+TESTING SOURCE: /app/src/click/__init__.py
+FFFFFFF                                                                  [100%]
+=================================== FAILURES ===================================
+_________________________ test_export_and_inheritance __________________________
+
+    def test_export_and_inheritance():
+        """COVERS: AC1"""
+>       ValidationErrorCollection = getattr(click.exceptions, "ValidationErrorCollection")
+                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: module 'click.exceptions' has no attribute 'ValidationErrorCollection'
+
+/tests/test_validation_error_collection.py:10: AttributeError
+_____________________ test_empty_errors_raises_value_error _____________________
+
+    def test_empty_errors_raises_value_error():
+        """COVERS: AC2"""
+>       ValidationErrorCollection = getattr(click.exceptions, "ValidationErrorCollection")
+                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: module 'click.exceptions' has no attribute 'ValidationErrorCollection'
+
+/tests/test_validation_error_collection.py:22: AttributeError
+_________________________ test_string_errors_wrapping __________________________
+
+    def test_string_errors_wrapping():
+        """COVERS: AC3"""
+>       ValidationErrorCollection = getattr(click.exceptions, "ValidationErrorCollection")
+                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: module 'click.exceptions' has no attribute 'ValidationErrorCollection'
+
+/tests/test_validation_error_collection.py:32: AttributeError
+________________ test_existing_usage_errors_and_ctx_propagation ________________
+
+    def test_existing_usage_errors_and_ctx_propagation():
+        """COVERS: AC4"""
+>       ValidationErrorCollection = getattr(click.exceptions, "ValidationErrorCollection")
+                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: module 'click.exceptions' has no attribute 'ValidationErrorCollection'
+
+/tests/test_validation_error_collection.py:44: AttributeError
+_________________________ test_custom_message_override _________________________
+
+    def test_custom_message_override():
+        """COVERS: AC5"""
+>       ValidationErrorCollection = getattr(click.exceptions, "ValidationErrorCollection")
+                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: module 'click.exceptions' has no attribute 'ValidationErrorCollection'
+
+/tests/test_validation_error_collection.py:63: AttributeError
+_____________________________ test_format_message ______________________________
+
+    def test_format_message():
+        """COVERS: AC6"""
+>       ValidationErrorCollection = getattr(click.exceptions, "ValidationErrorCollection")
+                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: module 'click.exceptions' has no attribute 'ValidationErrorCollection'
+
+/tests/test_validation_error_collection.py:70: AttributeError
+__________________________ test_clirunner_integration __________________________
+
+    def test_clirunner_integration():
+        """COVERS: AC7"""
+>       ValidationErrorCollection = getattr(click.exceptions, "ValidationErrorCollection")
+                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: module 'click.exceptions' has no attribute 'ValidationErrorCollection'
+
+/tests/test_validation_error_collection.py:82: AttributeError
+----------------- generated xml file: /logs/verifier/junit.xml -----------------
+=========================== short test summary info ============================
+FAILED ../tests/test_validation_error_collection.py::test_export_and_inheritance
+FAILED ../tests/test_validation_error_collection.py::test_empty_errors_raises_value_error
+FAILED ../tests/test_validation_error_collection.py::test_string_errors_wrapping
+FAILED ../tests/test_validation_error_collection.py::test_existing_usage_errors_and_ctx_propagation
+FAILED ../tests/test_validation_error_collection.py::test_custom_message_override
+FAILED ../tests/test_validation_error_collection.py::test_format_message - At...
+FAILED ../tests/test_validation_error_collection.py::test_clirunner_integration
+7 failed in 0.08s

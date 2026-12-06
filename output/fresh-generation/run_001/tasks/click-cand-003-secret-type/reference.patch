@@ -1,0 +1,83 @@
+diff --git a/src/click/__init__.py b/src/click/__init__.py
+index a34ab02..6154dde 100644
+--- a/src/click/__init__.py
++++ b/src/click/__init__.py
+@@ -66,6 +66,9 @@ from .types import Path as Path
+ from .types import STRING as STRING
+ from .types import Tuple as Tuple
+ from .types import UNPROCESSED as UNPROCESSED
++from .types import SECRET as SECRET
++from .types import SecretType as SecretType
++from .types import SecretValue as SecretValue
+ from .types import UUID as UUID
+ from .utils import echo as echo
+ from .utils import format_filename as format_filename
+diff --git a/src/click/types.py b/src/click/types.py
+index b6e98a9..55c3ab8 100644
+--- a/src/click/types.py
++++ b/src/click/types.py
+@@ -1430,6 +1430,64 @@ BOOL: t.Final[BoolParamType] = BoolParamType()
+ UUID: t.Final[UUIDParameterType] = UUIDParameterType()
+ 
+ 
++class SecretValue:
++    __slots__ = ("value", "mask")
++
++    def __init__(self, value: t.Any, mask: str = "*****") -> None:
++        self.value = value
++        self.mask = mask
++
++    def get_value(self) -> t.Any:
++        return self.value
++
++    def __str__(self) -> str:
++        return self.mask
++
++    def __repr__(self) -> str:
++        return f"SecretValue({self.mask!r})"
++
++    def __eq__(self, other: object) -> bool:
++        if isinstance(other, SecretValue):
++            return self.value == other.value and self.mask == other.mask
++        return False
++
++
++class SecretType(ParamType[SecretValue, t.Any]):
++    name = "secret"
++
++    def __init__(
++        self, inner_type: ParamType[t.Any, t.Any] | type[t.Any] | None = None, mask: str = "*****"
++    ) -> None:
++        self.inner_type: ParamType[t.Any, t.Any] = (
++            convert_type(inner_type) if inner_type is not None else STRING
++        )
++        self.mask = mask
++
++    def convert(
++        self,
++        value: t.Any,
++        param: Parameter | None,
++        ctx: Context | None,
++    ) -> SecretValue | None:
++        if value is None:
++            return None
++
++        if isinstance(value, SecretValue):
++            return value
++
++        converted = self.inner_type.convert(value, param, ctx)
++        return SecretValue(converted, mask=self.mask)
++
++    def get_metavar(self, param: Parameter, ctx: Context) -> str | None:
++        metavar = self.inner_type.get_metavar(param, ctx)
++        if metavar is None:
++            return "SECRET"
++        return metavar
++
++
++SECRET: t.Final[SecretType] = SecretType()
++
++
+ class OptionHelpExtra(t.TypedDict, total=False):
+     envvars: tuple[str, ...]
+     default: str

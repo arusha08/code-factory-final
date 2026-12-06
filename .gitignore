@@ -1,9 +1,23 @@
-.venv/
-.venv-py311/
-__pycache__/
-*.py[cod]
+# Environments & secrets
 .env
 .env.*
 !.env.example
-data/repository/
+venv/
+.venv/
+__pycache__/
+*.pyc
+
+# Build & test artifacts
+node_modules/
+dist/
+build/
 .pytest_cache/
+*.egg-info/
+
+# Archives & OS/editor clutter
+*.zip
+*.tar.gz
+.DS_Store
+Thumbs.db
+.vscode/*
+!.vscode/extensions.json

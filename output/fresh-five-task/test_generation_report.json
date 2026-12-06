@@ -1,0 +1,54 @@
+{
+  "schema_version": "1.0",
+  "llm_summary": {
+    "mode": "live",
+    "provider": "gemini",
+    "provider_calls": 5,
+    "cache_hits": 0,
+    "input_tokens": 6566,
+    "output_tokens": 5044
+  },
+  "test_suites_generated": 5,
+  "suites": [
+    {
+      "task_id": "click-aggregate-error",
+      "test_path": "output/fresh-five-task/tasks/click-aggregate-error/tests/test_aggregate_error.py",
+      "generation_result_path": "output/fresh-five-task/tasks/click-aggregate-error/generation_result.json",
+      "test_count": 7,
+      "ac_coverage": "7/7",
+      "schema_valid": true
+    },
+    {
+      "task_id": "click-expand-envvars",
+      "test_path": "output/fresh-five-task/tasks/click-expand-envvars/tests/test_expand_envvars.py",
+      "generation_result_path": "output/fresh-five-task/tasks/click-expand-envvars/generation_result.json",
+      "test_count": 7,
+      "ac_coverage": "7/7",
+      "schema_valid": true
+    },
+    {
+      "task_id": "click-format-table",
+      "test_path": "output/fresh-five-task/tasks/click-format-table/tests/test_format_table.py",
+      "generation_result_path": "output/fresh-five-task/tasks/click-format-table/generation_result.json",
+      "test_count": 5,
+      "ac_coverage": "6/6",
+      "schema_valid": true
+    },
+    {
+      "task_id": "click-ip-address",
+      "test_path": "output/fresh-five-task/tasks/click-ip-address/tests/test_ip_address.py",
+      "generation_result_path": "output/fresh-five-task/tasks/click-ip-address/generation_result.json",
+      "test_count": 7,
+      "ac_coverage": "7/7",
+      "schema_valid": true
+    },
+    {
+      "task_id": "click-key-value",
+      "test_path": "output/fresh-five-task/tasks/click-key-value/tests/test_key_value.py",
+      "generation_result_path": "output/fresh-five-task/tasks/click-key-value/generation_result.json",
+      "test_count": 8,
+      "ac_coverage": "7/7",
+      "schema_valid": true
+    }
+  ]
+}

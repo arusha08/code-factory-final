@@ -1,0 +1,37 @@
+{
+  "task_id": "click-aggregate-error",
+  "spec_path": "output/fresh-five-task/tasks/click-aggregate-error/task_spec.json",
+  "solution_patch_path": "output/fresh-five-task/tasks/click-aggregate-error/reference.patch",
+  "feature_test_paths": [
+    "output/fresh-five-task/tasks/click-aggregate-error/tests/test_aggregate_error.py"
+  ],
+  "generated_by": "workstream-b:gemini",
+  "feedback": {
+    "ac_count": 7,
+    "test_count": 7,
+    "ac_coverage_complete": true,
+    "coverage_map": {
+      "test_aggregate_error_inheritance_and_export": [
+        "AC1"
+      ],
+      "test_aggregate_error_default_initialization": [
+        "AC2"
+      ],
+      "test_aggregate_error_with_valid_child_exceptions": [
+        "AC3"
+      ],
+      "test_aggregate_error_format_message_empty": [
+        "AC4"
+      ],
+      "test_aggregate_error_format_message_with_children": [
+        "AC5"
+      ],
+      "test_aggregate_error_type_validation_error": [
+        "AC6"
+      ],
+      "test_aggregate_error_exit_code_and_show": [
+        "AC7"
+      ]
+    }
+  }
+}

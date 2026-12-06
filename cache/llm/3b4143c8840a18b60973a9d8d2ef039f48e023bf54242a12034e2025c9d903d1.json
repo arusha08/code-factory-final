@@ -1,0 +1,56 @@
+{
+  "stage": "spec",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash",
+  "input_tokens": 788,
+  "output_tokens": 1343,
+  "data": {
+    "title": "IPAddress Parameter Type for CLI Network Inputs",
+    "problem_statement": "CLI applications accepting network configuration in Click 8.5.1 currently require custom validation callbacks using the standard library `ipaddress` module. This leads to duplicate boilerplate code and inconsistent error messages when parsing IPv4 or IPv6 parameters across CLI applications. A built-in `IPAddress` parameter type in `click.types` standardizes IP address conversion, validation, and CLI error reporting.",
+    "expected_behavior": "Add an `IPAddress` class subclassing `click.ParamType` in `click.types` and export it in `click.__init__` as `click.IPAddress` and `click.types.IPAddress`.\n\nClass Signature:\n`class IPAddress(click.ParamType):` \n`    name: str = 'ipaddress'`\n`    def __init__(self, ipv4: bool = True, ipv6: bool = True) -> None:`\n\nInitialization Behavior:\nIf both `ipv4` and `ipv6` arguments are `False`, `__init__` raises a `ValueError` with the message `'At least one of ipv4 or ipv6 must be True.'`.\n\nConversion Behavior:\nThe `convert(self, value: Any, param: Optional[Parameter], ctx: Optional[Context])` method operates as follows:\n1. If `value` is already an instance of `ipaddress.IPv4Address` or `ipaddress.IPv6Address`:\n   - If `isinstance(value, ipaddress.IPv4Address)` and `self.ipv4` is `False`, call `self.fail(f'{value!r} is an IPv4 address, which is not allowed.', param, ctx)`.\n   - If `isinstance(value, ipaddress.IPv6Address)` and `self.ipv6` is `False`, call `self.fail(f'{value!r} is an IPv6 address, which is not allowed.', param, ctx)`.\n   - Otherwise return `value` directly.\n2. If `value` is a string or compatible value:\n   - Parse `value` using `ipaddress.ip_address(value)`.\n   - If `ValueError` occurs during parsing, call `self.fail(f'{value!r} is not a valid IP address.', param, ctx)` (raising `click.BadParameter`).\n   - If the parsed object is an `IPv4Address` and `self.ipv4` is `False`, call `self.fail(f'{value!r} is an IPv4 address, which is not allowed.', param, ctx)`.\n   - If the parsed object is an `IPv6Address` and `self.ipv6` is `False`, call `self.fail(f'{value!r} is an IPv6 address, which is not allowed.', param, ctx)`.\n   - Return the resulting `ipaddress.IPv4Address` or `ipaddress.IPv6Address` instance.",
+    "acceptance_criteria": [
+      {
+        "id": "AC1",
+        "description": "click.IPAddress(ipv4=True, ipv6=True).convert('192.168.1.1', None, None) returns an ipaddress.IPv4Address object equal to ipaddress.IPv4Address('192.168.1.1')."
+      },
+      {
+        "id": "AC2",
+        "description": "click.IPAddress(ipv4=True, ipv6=True).convert('2001:db8::1', None, None) returns an ipaddress.IPv6Address object equal to ipaddress.IPv6Address('2001:db8::1')."
+      },
+      {
+        "id": "AC3",
+        "description": "click.IPAddress().convert('invalid-ip-string', None, None) raises click.BadParameter with an error message indicating an invalid IP address."
+      },
+      {
+        "id": "AC4",
+        "description": "click.IPAddress(ipv4=False, ipv6=True).convert('192.168.1.1', None, None) and click.IPAddress(ipv4=True, ipv6=False).convert('2001:db8::1', None, None) both raise click.BadParameter."
+      },
+      {
+        "id": "AC5",
+        "description": "Passing pre-constructed ipaddress.IPv4Address or ipaddress.IPv6Address objects to convert() returns them unchanged when permitted by configuration, or raises click.BadParameter when disallowed."
+      },
+      {
+        "id": "AC6",
+        "description": "Instantiating click.IPAddress(ipv4=False, ipv6=False) raises a ValueError."
+      },
+      {
+        "id": "AC7",
+        "description": "IPAddress is exported at click.IPAddress and click.types.IPAddress, and works seamlessly when used as type=click.IPAddress() in @click.option CLI options."
+      }
+    ],
+    "constraints": [
+      "Use standard library ipaddress module without adding external dependencies.",
+      "Must preserve warning-free compatibility (filterwarnings=error).",
+      "Must export IPAddress in click.__init__ (__all__) and click.types (__all__).",
+      "IPAddress must subclass click.ParamType."
+    ],
+    "affected_areas": [
+      "src/click/types.py",
+      "src/click/__init__.py"
+    ],
+    "evidence": [
+      "Click 8.5.1 src/click/types.py provides standard ParamType subclasses like IntParamType, FloatParamType, BoolParamType, Path, Choice, DateTime, and UUID, but lacks an IPAddress type.",
+      "ipaddress is a standard library module in Python 3.8+ so adding IPAddress requires zero third-party dependencies."
+    ]
+  }
+}

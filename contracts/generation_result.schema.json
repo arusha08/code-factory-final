@@ -1,0 +1,23 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "GenerationResult",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "task_id",
+    "spec_path",
+    "solution_patch_path",
+    "feature_test_paths"
+  ],
+  "properties": {
+    "task_id": {"type": "string"},
+    "spec_path": {"type": "string"},
+    "solution_patch_path": {"type": ["string", "null"]},
+    "feature_test_paths": {
+      "type": "array",
+      "items": {"type": "string"}
+    },
+    "generated_by": {"type": ["string", "null"]},
+    "feedback": {"type": ["object", "null"]}
+  }
+}

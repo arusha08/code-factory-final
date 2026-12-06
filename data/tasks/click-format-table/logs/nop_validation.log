@@ -1,0 +1,64 @@
+FFFFFFFF                                                                 [100%]
+================================== FAILURES ===================================
+___________________ test_format_table_export_and_signature ____________________
+tests\task_factory_generated\test_format_table.py:10: in test_format_table_export_and_signature
+    assert hasattr(click, "format_table")
+E   AssertionError: assert False
+E    +  where False = hasattr(click, 'format_table')
+_______________________ test_format_table_empty_inputs ________________________
+tests\task_factory_generated\test_format_table.py:24: in test_format_table_empty_inputs
+    assert click.format_table([], None) == ""
+           ^^^^^^^^^^^^^^^^^^
+src\click\__init__.py:144: in __getattr__
+    raise AttributeError(name)
+E   AttributeError: format_table
+_________________ test_format_table_column_widths_and_padding _________________
+tests\task_factory_generated\test_format_table.py:43: in test_format_table_column_widths_and_padding
+    assert click.format_table(rows, headers=headers) == expected
+           ^^^^^^^^^^^^^^^^^^
+src\click\__init__.py:144: in __getattr__
+    raise AttributeError(name)
+E   AttributeError: format_table
+__________________ test_format_table_ragged_rows_and_headers __________________
+tests\task_factory_generated\test_format_table.py:67: in test_format_table_ragged_rows_and_headers
+    result = click.format_table(rows, headers=headers)
+             ^^^^^^^^^^^^^^^^^^
+src\click\__init__.py:144: in __getattr__
+    raise AttributeError(name)
+E   AttributeError: format_table
+________________________ test_format_table_alignments _________________________
+tests\task_factory_generated\test_format_table.py:90: in test_format_table_alignments
+    result = click.format_table(rows, headers=headers, align=align)
+             ^^^^^^^^^^^^^^^^^^
+src\click\__init__.py:144: in __getattr__
+    raise AttributeError(name)
+E   AttributeError: format_table
+______________________ test_format_table_error_handling _______________________
+tests\task_factory_generated\test_format_table.py:101: in test_format_table_error_handling
+    click.format_table([["a"]], padding=-1)
+    ^^^^^^^^^^^^^^^^^^
+src\click\__init__.py:144: in __getattr__
+    raise AttributeError(name)
+E   AttributeError: format_table
+__________________ test_format_table_whitespace_and_newlines __________________
+tests\task_factory_generated\test_format_table.py:123: in test_format_table_whitespace_and_newlines
+    result = click.format_table(rows, headers=headers)
+             ^^^^^^^^^^^^^^^^^^
+src\click\__init__.py:144: in __getattr__
+    raise AttributeError(name)
+E   AttributeError: format_table
+__________________ test_format_table_cli_runner_integration ___________________
+tests\task_factory_generated\test_format_table.py:146: in test_format_table_cli_runner_integration
+    assert result.exit_code == 0
+E   AssertionError: assert 1 == 0
+E    +  where 1 = <Result AttributeError('format_table')>.exit_code
+=========================== short test summary info ===========================
+FAILED tests/task_factory_generated/test_format_table.py::test_format_table_export_and_signature
+FAILED tests/task_factory_generated/test_format_table.py::test_format_table_empty_inputs
+FAILED tests/task_factory_generated/test_format_table.py::test_format_table_column_widths_and_padding
+FAILED tests/task_factory_generated/test_format_table.py::test_format_table_ragged_rows_and_headers
+FAILED tests/task_factory_generated/test_format_table.py::test_format_table_alignments
+FAILED tests/task_factory_generated/test_format_table.py::test_format_table_error_handling
+FAILED tests/task_factory_generated/test_format_table.py::test_format_table_whitespace_and_newlines
+FAILED tests/task_factory_generated/test_format_table.py::test_format_table_cli_runner_integration
+8 failed in 0.34s

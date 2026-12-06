@@ -1,0 +1,15 @@
+{
+    "job_name": "find-file-upwards-nop",
+    "jobs_dir": "output\\harbor-nop-find-file-upwards",
+    "n_concurrent_trials": 1,
+    "agents": [
+        {
+            "name": "nop"
+        }
+    ],
+    "tasks": [
+        {
+            "path": "output\\harbor-tasks\\click-find-file-upwards"
+        }
+    ]
+}

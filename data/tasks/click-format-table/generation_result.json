@@ -1,0 +1,45 @@
+{
+  "task_id": "click-format-table",
+  "spec_path": "data/tasks/click-format-table/task_spec.json",
+  "solution_patch_path": "data/tasks/click-format-table/reference.patch",
+  "feature_test_paths": [
+    "data/tasks/click-format-table/tests/test_format_table.py"
+  ],
+  "generated_by": "workstream-b:gemini",
+  "feedback": {
+    "ac_count": 7,
+    "test_count": 8,
+    "ac_coverage_complete": true,
+    "coverage_map": {
+      "test_format_table_export_and_signature": [
+        "AC1"
+      ],
+      "test_format_table_empty_inputs": [
+        "AC2"
+      ],
+      "test_format_table_column_widths_and_padding": [
+        "AC3"
+      ],
+      "test_format_table_ragged_rows_and_headers": [
+        "AC4"
+      ],
+      "test_format_table_alignments": [
+        "AC5"
+      ],
+      "test_format_table_error_handling": [
+        "AC6"
+      ],
+      "test_format_table_whitespace_and_newlines": [
+        "AC7"
+      ],
+      "test_format_table_cli_runner_integration": [
+        "AC1",
+        "AC3",
+        "AC7"
+      ]
+    },
+    "nop_status": "failed",
+    "oracle_status": "passed",
+    "repair_attempts": 0
+  }
+}

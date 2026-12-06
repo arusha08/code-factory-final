@@ -1,0 +1,10 @@
+{
+    "job_name": "format-table-oracle",
+    "jobs_dir": "output\\harbor-oracle-format-table",
+    "n_concurrent_trials": 1,
+    "tasks": [
+        {
+            "path": "output\\harbor-tasks\\click-format-table"
+        }
+    ]
+}

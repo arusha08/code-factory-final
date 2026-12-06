@@ -1,0 +1,61 @@
+diff --git a/src/click/__init__.py b/src/click/__init__.py
+--- a/src/click/__init__.py
++++ b/src/click/__init__.py
+@@ -61,6 +61,7 @@
+ from .types import FloatRange as FloatRange
+ from .types import INT as INT
+ from .types import IntRange as IntRange
++from .types import IPAddressType as IPAddressType
+ from .types import ParamType as ParamType
+ from .types import Path as Path
+ from .types import STRING as STRING
+diff --git a/src/click/types.py b/src/click/types.py
+--- a/src/click/types.py
++++ b/src/click/types.py
+@@ -1430,6 +1430,46 @@
+ UUID: t.Final[UUIDParameterType] = UUIDParameterType()
+ 
+ 
++class IPAddressType(ParamType):
++    """A parameter type that validates IPv4 and IPv6 addresses."""
++
++    name = "IP address"
++
++    def __init__(self, v4_only: bool = False, v6_only: bool = False) -> None:
++        if v4_only and v6_only:
++            raise ValueError("v4_only and v6_only cannot both be True.")
++        self.v4_only = v4_only
++        self.v6_only = v6_only
++        if v4_only:
++            self.name = "IPv4 address"
++        elif v6_only:
++            self.name = "IPv6 address"
++
++    def convert(
++        self, value: t.Any, param: t.Optional[Parameter], ctx: t.Optional[Context]
++    ) -> t.Union[ipaddress.IPv4Address, ipaddress.IPv6Address]:
++        import ipaddress
++
++        if isinstance(value, (ipaddress.IPv4Address, ipaddress.IPv6Address)):
++            if self.v4_only and isinstance(value, ipaddress.IPv6Address):
++                self.fail(f"{value!r} is not a valid {self.name}.", param, ctx)
++            if self.v6_only and isinstance(value, ipaddress.IPv4Address):
++                self.fail(f"{value!r} is not a valid {self.name}.", param, ctx)
++            return value
++
++        try:
++            result = ipaddress.ip_address(value)
++        except (ValueError, TypeError):
++            self.fail(f"{value!r} is not a valid {self.name}.", param, ctx)
++
++        if self.v4_only and isinstance(result, ipaddress.IPv6Address):
++            self.fail(f"{value!r} is not a valid {self.name}.", param, ctx)
++        if self.v6_only and isinstance(result, ipaddress.IPv4Address):
++            self.fail(f"{value!r} is not a valid {self.name}.", param, ctx)
++
++        return result
++
++
+ class OptionHelpExtra(t.TypedDict, total=False):
+     envvars: tuple[str, ...]
+     default: str

@@ -1,0 +1,22 @@
+{
+  "stage": "solution",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "input_tokens": 5455,
+  "output_tokens": 796,
+  "data": {
+    "hunks": [
+      {
+        "file_path": "src/click/types.py",
+        "search_block": "class ParamType(t.Generic[_ValueT_co, _InputT_contra], abc.ABC):",
+        "replace_block": "class KeyValue(ParamType[tuple[str, t.Any], str | tuple[str, t.Any]]):\n    \"\"\"A parameter type that parses delimiter-separated key-value pairs into\n    typed ``(key, value)`` tuples.\n\n    .. versionadded:: 8.5.1\n    \"\"\"\n\n    name: str = \"key-value\"\n\n    def __init__(\n        self,\n        delimiter: str = \"=\",\n        value_type: ParamType[t.Any] | type[t.Any] | None = None,\n    ) -> None:\n        if not delimiter:\n            raise ValueError(\"delimiter cannot be empty.\")\n\n        self.delimiter = delimiter\n        self.value_type = convert_type(value_type) if value_type is not None else None\n\n    def convert(\n        self,\n        value: t.Any,\n        param: Parameter | None,\n        ctx: Context | None,\n    ) -> tuple[str, t.Any]:\n        if isinstance(value, tuple) and len(value) == 2:\n            key, raw_val = value\n            key_str = str(key)\n\n            if self.value_type is not None:\n                conv_val = self.value_type.convert(raw_val, param, ctx)\n            else:\n                conv_val = raw_val\n\n            return key_str, conv_val\n\n        if isinstance(value, str):\n            parts = value.split(self.delimiter, 1)\n\n            if len(parts) == 1:\n                raise BadParameter(\n                    f\"{value!r} is not a valid key-value pair, missing {self.delimiter!r}.\",\n                    ctx=ctx,\n                    param=param,\n                )\n\n            key, raw_val = parts\n\n            if self.value_type is not None:\n                conv_val = self.value_type.convert(raw_val, param, ctx)\n            else:\n                conv_val = raw_val\n\n            return key, conv_val\n\n        raise BadParameter(\n            f\"{value!r} is not a valid key-value pair.\",\n            ctx=ctx,\n            param=param,\n        )\n\n\nclass ParamType(t.Generic[_ValueT_co, _InputT_contra], abc.ABC):"
+      },
+      {
+        "file_path": "src/click/__init__.py",
+        "search_block": "from .types import INT as INT",
+        "replace_block": "from .types import INT as INT\nfrom .types import KeyValue as KeyValue"
+      }
+    ],
+    "implementation_notes": "Implemented the `KeyValue` parameter type in `src/click/types.py` adhering to all specifications and validation/conversion requirements. Re-exported `KeyValue` in `src/click/__init__.py` so that it is accessible via both `click.KeyValue` and `click.types.KeyValue` without eagerly breaking lightweight imports."
+  }
+}

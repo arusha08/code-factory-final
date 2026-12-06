@@ -1,0 +1,11 @@
+{
+    "task": {
+        "path": "output\\harbor-tasks\\click-format-table"
+    },
+    "trial_name": "click-format-table__BErEXKs",
+    "trials_dir": "output\\harbor-nop-format-table\\format-table-nop",
+    "agent": {
+        "name": "nop"
+    },
+    "job_id": "3ae2f33d-2470-4ab2-b719-34b510e180ab"
+}

@@ -1,0 +1,52 @@
+{
+  "task_id": "click-key-value",
+  "task_type": "feature_development",
+  "repository_url": "https://github.com/pallets/click",
+  "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+  "title": "KeyValue Parameter Type for Key-Value CLI Option Parsing",
+  "problem_statement": "CLI tools accepting repeated configuration key-value arguments (e.g. `-e KEY=VAL`, `--set env=prod`, `--header Content-Type=application/json`) currently require manual string splitting and custom validation within CLI command implementations. Click 8.5.1 provides `Tuple` for fixed-length positional CLI options, but lacks a built-in parameter type to parse delimiter-separated key-value options into typed `(key, value)` tuples.",
+  "expected_behavior": "Implement `KeyValue` in `click.types` and export it in `click` and `click.types`.\n\nClass definition:\n`class KeyValue(click.ParamType):`\n  `name: str = \"key-value\"`\n  `def __init__(self, delimiter: str = \"=\", value_type: click.types.ParamType | type | None = None) -> None`\n\nInitialization behavior:\n- `delimiter`: Non-empty string. Default is `'='`. If an empty string `\"\"` is passed as `delimiter`, `__init__` raises `ValueError(\"delimiter cannot be empty.\")`.\n- `value_type`: Optional `click.ParamType` instance or type (e.g., `int`, `float`, `bool`). Converted using `click.types.convert_type(value_type)` into a `ParamType` instance. If `value_type` is `None`, the value component remains a `str`.\n\nConversion behavior `convert(self, value: Any, param: click.Parameter | None, ctx: click.Context | None) -> tuple[str, Any]`:\n- If `value` is already a 2-element tuple `(key, val)`:\n  - Converts `key` to `str`.\n  - If `self.value_type` is present, converts `val` via `self.value_type.convert(val, param, ctx)`. Otherwise, leaves `val` as-is.\n  - Returns `(str(key), val)`.\n- If `value` is a string:\n  - Splits `value` using `value.split(self.delimiter, 1)`.\n  - If `self.delimiter` is not found in `value` (resulting in 1 part), raises `click.BadParameter(f\"'{value}' is not a valid key-value pair, missing '{self.delimiter}'.\", ctx=ctx, param=param)`.\n  - If 2 parts `(key, raw_val)` are produced, `raw_val` is converted via `self.value_type.convert(raw_val, param, ctx)` if `self.value_type` is set, else `raw_val` remains `str`.\n  - Returns `(key, converted_val)`.\n- If `value` is neither a string nor a 2-tuple, raises `click.BadParameter` with context and parameter attached.\n\nModule Exports:\n- `KeyValue` exported in `click.types.__all__` and `click.__all__` (accessible via `click.KeyValue` and `click.types.KeyValue`).",
+  "acceptance_criteria": [
+    {
+      "id": "AC1",
+      "description": "`click.KeyValue` and `click.types.KeyValue` exist as a subclass of `click.ParamType` with `name = \"key-value\"`."
+    },
+    {
+      "id": "AC2",
+      "description": "Calling `KeyValue().convert(\"FOO=BAR\", None, None)` splits on the default '=' delimiter and returns `(\"FOO\", \"BAR\")`."
+    },
+    {
+      "id": "AC3",
+      "description": "`KeyValue(delimiter=\":\").convert(\"host:8080\", None, None)` splits on ':' and returns `(\"host\", \"8080\")`. Passing `delimiter=\"\"` to `KeyValue` raises `ValueError`."
+    },
+    {
+      "id": "AC4",
+      "description": "When `value_type` is provided (e.g. `KeyValue(value_type=int)` or `KeyValue(value_type=click.INT)`), `KeyValue().convert(\"count=42\", None, None)` returns `(\"count\", 42)`. Failing inner conversion raises `click.BadParameter`."
+    },
+    {
+      "id": "AC5",
+      "description": "Passing a string missing the delimiter (e.g. `KeyValue().convert(\"INVALID\", None, None)`) raises `click.BadParameter` preserving `param` and `ctx`."
+    },
+    {
+      "id": "AC6",
+      "description": "Passing an existing tuple `(\"KEY\", \"123\")` to `KeyValue(value_type=int).convert((\"KEY\", \"123\"), None, None)` converts the inner value and returns `(\"KEY\", 123)`."
+    },
+    {
+      "id": "AC7",
+      "description": "`KeyValue` is included in `__all__` of both `click` and `click.types`."
+    }
+  ],
+  "constraints": [
+    "Must use Python stdlib and existing Click components only.",
+    "Must strictly pass `pytest --cf-filterwarnings=error` without warnings.",
+    "Must maintain backwards compatibility with existing parameter conversion mechanics (`convert_type`)."
+  ],
+  "affected_areas": [
+    "src/click/types.py",
+    "src/click/__init__.py"
+  ],
+  "evidence": [
+    "Click 8.5.1 provides positional sequence type `Tuple` in `src/click/types.py` but lacks a key-value pair type.",
+    "`KeyValue` is an additive parameter type class in `src/click/types.py` and exported cleanly in `src/click/__init__.py`."
+  ]
+}

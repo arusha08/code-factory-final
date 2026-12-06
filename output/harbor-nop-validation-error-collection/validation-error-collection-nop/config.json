@@ -1,0 +1,15 @@
+{
+    "job_name": "validation-error-collection-nop",
+    "jobs_dir": "output\\harbor-nop-validation-error-collection",
+    "n_concurrent_trials": 1,
+    "agents": [
+        {
+            "name": "nop"
+        }
+    ],
+    "tasks": [
+        {
+            "path": "output\\harbor-tasks\\click-validation-error-collection"
+        }
+    ]
+}

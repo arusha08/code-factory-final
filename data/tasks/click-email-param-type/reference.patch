@@ -1,0 +1,152 @@
+diff --git a/src/click/__init__.py b/src/click/__init__.py
+index a34ab02..fd66ba5 100644
+--- a/src/click/__init__.py
++++ b/src/click/__init__.py
+@@ -7,6 +7,13 @@ composable.
+ 
+ from __future__ import annotations
+ 
++import typing as t
++
++if t.TYPE_CHECKING:
++    from .types import EMAIL as EMAIL
++    from .types import Email as Email
++    from .types import EmailParamType as EmailParamType
++
+ from .core import Argument as Argument
+ from .core import Command as Command
+ from .core import CommandCollection as CommandCollection
+@@ -141,4 +148,9 @@ def __getattr__(name: str) -> object:
+         )
+         return _get_text_stream
+ 
++    if name in {"EMAIL", "Email", "EmailParamType"}:
++        from . import types
++
++        return getattr(types, name)
++
+     raise AttributeError(name)
+diff --git a/src/click/types.py b/src/click/types.py
+index b6e98a9..3aa6d3a 100644
+--- a/src/click/types.py
++++ b/src/click/types.py
+@@ -1430,6 +1430,119 @@ BOOL: t.Final[BoolParamType] = BoolParamType()
+ UUID: t.Final[UUIDParameterType] = UUIDParameterType()
+ 
+ 
++_ASCII_LETTERS = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ"
++_ASCII_DIGITS = "0123456789"
++_LOCAL_SPECIAL_CHARS = "!#$%&'*+-/=?^_`{|}~."
++_ALLOWED_LOCAL_CHARS = set(_ASCII_LETTERS + _ASCII_DIGITS + _LOCAL_SPECIAL_CHARS)
++_ALLOWED_LABEL_CHARS = set(_ASCII_LETTERS + _ASCII_DIGITS + "-")
++
++
++class EmailParamType(ParamType[str]):
++    """Validation and normalization for email address parameters."""
++
++    name: str = "email"
++
++    def __init__(self, allow_display_name: bool = False) -> None:
++        self.allow_display_name = allow_display_name
++
++    def convert(
++        self, value: t.Any, param: Parameter | None, ctx: Context | None
++    ) -> str:
++        if not isinstance(value, str):
++            self.fail(f"{value!r} is not a valid email address.", param, ctx)
++
++        if not value or not value.strip():
++            self.fail(f"{value!r} is not a valid email address.", param, ctx)
++
++        if any(ord(c) < 32 or ord(c) == 127 for c in value):
++            self.fail(f"{value!r} is not a valid email address.", param, ctx)
++
++        display_name: str | None = None
++        email_str = value
++
++        if self.allow_display_name:
++            if "<" in value or ">" in value:
++                if (
++                    value.count("<") != 1
++                    or value.count(">") != 1
++                    or not value.endswith(">")
++                ):
++                    self.fail(f"{value!r} is not a valid email address.", param, ctx)
++
++                left_idx = value.find("<")
++                right_idx = len(value) - 1
++                if left_idx >= right_idx:
++                    self.fail(f"{value!r} is not a valid email address.", param, ctx)
++
++                raw_display = value[:left_idx].strip()
++                if len(raw_display) >= 2 and (
++                    (raw_display.startswith('"') and raw_display.endswith('"'))
++                    or (raw_display.startswith("'") and raw_display.endswith("'"))
++                ):
++                    raw_display = raw_display[1:-1].strip()
++
++                display_name = raw_display
++                email_str = value[left_idx + 1 : right_idx]
++            else:
++                if " " in value:
++                    self.fail(f"{value!r} is not a valid email address.", param, ctx)
++        else:
++            if " " in value or "<" in value or ">" in value:
++                self.fail(f"{value!r} is not a valid email address.", param, ctx)
++
++        if email_str.count("@") != 1:
++            self.fail(f"{value!r} is not a valid email address.", param, ctx)
++
++        local_part, domain_part = email_str.split("@")
++
++        if not (1 <= len(local_part) <= 64):
++            self.fail(f"{value!r} is not a valid email address.", param, ctx)
++
++        if not all(c in _ALLOWED_LOCAL_CHARS for c in local_part):
++            self.fail(f"{value!r} is not a valid email address.", param, ctx)
++
++        if (
++            local_part.startswith(".")
++            or local_part.endswith(".")
++            or ".." in local_part
++        ):
++            self.fail(f"{value!r} is not a valid email address.", param, ctx)
++
++        if not (1 <= len(domain_part) <= 253):
++            self.fail(f"{value!r} is not a valid email address.", param, ctx)
++
++        if "." not in domain_part:
++            self.fail(f"{value!r} is not a valid email address.", param, ctx)
++
++        domain_labels = domain_part.split(".")
++
++        for label in domain_labels:
++            if not (1 <= len(label) <= 63):
++                self.fail(f"{value!r} is not a valid email address.", param, ctx)
++            if not all(c in _ALLOWED_LABEL_CHARS for c in label):
++                self.fail(f"{value!r} is not a valid email address.", param, ctx)
++            if label.startswith("-") or label.endswith("-"):
++                self.fail(f"{value!r} is not a valid email address.", param, ctx)
++
++        tld = domain_labels[-1]
++        if len(tld) < 2 or not all(c in _ASCII_LETTERS for c in tld):
++            self.fail(f"{value!r} is not a valid email address.", param, ctx)
++
++        normalized_email = f"{local_part}@{domain_part}"
++
++        if display_name is not None:
++            if display_name:
++                return f"{display_name} <{normalized_email}>"
++            return f"<{normalized_email}>"
++
++        return normalized_email
++
++
++#: An email address parameter.
++EMAIL: t.Final[EmailParamType] = EmailParamType()
++Email = EmailParamType
++
++
+ class OptionHelpExtra(t.TypedDict, total=False):
+     envvars: tuple[str, ...]
+     default: str

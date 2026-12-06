@@ -1,0 +1,44 @@
+{
+  "task_id": "click-key-value",
+  "spec_path": "output/fresh-five-task/tasks/click-key-value/task_spec.json",
+  "solution_patch_path": "output/fresh-five-task/tasks/click-key-value/reference.patch",
+  "feature_test_paths": [
+    "output/fresh-five-task/tasks/click-key-value/tests/test_key_value.py"
+  ],
+  "generated_by": "workstream-b:gemini",
+  "feedback": {
+    "ac_count": 7,
+    "test_count": 7,
+    "ac_coverage_complete": true,
+    "coverage_map": {
+      "test_key_value_existence_and_name": [
+        "AC1",
+        "AC7"
+      ],
+      "test_key_value_default_delimiter": [
+        "AC2"
+      ],
+      "test_key_value_custom_delimiter_and_validation": [
+        "AC3"
+      ],
+      "test_key_value_with_value_type": [
+        "AC4"
+      ],
+      "test_key_value_missing_delimiter_error": [
+        "AC5"
+      ],
+      "test_key_value_tuple_input": [
+        "AC6"
+      ],
+      "test_key_value_cli_integration": [
+        "AC1",
+        "AC2",
+        "AC3",
+        "AC4",
+        "AC5",
+        "AC6",
+        "AC7"
+      ]
+    }
+  }
+}

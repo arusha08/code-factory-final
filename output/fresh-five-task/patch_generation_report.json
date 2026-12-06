@@ -1,0 +1,44 @@
+{
+  "schema_version": "1.0",
+  "llm_summary": {
+    "mode": "live",
+    "provider": "gemini",
+    "provider_calls": 7,
+    "cache_hits": 0,
+    "input_tokens": 44143,
+    "output_tokens": 8776
+  },
+  "patches_generated": 5,
+  "patches": [
+    {
+      "task_id": "click-aggregate-error",
+      "patch_path": "output/fresh-five-task/tasks/click-aggregate-error/reference.patch",
+      "diff_lines": 52,
+      "git_apply_check": "passed"
+    },
+    {
+      "task_id": "click-expand-envvars",
+      "patch_path": "output/fresh-five-task/tasks/click-expand-envvars/reference.patch",
+      "diff_lines": 76,
+      "git_apply_check": "passed"
+    },
+    {
+      "task_id": "click-format-table",
+      "patch_path": "output/fresh-five-task/tasks/click-format-table/reference.patch",
+      "diff_lines": 175,
+      "git_apply_check": "passed"
+    },
+    {
+      "task_id": "click-ip-address",
+      "patch_path": "output/fresh-five-task/tasks/click-ip-address/reference.patch",
+      "diff_lines": 69,
+      "git_apply_check": "passed"
+    },
+    {
+      "task_id": "click-key-value",
+      "patch_path": "output/fresh-five-task/tasks/click-key-value/reference.patch",
+      "diff_lines": 124,
+      "git_apply_check": "passed"
+    }
+  ]
+}

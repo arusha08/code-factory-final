@@ -1,0 +1,164 @@
+diff --git a/src/click/__init__.py b/src/click/__init__.py
+index a34ab02..0c3c21f 100644
+--- a/src/click/__init__.py
++++ b/src/click/__init__.py
+@@ -38,6 +38,7 @@ from .exceptions import NoSuchCommand as NoSuchCommand
+ from .exceptions import NoSuchOption as NoSuchOption
+ from .exceptions import UsageError as UsageError
+ from .formatting import HelpFormatter as HelpFormatter
++from .formatting import format_table as format_table
+ from .formatting import wrap_text as wrap_text
+ from .globals import get_current_context as get_current_context
+ from .termui import clear as clear
+diff --git a/src/click/formatting.py b/src/click/formatting.py
+index c4aa2de..69f102c 100644
+--- a/src/click/formatting.py
++++ b/src/click/formatting.py
+@@ -306,6 +306,147 @@ def join_options(options: cabc.Iterable[str]) -> tuple[str, bool]:
+     indicates if any of the option prefixes was a slash.
+     """
+     rv = []
++
++
++def format_table(
++    headers: list[str],
++    rows: list[list[Any]],
++    max_width: int | None = None,
++    border_style: str = "ascii",
++) -> str:
++    """Format structured tabular data for display in standard output."""
++    if not headers and not rows:
++        return ""
++
++    if border_style not in ("ascii", "unicode", "simple"):
++        raise ValueError(f"Invalid border style: {border_style!r}")
++
++    num_cols = len(headers)
++    processed_rows: list[list[str]] = []
++    for row in rows:
++        r_str = [str(val) for val in row]
++        if len(r_str) < num_cols:
++            r_str.extend([""] * (num_cols - len(r_str)))
++        elif len(r_str) > num_cols:
++            r_str = r_str[:num_cols]
++        processed_rows.append(r_str)
++
++    # Calculate initial column widths
++    col_widths = [term_len(h) for h in headers]
++    for r in processed_rows:
++        for i, val in enumerate(r):
++            col_widths[i] = max(col_widths[i], term_len(val))
++
++    if not col_widths:
++        return ""
++
++    # Determine overhead and check max_width
++    if border_style == "ascii":
++        # | col1 | col2 |
++        # overhead per col: 3 chars (' |' or '| ' on ends, plus spacing)
++        # left/right padding = 1 space each => 2 spaces padding per col
++        # plus 1 leading '|', 1 trailing '|', and 1 space between adjacent columns if multi-col
++        # More precisely: total width = sum(w) + 2 * num_cols (padding) + num_cols + 1 (vertical bars)
++        # Let's compute precisely:
++        overhead = num_cols + 1 + num_cols * 2
++    elif border_style == "unicode":
++        overhead = num_cols + 1 + num_cols * 2
++    else:  # simple
++        # 2 spaces separate adjacent columns. No outer vertical borders.
++        # overhead = 2 * (num_cols - 1) if num_cols > 1 else 0
++        overhead = 2 * (num_cols - 1) if num_cols > 1 else 0
++
++    if max_width is not None:
++        total_content_max = max_width - overhead
++        if total_content_max < num_cols:
++            raise ValueError("max_width is too small for borders and column padding")
++        
++        total_current = sum(col_widths)
++        if total_current > total_content_max:
++            # proportionally shrink
++            new_widths = []
++            for w in col_widths:
++                proportion = w / total_current if total_current > 0 else 1 / num_cols
++                nw = int(total_content_max * proportion)
++                new_widths.append(max(nw, 1))
++            
++            # Adjust to fit exactly total_content_max if rounding drifted
++            while sum(new_widths) > total_content_max:
++                max_idx = max(range(len(new_widths)), key=lambda i: new_widths[i])
++                if new_widths[max_idx] > 1:
++                    new_widths[max_idx] -= 1
++                else:
++                    break
++            col_widths = new_widths
++
++    def truncate_cell(val: str, width: int) -> str:
++        if term_len(val) <= width:
++            return val
++        if width <= 3:
++            return val[:width]
++        # truncate with '...'
++        # Since we might be dealing with term_len, let's truncate characters safely
++        res = ""
++        current_len = 0
++        target = width - 3
++        for char in val:
++            if current_len + term_len(char) > target:
++                break
++            res += char
++            current_len += term_len(char)
++        return res + "..."
++
++    # Apply truncation to headers and rows
++    trunc_headers = [truncate_cell(h, col_widths[i]) for i, h in enumerate(headers)]
++    trunc_rows = [
++        [truncate_cell(val, col_widths[i]) for i, val in enumerate(r)]
++        for r in processed_rows
++    ]
++
++    def pad_cell(val: str, width: int) -> str:
++        # left aligned with padding
++        current = term_len(val)
++        return val + " " * (width - current)
++
++    lines: list[str] = []
++
++    if border_style == "ascii":
++        top_bottom = "+" + "+".join("-" * (w + 2) for w in col_widths) + "+"
++        sep = "+" + "+".join("=" * (w + 2) for w in col_widths) + "+"
++
++        lines.append(top_bottom)
++        header_line = "|" + "|".join(f" {pad_cell(h, col_widths[i])} " for i, h in enumerate(trunc_headers)) + "|"
++        lines.append(header_line)
++        lines.append(sep)
++        for r in trunc_rows:
++            row_line = "|" + "|".join(f" {pad_cell(val, col_widths[i])} " for i, val in enumerate(r)) + "|"
++            lines.append(row_line)
++        lines.append(top_bottom)
++
++    elif border_style == "unicode":
++        top = "┌" + "┬".join("─" * (w + 2) for w in col_widths) + "┐"
++        sep = "╞" + "╪".join("═" * (w + 2) for w in col_widths) + "╡"
++        bottom = "└" + "┴".join("─" * (w + 2) for w in col_widths) + "┘"
++
++        lines.append(top)
++        header_line = "│" + "│".join(f" {pad_cell(h, col_widths[i])} " for i, h in enumerate(trunc_headers)) + "│"
++        lines.append(header_line)
++        lines.append(sep)
++        for r in trunc_rows:
++            row_line = "│" + "│".join(f" {pad_cell(val, col_widths[i])} " for i, val in enumerate(r)) + "│"
++            lines.append(row_line)
++        lines.append(bottom)
++
++    else:  # simple
++        header_line = "  ".join(pad_cell(h, col_widths[i]) for i, h in enumerate(trunc_headers))
++        lines.append(header_line)
++        sep_line = "  ".join("-" * w for w in col_widths)
++        lines.append(sep_line)
++        for r in trunc_rows:
++            row_line = "  ".join(pad_cell(val, col_widths[i]) for i, val in enumerate(r))
++            lines.append(row_line)
++
++    return "\n".join(lines)
+     any_prefix_is_slash = False
+ 
+     for opt in options:
