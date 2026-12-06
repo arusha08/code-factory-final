@@ -1,0 +1,7 @@
+[submodule "click-source"]
+    path = data/repository/click
+    url = https://github.com/pallets/click.git
+
+[submodule "harbor-runtime-app"]
+    path = output/cand001-harbor-staging/runtime-app
+    url = https://github.com/pallets/click.git
